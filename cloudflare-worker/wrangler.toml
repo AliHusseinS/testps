@@ -1,0 +1,12 @@
+name = "uok-undergraduate-api"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "uok_undergraduate_db"
+database_id = "5bf15870-1179-47e0-9819-50f3be1903c9"
+
+[vars]
+ALLOWED_ORIGINS = "https://k.physplan.com,https://alihusseins.github.io,http://localhost:5173,http://127.0.0.1:5173"
+GAS_PDF_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbzkrna_Ibuxso2-OEjIdPOFUzVD_wR1snhphHlxqdJS73SgZyh_mRXa3QZunToECxNR/exec"

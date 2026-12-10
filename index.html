@@ -1954,8 +1954,8 @@ header .spacer { flex: 1; }
               <input type="text" id="addClgUniversity" placeholder="مثال: جامعة الكوفة">
             </div>
             <div class="field">
-              <label>🗃️ معرّف جدول قاعدة البيانات (اتركه فارغاً ليقوم النظام بإنشائه تلقائياً)</label>
-              <input type="text" id="addClgSpreadsheetId" placeholder="Spreadsheet ID">
+              <label>🗃️ معرّف قاعدة البيانات (تلقائي في Cloudflare D1)</label>
+              <input type="text" id="addClgSpreadsheetId" placeholder="اتركه فارغاً للإنشاء التلقائي في Cloudflare D1">
             </div>
           </div>
           <button class="btn btn-success" onclick="addNewCollegeSubmit()">تسجيل الكلية وإنشاء قاعدة بياناتها</button>
@@ -1969,7 +1969,7 @@ header .spacer { flex: 1; }
                 <th>الكود (Tenant)</th>
                 <th>الكلية</th>
                 <th>الجامعة</th>
-                <th>الملف (Spreadsheet ID)</th>
+                <th>قاعدة البيانات</th>
                 <th>إجراءات</th>
               </tr>
             </thead>
@@ -2068,8 +2068,8 @@ header .spacer { flex: 1; }
               <input type="text" id="provOutputFolder" placeholder="معرّف مجلد Drive لحفظ الملفات">
             </div>
             <div class="field">
-              <label>🗃️ معرّف جدول قاعدة البيانات للطلاب (اختياري - اتركه فارغاً لإنشائه تلقائياً)</label>
-              <input type="text" id="provSpreadsheetId" placeholder="Spreadsheet ID">
+              <label>🗃️ معرّف قاعدة البيانات للطلاب (تلقائي في Cloudflare D1)</label>
+              <input type="text" id="provSpreadsheetId" placeholder="اتركه فارغاً للإنشاء التلقائي في Cloudflare D1">
             </div>
           </div>
 
@@ -2122,14 +2122,8 @@ header .spacer { flex: 1; }
 // 🔧 إعدادات الاتصال بالسيرفر — مهم جداً
 // ============================================================
 //
-// إذا كنت تستضيف الواجهة على نطاق خارجي (مثل g.physplan.com):
-//   ✅ ضع هنا رابط الـ Web App الذي حصلت عليه من Apps Script (Deploy → Web app → URL)
-//   مثال: "https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxx/exec"
-//
-// إذا كنت تفتح المنظومة من خلال رابط Apps Script مباشرة:
-//   ✅ اتركه فارغاً "" — وسيستخدم google.script.run تلقائياً
-//
-const API_URL = "https://script.google.com/macros/s/AKfycbzkrna_Ibuxso2-OEjIdPOFUzVD_wR1snhphHlxqdJS73SgZyh_mRXa3QZunToECxNR/exec";
+// رابط الخادم السحابي Cloudflare Worker + D1
+const API_URL = "https://uok-undergraduate-api.uok-physplan.workers.dev";
 
 // لا تغيّر هذا — يكتشف تلقائياً ما هو الوضع المناسب
 const USE_GAS_RUN = (typeof google !== 'undefined' && google.script && google.script.run);
@@ -3210,66 +3204,41 @@ function callServer(action, payload) {
       return;
     }
 
-    // الوضع 2: نطاق خارجي → استخدم fetch إلى Web App URL مع خاصية التراجع الذكي (Fallback)
+    // الوضع 2: الاتصال المباشر بخادم Cloudflare Worker + D1 عبر JSON POST
     if (!API_URL || API_URL.indexOf('PUT_YOUR_DEPLOYMENT_ID') >= 0) {
-      reject(new Error("لم يتم تحديد رابط الـ Web App في API_URL — يرجى تعديل ملف Index.html"));
+      reject(new Error("لم يتم تحديد رابط الخادم في API_URL"));
       return;
     }
 
     const token = (action !== 'login') ? (getToken() || '') : '';
-    const payloadStr = payload ? JSON.stringify(payload) : '';
 
-    const parseAndHandleResponse = (txt, res) => {
-      try {
-        const data = JSON.parse(txt);
-        if (data && data.error && String(data.error).indexOf('غير مصرح') >= 0) {
-          clearSession();
-          showToast('⚠️ انتهت الجلسة — يرجى تسجيل الدخول من جديد', 'error');
-          setTimeout(() => location.reload(), 1500);
-        }
-        res(data);
-      } catch (e) {
-        res(txt);
-      }
-    };
-
-    const doFetchGet = () => {
-      let getUrl = API_URL + '?action=' + encodeURIComponent(action);
-      if (token) getUrl += '&token=' + encodeURIComponent(token);
-      if (payloadStr) getUrl += '&payload=' + encodeURIComponent(payloadStr);
-
-      return fetch(getUrl, { method: 'GET', redirect: 'follow' })
-        .then(r => {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.text();
-        })
-        .then(txt => parseAndHandleResponse(txt, resolve));
-    };
-
-    const doFetchPost = () => {
-      const bodyParams = new URLSearchParams();
-      if (token) bodyParams.append('token', token);
-      if (payloadStr) bodyParams.append('payload', payloadStr);
-
-      const postUrl = API_URL + '?action=' + encodeURIComponent(action);
-
-      return fetch(postUrl, {
-        method: 'POST',
-        body: bodyParams,
-        redirect: 'follow'
+    fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        action: action,
+        token: token,
+        payload: payload || {}
       })
-        .then(r => {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.text();
-        })
-        .then(txt => parseAndHandleResponse(txt, resolve));
-    };
-
-    // محاولة POST أولاً، وفي حال حدوث رفض CORS أو مشكلة الشبكة Failed to fetch يتم التراجع التلقائي إلى GET
-    doFetchPost()
-      .catch(err => {
-        console.warn('POST fetch failed for action: ' + action + ', trying GET fallback...', err);
-        return doFetchGet();
+    })
+      .then(r => {
+        if (!r.ok && r.status >= 500) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(txt => {
+        try {
+          const data = JSON.parse(txt);
+          if (data && data.error && String(data.error).indexOf('غير مصرح') >= 0) {
+            clearSession();
+            showToast('⚠️ انتهت الجلسة — يرجى تسجيل الدخول من جديد', 'error');
+            setTimeout(() => location.reload(), 1500);
+          }
+          resolve(data);
+        } catch (e) {
+          resolve(txt);
+        }
       })
       .catch(err => reject(err));
   });
@@ -3320,9 +3289,8 @@ function loadAllStudents() {
       if (errMsg.indexOf('Failed to fetch') >= 0 || errMsg.indexOf('NetworkError') >= 0) {
         hint = '<br><br><span style="color:#5C7A76;font-size:11px;line-height:1.7">' +
                '🔧 <b>الأسباب المحتملة:</b><br>' +
-               '• لم يتم تحديد <code>API_URL</code> في ملف Index.html<br>' +
-               '• الـ Web App غير منشور أو access ليس "Anyone"<br>' +
-               '• إعادة نشر الـ Apps Script لازمة (Deploy → Manage deployments)' +
+               '• تعذر الاتصال بخادم قاعدة البيانات السحابي (Cloudflare)<br>' +
+               '• يرجى التحقق من اتصال الإنترنت وإعادة تحديث الصفحة' +
                '</span>';
       } else if (errMsg.indexOf('غير مصرح') >= 0) {
         hint = '<br><br><span style="color:#5C7A76;font-size:11px">سيتم إعادتك لشاشة الدخول...</span>';

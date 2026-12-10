@@ -5,3 +5,8 @@
 !index.html
 !CNAME
 !.gitignore
+!cloudflare-worker/
+!cloudflare-worker/schema.sql
+!cloudflare-worker/wrangler.toml
+!cloudflare-worker/src/
+!cloudflare-worker/src/index.js
