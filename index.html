@@ -185,76 +185,116 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
-/* ===== الهيدر ===== */
+/* ===== الهيدر العلوي الهادئ (Dribbble Nusantara Style بألوان j.physplan.com) ===== */
 header {
-  background: var(--header-bg);
-  color: #fff;
+  background: var(--surface);
+  color: var(--text-main);
   padding: 0 28px;
-  height: 68px;
+  height: 66px;
   display: flex;
   align-items: center;
   gap: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 100;
 }
-.header-icon { width: 40px; height: 40px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-.header-title { font-size: 18px; font-weight: 700; letter-spacing: .2px; }
-.header-sub { font-size: 11.5px; font-weight: 400; opacity: .78; margin-top: 1px; }
+.header-icon {
+  width: 40px; height: 40px;
+  background: #0E1D32;
+  color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; flex-shrink: 0;
+  overflow: hidden;
+}
+body[data-theme="dark"] .header-icon {
+  background: #172236;
+  border-color: var(--border);
+  color: #38BDF8;
+}
+.header-title { font-size: 16.5px; font-weight: 800; color: var(--text-main); letter-spacing: .1px; line-height: 1.25; }
+.header-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-top: 1px; }
 header .spacer { flex: 1; }
-.header-badge { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+/* شارة العدد الداكنة المدمجة بنمط شارات Dribbble */
+.header-badge {
+  background: #0F172A;
+  color: #FFFFFF;
+  border: 1px solid #0F172A;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+body[data-theme="dark"] .header-badge {
+  background: #1E293B;
+  border-color: #334155;
+  color: #F1F5F9;
+}
 
 /* أزرار الهيدر */
 .header-btn {
-  display: inline-flex; align-items: center; gap: 7px;
-  background: rgba(255,255,255,.10);
-  border: 1px solid rgba(255,255,255,.18);
-  color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-main);
   font-family: 'Cairo', sans-serif;
   font-size: 12px; font-weight: 700;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background .15s, border-color .15s;
+  transition: background .15s, border-color .15s, color .15s;
   white-space: nowrap;
 }
 .header-btn:hover {
-  background: rgba(255,255,255,.18);
-  border-color: rgba(255,255,255,.30);
+  background: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary);
 }
-.header-btn-database:hover { background: rgba(33,150,243,.5); border-color: rgba(33,150,243,.7); }
-.header-btn-logs:hover     { background: rgba(126,87,194,.5); border-color: rgba(126,87,194,.7); }
+#themeToggleBtn {
+  width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  background: var(--surface-alt); border: 1px solid var(--border); color: var(--text-main);
+}
+#themeToggleBtn:hover {
+  background: var(--primary-tint); border-color: var(--primary); color: var(--primary);
+}
+#themeToggleIcon { display: inline-flex; align-items: center; justify-content: center; color: inherit; }
 
-/* ===== شريط البحث ===== */
-/* ===== شريط البحث المؤسسي (Registrar Lookup Bar) ===== */
+/* ===== شريط البحث الكبسولي (Dribbble Pill Search Bar) ===== */
 .search-wrapper {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 12px 16px;
   display: flex;
   align-items: center;
   gap: 10px;
   position: relative;
   margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
   transition: border-color 0.2s ease;
 }
+body[data-theme="dark"] .search-wrapper { box-shadow: none; }
 .search-wrapper:focus-within {
   border-color: var(--primary);
 }
 .search-field { position: relative; flex: 1; max-width: none; }
-.search-field svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.search-field svg { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
 .search-field input {
   width: 100%;
-  padding: 10px 40px 10px 14px;
+  padding: 10px 42px 10px 16px;
   font-family: 'Cairo', sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-main);
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 9999px;
   transition: border-color .15s, background .15s;
   direction: rtl;
 }
@@ -270,29 +310,29 @@ header .spacer { flex: 1; }
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 10px 22px;
+  padding: 9px 22px;
   border-radius: 8px;
   border: 1px solid var(--navy);
   background: var(--navy);
   color: #fff;
   font-family: 'Cairo', sans-serif;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: background .15s;
+  transition: background .15s, border-color .15s;
   white-space: nowrap;
 }
-.lookup-search-btn:hover { background: var(--navy-hover); border-color: var(--navy-hover); }
+.lookup-search-btn:hover { background: var(--primary); border-color: var(--primary); }
 
 .lookup-clear-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: transparent;
+  background: var(--surface);
   color: var(--text-sub);
   font-family: 'Cairo', sans-serif;
   font-size: 13px;
@@ -302,22 +342,22 @@ header .spacer { flex: 1; }
   white-space: nowrap;
 }
 .lookup-clear-btn:hover {
-  color: var(--text-main);
-  border-color: var(--text-muted);
-  background: var(--surface-alt);
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--primary-tint);
 }
 
-/* ===== الأزرار (موحّدة بنمط j.physplan.com — كحلي داكن رئيسي) ===== */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 18px; border: 1px solid transparent; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; white-space: nowrap; }
+/* ===== الأزرار المدمجة (نمط أزرار Apply في Dribbble بألوان j.physplan.com) ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 20px; border: 1px solid transparent; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; white-space: nowrap; }
 .btn-primary,
 .btn-success { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: none; }
 .btn-primary:hover,
-.btn-success:hover { background: var(--navy-hover); border-color: var(--navy-hover); color: #fff; }
+.btn-success:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 .btn-primary:disabled,
-.btn-success:disabled { opacity: .55; cursor: not-allowed; }
+.btn-success:disabled { opacity: .5; cursor: not-allowed; }
 .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; box-shadow: none; }
 .btn-danger:hover { opacity: .92; }
-.btn-ghost { background: var(--surface); color: var(--text-sub); border: 1px solid var(--border); }
+.btn-ghost { background: var(--surface); color: var(--text-main); border: 1px solid var(--border); }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-tint); }
 
 /* أزرار التصدير الرسمية داخل بطاقة الطالب (تصميم مؤسسي هادئ وموحّد) */
@@ -587,32 +627,32 @@ header .spacer { flex: 1; }
   gap: 8px;
 }
 
-/* ===== بطاقة السنة المؤسسية (Clean Registrar Card) ===== */
+/* ===== بطاقة السنة (بأسلوب بطاقات LTB في Dribbble مع زر داكن مدمج) ===== */
 .year-card {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-right: 3px solid var(--border);
-  border-radius: 10px;
-  padding: 16px 18px 14px;
+  border-radius: 14px;
+  padding: 18px 20px 16px;
   cursor: pointer;
-  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
+body[data-theme="dark"] .year-card { box-shadow: none; }
 .year-card.is-newest {
-  border-right-color: var(--primary);
+  border-color: var(--primary-border);
 }
 .year-card:hover {
   border-color: var(--primary);
-  border-right-color: var(--primary);
   background: var(--surface);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 body[data-theme="dark"] .year-card:hover {
-  background: #222F2D;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  background: var(--surface-alt);
+  box-shadow: none;
 }
 
 .yc-top {
@@ -698,23 +738,30 @@ body[data-theme="dark"] .yc-newest-tag {
   color: var(--text-sub);
 }
 .yc-share-pct {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #0F172A;
+  padding: 2px 9px;
+  border-radius: 6px;
   font-variant-numeric: tabular-nums;
+}
+body[data-theme="dark"] .yc-share-pct {
+  background: #1E293B;
+  color: #E2E8F0;
 }
 
 .yc-bar-track {
   width: 100%;
-  height: 3px;
+  height: 4px;
   background: var(--border);
-  border-radius: 2px;
+  border-radius: 9999px;
   overflow: hidden;
 }
 .yc-progress-bar {
   height: 100%;
   background: var(--primary);
-  border-radius: 2px;
+  border-radius: 9999px;
   transition: width 0.5s ease;
 }
 
@@ -723,7 +770,7 @@ body[data-theme="dark"] .yc-newest-tag {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 11px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
   font-size: 12px;
 }
@@ -731,17 +778,22 @@ body[data-theme="dark"] .yc-newest-tag {
   color: var(--text-sub);
   font-weight: 600;
 }
+/* زر فتح السجل المدمج الداكن (مطابق لزر Apply في Dribbble) */
 .yc-open-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  color: var(--primary);
+  justify-content: center;
+  gap: 5px;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 5px 13px;
+  border-radius: 7px;
   font-weight: 700;
-  font-size: 12px;
-  transition: transform .15s ease;
+  font-size: 11.5px;
+  transition: background .15s ease;
 }
 .year-card:hover .yc-open-link {
-  transform: translateX(-3px);
+  background: var(--primary);
 }
 
 /* وضع العرض كقائمة مضغوطة (Registry List Mode) */
@@ -919,11 +971,11 @@ body[data-theme="dark"] .yc-newest-tag {
 
 .big-modal-search { padding: 12px 22px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
 .big-modal-search input {
-  width: 100%; padding: 9px 14px;
+  width: 100%; padding: 9px 16px;
   font-family: 'Cairo', sans-serif; font-size: 13.5px;
   color: var(--text-main);
   background: var(--surface-alt); border: 1px solid var(--border);
-  border-radius: 6px; transition: border-color .15s, background .15s; direction: rtl;
+  border-radius: 9999px; transition: border-color .15s, background .15s; direction: rtl;
 }
 .big-modal-search input:focus { outline: none; border-color: var(--primary); background: var(--surface); }
 
@@ -992,14 +1044,14 @@ body[data-theme="dark"] .yc-newest-tag {
 
 .ysm-view-btn {
   display: inline-flex; align-items: center; gap: 5px;
-  background: var(--primary);
-  color: #fff; border: 1px solid var(--primary-dark);
-  padding: 5px 12px;
-  border-radius: 5px; cursor: pointer;
+  background: var(--navy);
+  color: #fff; border: 1px solid var(--navy);
+  padding: 5px 13px;
+  border-radius: 7px; cursor: pointer;
   font-family: 'Cairo', sans-serif; font-size: 11.5px; font-weight: 700;
-  transition: background .15s;
+  transition: background .15s, border-color .15s;
 }
-.ysm-view-btn:hover { background: var(--primary-dark); }
+.ysm-view-btn:hover { background: var(--primary); border-color: var(--primary); }
 
 /* ===== Log Badges (شارات أنواع العمليات بنظام لوني موحّد وهادئ) ===== */
 .log-badge {
@@ -1066,17 +1118,18 @@ body[data-theme="dark"] .yc-newest-tag {
   .yc-year-numbers { font-size: 24px; }
 }
 
-/* ===== شارة المستخدم وزر الخروج ===== */
-#userBadge { display: none; align-items: center; gap: 8px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 4px 10px 4px 5px; }
+/* ===== شارة المستخدم وزر الخروج في الهيدر الهادئ ===== */
+#userBadge { display: none; align-items: center; gap: 9px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9999px; padding: 4px 12px 4px 5px; }
 #userBadge.show { display: flex; }
-#userBadge .ub-avatar { width: 26px; height: 26px; background: rgba(255,255,255,.16); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
-#userBadge .ub-info { display: flex; flex-direction: column; line-height: 1.15; text-align: right; }
-#userBadge .ub-name { font-size: 12px; font-weight: 700; }
-#userBadge .ub-role { font-size: 10px; opacity: .78; }
+#userBadge .ub-avatar { width: 30px; height: 30px; background: #0E1D32; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+body[data-theme="dark"] #userBadge .ub-avatar { background: #1E293B; color: #38BDF8; }
+#userBadge .ub-info { display: flex; flex-direction: column; line-height: 1.2; text-align: right; }
+#userBadge .ub-name { font-size: 12px; font-weight: 800; color: var(--text-main); }
+#userBadge .ub-role { font-size: 10px; font-weight: 600; color: var(--text-muted); }
 
-#logoutBtn { display: none; align-items: center; gap: 5px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 6px 12px; color: #fff; font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s; }
+#logoutBtn { display: none; align-items: center; gap: 5px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 7px 13px; color: var(--text-sub); font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
 #logoutBtn.show { display: inline-flex; }
-#logoutBtn:hover { background: var(--danger); border-color: var(--danger); }
+#logoutBtn:hover { background: var(--danger); border-color: var(--danger); color: #FFFFFF; }
 
 /* ===== شاشة تسجيل الدخول وشاشة التحميل (مطابقة لهوية j.physplan.com) ===== */
 #xlo { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(120deg, #0E1D32 0%, #0C4365 55%, #093550 100%); display: flex; align-items: center; justify-content: center; }
@@ -1143,18 +1196,20 @@ body[data-theme="dark"] .yc-newest-tag {
     font-variant-numeric: tabular-nums;
   }
 
-  /* شريط الفلاتر والتحكم المؤسسي */
+  /* شريط الفلاتر والتحكم المؤسسي (بطاقة ناعمة بنمط Dribbble) */
   .anx-toolbar {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
     align-items: flex-end;
     background: var(--surface);
-    padding: 14px 18px;
-    border-radius: 6px;
+    padding: 16px 20px;
+    border-radius: 14px;
     border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     margin-bottom: 18px;
   }
+  body[data-theme="dark"] .anx-toolbar { box-shadow: none; }
   .dashboard-filter-group {
     display: flex;
     flex-direction: column;
@@ -1169,8 +1224,8 @@ body[data-theme="dark"] .yc-newest-tag {
     letter-spacing: 0.2px;
   }
   .dashboard-filter-group select {
-    padding: 7px 11px;
-    border-radius: 4px;
+    padding: 7px 12px;
+    border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--surface-alt);
     color: var(--text-main);
@@ -1180,7 +1235,7 @@ body[data-theme="dark"] .yc-newest-tag {
     outline: none;
     transition: border-color 0.15s ease, background 0.15s ease;
     cursor: pointer;
-    height: 36px;
+    height: 37px;
   }
   .dashboard-filter-group select:hover {
     border-color: var(--text-muted);
@@ -1201,9 +1256,9 @@ body[data-theme="dark"] .yc-newest-tag {
     align-items: center;
     justify-content: center;
     gap: 7px;
-    height: 36px;
-    padding: 0 14px;
-    border-radius: 4px;
+    height: 37px;
+    padding: 0 16px;
+    border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-main);
@@ -1215,8 +1270,9 @@ body[data-theme="dark"] .yc-newest-tag {
     white-space: nowrap;
   }
   .eu-btn:hover {
-    background: var(--surface-alt);
-    border-color: var(--text-muted);
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
   }
   .eu-btn:disabled {
     opacity: 0.55;
@@ -1228,8 +1284,8 @@ body[data-theme="dark"] .yc-newest-tag {
     color: #ffffff;
   }
   .eu-btn-primary:hover {
-    background: var(--navy-hover);
-    border-color: var(--navy-hover);
+    background: var(--primary);
+    border-color: var(--primary);
     color: #ffffff;
   }
   .eu-btn-subtle {
@@ -1251,11 +1307,12 @@ body[data-theme="dark"] .yc-newest-tag {
   .eu-kpi-sheet {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-top: 2px solid var(--primary);
-    border-radius: 6px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     margin-bottom: 18px;
     overflow: hidden;
   }
+  body[data-theme="dark"] .eu-kpi-sheet { box-shadow: none; }
   .eu-scope-bar {
     display: flex;
     align-items: center;
@@ -1444,12 +1501,14 @@ body[data-theme="dark"] .yc-newest-tag {
   .eu-panel {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 18px 20px;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
+  body[data-theme="dark"] .eu-panel { box-shadow: none; }
   .eu-panel-head {
     display: flex;
     align-items: flex-start;
@@ -1781,16 +1840,16 @@ body[data-theme="dark"] .yc-newest-tag {
     pointer-events: none;
   }
   .eu-table-search input {
-    width: 240px;
-    height: 34px;
-    padding: 0 32px 0 12px;
+    width: 245px;
+    height: 36px;
+    padding: 0 34px 0 14px;
     font-family: 'Cairo', sans-serif;
     font-size: 12px;
     font-weight: 600;
     color: var(--text-main);
     background: var(--surface-alt);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 9999px;
     outline: none;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
@@ -1905,32 +1964,34 @@ body[data-theme="dark"] .yc-newest-tag {
   }
 
   /* ============================================================ */
-  /* 🗺️ تصميم المنظومة الاحترافي + الشريط الجانبي العمودي (RTL Sidebar) */
+  /* الشريط الجانبي الأيمن الداكن (Dribbble Nusantara Style بألوان j.physplan.com) */
   /* ============================================================ */
   .sidebar-mobile-toggle {
     display: none;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.28);
-    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text-main);
     font-size: 18px;
     cursor: pointer;
     flex-shrink: 0;
-    transition: all 0.2s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .sidebar-mobile-toggle:hover {
-    background: rgba(255,255,255,0.28);
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    color: var(--primary);
   }
 
   .sidebar-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 22, 0.52);
+    background: rgba(11, 17, 32, 0.56);
     backdrop-filter: blur(3px);
     z-index: 140;
     opacity: 0;
@@ -1944,7 +2005,7 @@ body[data-theme="dark"] .yc-newest-tag {
   .app-shell {
     display: flex;
     align-items: flex-start;
-    min-height: calc(100vh - 72px);
+    min-height: calc(100vh - 66px);
     width: 100%;
     position: relative;
   }
@@ -1952,157 +2013,161 @@ body[data-theme="dark"] .yc-newest-tag {
     display: block;
   }
 
-  /* الشريط الجانبي الأيمن العمودي */
+  /* الشريط الجانبي الأيمن الداكن الثابت في الوضعين الفاتح والداكن */
   .app-sidebar {
-    width: 278px;
-    flex: 0 0 278px;
+    width: 262px;
+    flex: 0 0 262px;
     position: sticky;
-    top: 68px;
-    height: calc(100vh - 68px);
-    background: var(--surface);
-    border-left: 1px solid var(--border);
-    box-shadow: none;
+    top: 66px;
+    height: calc(100vh - 66px);
+    background: linear-gradient(180deg, #0E1D32 0%, #0A253D 100%);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    padding: 16px 12px 14px;
+    padding: 18px 0 16px;
     z-index: 90;
     overflow-y: auto;
+    overflow-x: hidden;
     transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), flex-basis 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
   }
   body[data-theme="dark"] .app-sidebar {
-    box-shadow: none;
+    background: #091322;
+    border-left-color: #1E293B;
   }
   .app-sidebar.collapsed {
-    width: 78px;
-    flex: 0 0 78px;
-    padding: 18px 10px 16px;
+    width: 74px;
+    flex: 0 0 74px;
+    padding: 18px 0 16px;
   }
   .app-sidebar.collapsed .sidebar-brand-text,
   .app-sidebar.collapsed .sidebar-section-label,
   .app-sidebar.collapsed .nav-label,
+  .app-sidebar.collapsed .sidebar-logout-label,
   .app-sidebar.collapsed .sidebar-footer-card {
     display: none !important;
   }
   .app-sidebar.collapsed .main-tabs button {
     justify-content: center;
-    padding: 12px;
+    padding: 11px 0;
   }
   .app-sidebar.collapsed .sidebar-head {
     justify-content: center;
-    padding: 0 0 14px;
+    padding: 0 10px 14px;
+  }
+  .app-sidebar.collapsed .sidebar-logout-wrap {
+    padding: 12px 12px 0;
+  }
+  .app-sidebar.collapsed .sidebar-logout-btn {
+    padding: 10px 0;
   }
 
   .sidebar-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2px 6px 14px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+    padding: 0 18px 16px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     gap: 8px;
   }
   .sidebar-brand-text {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
   }
   .sidebar-brand-title {
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 800;
-    color: var(--primary-dark);
-    letter-spacing: 0.2px;
-  }
-  body[data-theme="dark"] .sidebar-brand-title {
-    color: var(--primary-light);
+    color: #F8FAFC;
+    letter-spacing: 0.1px;
   }
   .sidebar-cloud-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-size: 10.5px;
-    font-weight: 700;
-    color: var(--text-sub);
+    font-weight: 600;
+    color: #94A3B8;
   }
   .sidebar-cloud-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--success);
+    background: #10B981;
   }
   .sidebar-collapse-btn {
     width: 30px;
     height: 30px;
     border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface-alt);
-    color: var(--text-sub);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: #CBD5E1;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 13px;
-    transition: all 0.2s ease;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     flex-shrink: 0;
   }
   .sidebar-collapse-btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: var(--surface);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
   }
 
   .sidebar-section-label {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--text-muted);
-    padding: 10px 10px 4px;
-    letter-spacing: 0.3px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748B;
+    padding: 10px 20px 4px;
+    letter-spacing: 0.4px;
     text-transform: uppercase;
   }
   .sidebar-section-label:not(:first-child) {
-    margin-top: 6px;
+    margin-top: 8px;
     padding-top: 12px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
 
   .main-tabs {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 2px;
     width: 100%;
     flex: 1;
   }
+  /* أزرار القائمة الجانبية بنمط Nusantara University: أيقونة حرة + مؤشر عمودي أبيض عند التفعيل */
   .main-tabs button {
     width: 100%;
     background: transparent;
-    border: 1px solid transparent;
-    padding: 9px 11px;
+    border: none;
+    padding: 10px 20px;
     font-family: 'Cairo', sans-serif;
     font-size: 13px;
-    font-weight: 700;
-    color: var(--text-main);
+    font-weight: 600;
+    color: #94A3B8;
     cursor: pointer;
     position: relative;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: color 0.16s ease, background 0.16s ease;
     white-space: nowrap;
     display: flex;
     align-items: center;
-    gap: 10px;
-    border-radius: 10px;
+    gap: 12px;
+    border-radius: 0;
     text-align: right;
   }
   .main-tabs button .nav-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    color: var(--text-sub);
+    width: 22px;
+    height: 22px;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    color: #94A3B8;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
     flex-shrink: 0;
-    transition: all 0.2s ease;
+    transition: color 0.16s ease;
   }
   .main-tabs button .nav-label {
     overflow: hidden;
@@ -2110,62 +2175,80 @@ body[data-theme="dark"] .yc-newest-tag {
     flex: 1;
   }
   .main-tabs button:hover {
-    color: var(--primary-dark);
-    background: var(--surface-alt);
-    border-color: var(--border);
-  }
-  body[data-theme="dark"] .main-tabs button:hover {
-    color: var(--primary-light);
+    color: #F1F5F9;
+    background: rgba(255, 255, 255, 0.05);
   }
   .main-tabs button:hover .nav-icon {
-    border-color: var(--primary-border);
-    background: var(--primary-tint);
-    color: var(--primary);
+    color: #38BDF8;
   }
   .main-tabs button.active {
-    background: var(--primary);
-    color: #ffffff;
-    border-color: var(--primary-dark);
-    box-shadow: none;
+    background: rgba(255, 255, 255, 0.07);
+    color: #FFFFFF;
+    font-weight: 800;
   }
   .main-tabs button.active .nav-icon {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.24);
-    color: #ffffff;
+    color: #FFFFFF;
   }
+  /* المؤشر العمودي الأبيض المميز المحاذي لحافة القائمة الداخلية (مطابق لـ Dribbble) */
   .main-tabs button.active::before {
     content: '';
     position: absolute;
-    right: 0;
-    top: 8px;
-    bottom: 8px;
-    width: 3px;
-    background: rgba(255, 255, 255, 0.72);
-    border-radius: 3px 0 0 3px;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    width: 4px;
+    background: #FFFFFF;
+    border-radius: 0 4px 4px 0;
   }
   .app-sidebar.collapsed .main-tabs button.active::before {
-    right: 0;
+    left: 0;
+  }
+
+  /* زر تسجيل الخروج المثبت أسفل الشريط الجانبي (مطابق لزر Logout في Dribbble) */
+  .sidebar-logout-wrap {
+    padding: 14px 16px 0;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .sidebar-logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #E2E8F0;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .sidebar-logout-btn:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #FFFFFF;
   }
 
   .sidebar-footer-card {
-    margin-top: 16px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    font-size: 11px;
-    color: var(--text-sub);
-    line-height: 1.7;
+    margin: 12px 16px 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 10.5px;
+    color: #64748B;
+    line-height: 1.6;
     text-align: center;
   }
   .sidebar-footer-card strong {
     display: block;
-    color: var(--primary-dark);
-    font-size: 11.5px;
-    font-weight: 800;
-  }
-  body[data-theme="dark"] .sidebar-footer-card strong {
-    color: var(--primary-light);
+    color: #CBD5E1;
+    font-size: 11px;
+    font-weight: 700;
   }
 
   /* المساحة الرئيسية للمحتوى */
@@ -2178,7 +2261,7 @@ body[data-theme="dark"] .yc-newest-tag {
     width: 100%;
   }
 
-  /* ترويسة الصفحة الديناميكية */
+  /* ترويسة الصفحة الديناميكية (بطاقة دائرية ناعمة) */
   .workspace-page-header {
     display: flex;
     align-items: center;
@@ -2187,21 +2270,23 @@ body[data-theme="dark"] .yc-newest-tag {
     gap: 14px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 14px 20px;
+    border-radius: 14px;
+    padding: 16px 22px;
     margin-bottom: 18px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
   }
+  body[data-theme="dark"] .workspace-page-header { box-shadow: none; }
   .wph-right {
     display: flex;
     align-items: center;
     gap: 12px;
   }
   .wph-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 6px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--primary-tint);
+    border: 1px solid var(--primary-border);
     color: var(--primary);
     display: flex;
     align-items: center;
@@ -2224,25 +2309,26 @@ body[data-theme="dark"] .yc-newest-tag {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 5px 11px;
-    border-radius: 4px;
+    padding: 6px 12px;
+    border-radius: 9999px;
     background: var(--surface-alt);
     border: 1px solid var(--border);
     color: var(--text-sub);
     font-size: 11.5px;
-    font-weight: 600;
+    font-weight: 700;
     max-width: 100%;
   }
 
-  /* البطاقات الإدارية والنماذج الاحترافية داخل الأقسام */
+  /* البطاقات الإدارية والنماذج الاحترافية داخل الأقسام (زوايا ناعمة 14px) */
   .pro-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 20px 22px;
+    border-radius: 14px;
+    padding: 22px 24px;
     margin-bottom: 18px;
-    box-shadow: none;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
   }
+  body[data-theme="dark"] .pro-card { box-shadow: none; }
   .pro-card-header {
     display: flex;
     align-items: center;
@@ -2327,10 +2413,11 @@ body[data-theme="dark"] .yc-newest-tag {
   .pro-table-wrap {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: none;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
   }
+  body[data-theme="dark"] .pro-table-wrap { box-shadow: none; }
   .pro-table-wrap .pro-card-header {
     padding: 14px 20px 12px;
     margin-bottom: 0;
@@ -2405,11 +2492,11 @@ body[data-theme="dark"] .yc-newest-tag {
     }
     .app-sidebar {
       position: fixed;
-      top: 68px;
+      top: 66px;
       right: 0;
       bottom: 0;
-      height: calc(100vh - 68px);
-      width: 280px !important;
+      height: calc(100vh - 66px);
+      width: 270px !important;
       flex: none !important;
       z-index: 150;
       transform: translateX(105%);
@@ -2559,8 +2646,8 @@ body[data-theme="dark"] .yc-newest-tag {
   </div>
 
   <!-- زر تبديل الوضع الداكن -->
-  <button class="header-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الداكن/المضيء" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);">
-    <span id="themeToggleIcon" style="display:inline-flex;align-items:center;justify-content:center;color:#fff"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-moon"></use></svg></span>
+  <button class="header-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الداكن/المضيء">
+    <span id="themeToggleIcon"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-moon"></use></svg></span>
   </button>
 
   <!-- شارة المستخدم -->
@@ -2642,6 +2729,13 @@ body[data-theme="dark"] .yc-newest-tag {
       <button onclick="switchMainTab('provision')" id="mainTabBtn_provision" style="display:none" title="تجهيز الكليات">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-rocket"></use></svg></span>
         <span class="nav-label">تجهيز الكليات</span>
+      </button>
+    </div>
+
+    <div class="sidebar-logout-wrap">
+      <button type="button" class="sidebar-logout-btn" onclick="doLogout()" title="تسجيل الخروج">
+        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-log-out"></use></svg>
+        <span class="sidebar-logout-label">تسجيل الخروج</span>
       </button>
     </div>
 
@@ -4215,8 +4309,8 @@ function updateCollegeUI(collegeName, logoUrl) {
       iconEl.innerHTML = `<img src="${logoUrl}" style="width:100%;height:100%;object-fit:contain;border-radius:12px" onerror="this.parentElement.innerHTML=ic('graduation-cap',22)">`;
       iconEl.style.background = 'transparent';
     } else {
-      iconEl.innerHTML = ic('graduation-cap', 22);
-      iconEl.style.background = 'rgba(255,255,255,.15)';
+      iconEl.innerHTML = ic('graduation-cap', 20);
+      iconEl.style.background = '';
     }
   }
   
