@@ -890,168 +890,623 @@ header .spacer { flex: 1; }
   }
   
   /* ============================================================
-   * 📊 إعدادات وتصميم لوحة الإحصائيات العامة (Dashboard Styles)
+   * 📊 تصميم لوحة الإحصائيات الاحترافية (Executive Bento BI Dashboard)
    * ============================================================ */
-  .dashboard-filters {
+  .anx-toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
-    align-items: center;
-    background: var(--surface-alt);
-    padding: 16px;
-    border-radius: var(--radius);
+    gap: 14px;
+    align-items: flex-end;
+    background: var(--surface);
+    padding: 16px 20px;
+    border-radius: 16px;
     border: 1px solid var(--border);
-    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
   }
   .dashboard-filter-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    min-width: 180px;
+    min-width: 175px;
+    flex: 0 1 210px;
   }
   .dashboard-filter-group label {
     font-size: 11.5px;
     font-weight: 800;
-    color: var(--primary-dark);
+    color: var(--text-sub);
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
   }
   .dashboard-filter-group select {
-    padding: 10px 14px;
-    border-radius: var(--radius-sm);
+    padding: 9px 13px;
+    border-radius: 10px;
     border: 1.5px solid var(--border);
-    background: var(--surface);
+    background: var(--surface-alt);
     color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     cursor: pointer;
   }
   .dashboard-filter-group select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(0, 105, 92, 0.12);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(0, 105, 92, 0.14);
   }
+  .anx-toolbar-actions {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .anx-reset-btn {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px dashed var(--border);
+    background: transparent;
+    color: var(--text-sub);
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .anx-reset-btn:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: rgba(229, 57, 53, 0.06);
+  }
+
+  /* ===== الصف الأول: بطاقتان رئيسيتان (Hero Bento Row) ===== */
+  .anx-hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .anx-hero-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .anx-hero-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .anx-hero-primary {
+    background: linear-gradient(135deg, rgba(0, 105, 92, 0.10) 0%, var(--surface) 58%, rgba(0, 137, 123, 0.06) 100%);
+    border-color: rgba(0, 105, 92, 0.28);
+  }
+  body[data-theme="dark"] .anx-hero-primary {
+    background: linear-gradient(135deg, rgba(38, 166, 154, 0.16) 0%, #1B2725 60%, rgba(16, 185, 129, 0.07) 100%);
+    border-color: rgba(38, 166, 154, 0.32);
+  }
+  .anx-hero-primary::after {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: -40px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(38, 166, 154, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .anx-hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .anx-hero-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .anx-hero-num-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .anx-hero-value {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--text-main);
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    letter-spacing: -0.5px;
+  }
+  .anx-hero-primary .anx-hero-value {
+    color: var(--primary-dark);
+  }
+  body[data-theme="dark"] .anx-hero-primary .anx-hero-value {
+    color: #5EEAD4;
+  }
+  .anx-pill-subtle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+  }
+  .anx-icon-well {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .anx-icon-well.emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.28); }
+  .anx-icon-well.blue    { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.28); }
+  .anx-icon-well.violet  { background: rgba(168, 85, 247, 0.14); border-color: rgba(168, 85, 247, 0.28); }
+  .anx-icon-well.amber   { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.28); }
+  .anx-icon-well.cyan    { background: rgba(6, 182, 212, 0.14);  border-color: rgba(6, 182, 212, 0.28); }
+  .anx-icon-well.teal    { background: rgba(20, 184, 166, 0.14); border-color: rgba(20, 184, 166, 0.28); }
+
+  /* شريط المؤشرات المصغرة أسفل البطاقة الرئيسية */
+  .anx-hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+  .anx-mini-stat {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .anx-mini-stat-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .anx-mini-stat-val {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--text-main);
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+  }
+
+  /* تفصيل بطاقة طلبات التأييد */
+  .anx-export-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .anx-export-chip {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .anx-export-chip span {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .anx-export-chip strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--text-main);
+    margin-top: 2px;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+  }
+  .anx-refresh-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-sub);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: all 0.25s ease;
+  }
+  .anx-refresh-icon-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: rotate(180deg);
+  }
+
+  /* ===== الصف الثاني: 4 بطاقات أداء متناسقة وهادئة (Secondary KPIs) ===== */
   .dashboard-kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .dashboard-kpi-card {
     position: relative;
     overflow: hidden;
-    padding: 18px;
-    border-radius: var(--radius);
-    color: #ffffff;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-main);
     box-shadow: var(--shadow-sm);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s, border-color 0.25s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dashboard-kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: var(--kpi-accent, var(--primary));
+    opacity: 0.9;
   }
   .dashboard-kpi-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-md);
+    border-color: rgba(38, 166, 154, 0.35);
   }
-  .dashboard-kpi-card .kpi-icon {
-    font-size: 26px;
-    opacity: 0.9;
-    margin-bottom: 6px;
+  .kpi-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
   .dashboard-kpi-card .kpi-title {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
-    opacity: 0.85;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    color: var(--text-sub);
   }
   .dashboard-kpi-card .kpi-value {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 900;
-    margin-top: 4px;
-    font-family: 'Tajawal', sans-serif;
+    color: var(--text-main);
+    line-height: 1.1;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
   }
   .dashboard-kpi-card .kpi-trend {
-    font-size: 10px;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.18);
-    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
     border-radius: 50px;
-    display: inline-block;
-    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .anx-dept-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .anx-dept-chip {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+
+  /* ===== شبكة الرسوم البيانية المتقدمة ===== */
   .dashboard-charts-grid {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 20px;
-    margin-bottom: 24px;
-  }
-  @media (max-width: 992px) {
-    .dashboard-charts-grid {
-      grid-template-columns: 1fr;
-    }
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
   }
   .dashboard-chart-box {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
+    border-radius: 18px;
+    padding: 20px 22px;
     box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.3s;
+    transition: box-shadow 0.25s;
   }
   .dashboard-chart-box:hover {
     box-shadow: var(--shadow-md);
   }
   .dashboard-chart-title {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 800;
-    color: var(--primary-dark);
+    color: var(--text-main);
     margin-bottom: 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
   }
-  .dashboard-chart-title span {
-    display: flex;
+  .dashboard-chart-title .dct-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
+  }
+  .anx-segmented {
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
+  }
+  .anx-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: 'Cairo', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .anx-seg-btn:hover {
+    color: var(--text-main);
+  }
+  .anx-seg-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 105, 92, 0.28);
   }
   .dashboard-chart-container {
     position: relative;
-    height: 280px;
+    height: 290px;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
   }
-  .dashboard-tables-tabs {
+
+  /* بطاقتا التوزيع الديموغرافي والدراسي */
+  .anx-demo-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    height: 100%;
+  }
+  .anx-demo-panel {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
     display: flex;
-    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .anx-demo-panel-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-sub);
+    width: 100%;
+    text-align: center;
+  }
+  .anx-donut-wrap {
+    position: relative;
+    width: 142px;
+    height: 142px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .anx-donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+  }
+  .anx-donut-center strong {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text-main);
+    line-height: 1.1;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+  }
+  .anx-donut-center span {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .anx-demo-legend {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .anx-legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .anx-legend-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-sub);
+  }
+  .anx-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .anx-ratio-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 50px;
+    overflow: hidden;
+    display: flex;
+    background: var(--border);
+  }
+
+  /* شارات ملخص التحصيل العلمي */
+  .anx-gpa-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .anx-gpa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 50px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .anx-gpa-badge strong {
+    color: var(--primary);
+    font-weight: 900;
+  }
+
+  /* الجداول التفصيلية */
+  .anx-tables-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
     border-bottom: 1.5px solid var(--border);
-    padding-bottom: 8px;
-    margin-bottom: 16px;
+  }
+  .dashboard-tables-tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 12px;
+    margin: 0;
   }
   .dashboard-tab-trigger {
     background: transparent;
     border: none;
     padding: 8px 16px;
-    font-size: 13px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--text-sub);
     cursor: pointer;
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
     transition: all 0.2s;
   }
   .dashboard-tab-trigger:hover {
-    color: var(--primary);
-    background: var(--surface-alt);
+    color: var(--text-main);
   }
   .dashboard-tab-trigger.active {
     color: #ffffff;
-    background: var(--primary);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    box-shadow: 0 3px 10px rgba(0, 105, 92, 0.25);
+  }
+  .anx-gpa-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+    min-width: 62px;
+  }
+  .anx-gpa-pill.high { background: rgba(16, 185, 129, 0.14); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.28); }
+  .anx-gpa-pill.mid  { background: rgba(56, 189, 248, 0.14); color: #0EA5E9; border: 1px solid rgba(56, 189, 248, 0.28); }
+  .anx-gpa-pill.low  { background: rgba(245, 158, 11, 0.14); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.28); }
+  .anx-gender-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .anx-gender-pill.male   { background: rgba(56, 189, 248, 0.12); color: #38BDF8; }
+  .anx-gender-pill.female { background: rgba(244, 63, 94, 0.12);  color: #F43F5E; }
+
+  @media (max-width: 1120px) {
+    .anx-hero-grid { grid-template-columns: 1fr; }
+    .dashboard-charts-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .anx-demo-split { grid-template-columns: 1fr; }
+    .anx-hero-metrics { grid-template-columns: 1fr; }
   }
   @keyframes spin {
     0% { transform: rotate(0deg); }
@@ -2239,115 +2694,225 @@ header .spacer { flex: 1; }
   </div>
 </div>
 
-      <!-- القسم 0: لوحة الإحصائيات والتحليلات العامة -->
+      <!-- القسم 0: لوحة الإحصائيات والتحليلات العامة (Executive Bento BI) -->
       <div id="mainSection_analytics" class="main-section" style="display:none">
-        <!-- شريط الفلاتر والإجراءات -->
-        <div class="dashboard-filters">
+
+        <!-- 1. شريط الفلاتر والتحكم الموحّد -->
+        <div class="anx-toolbar">
           <div class="dashboard-filter-group" id="dbFilterCollegeGroup">
-            <label>🏫 تصفية حسب الكلية:</label>
-            <select id="dbFilterCollege" onchange="applyDashboardFilters()">
+            <label>🏫 الكلية</label>
+            <select id="dbFilterCollege" onchange="updateDeptFilterOptions(); applyDashboardFilters()">
               <option value="ALL">كل الكليات والمؤسسات</option>
             </select>
           </div>
           <div class="dashboard-filter-group">
-            <label>📅 تصفية حسب السنة الدراسية:</label>
+            <label>📅 السنة الدراسية</label>
             <select id="dbFilterYear" onchange="applyDashboardFilters()">
               <option value="ALL">كل السنوات الدراسية</option>
             </select>
           </div>
-          <div class="dashboard-filter-group" style="min-width: 140px;">
-            <label>🏢 تصفية حسب القسم/الفرع:</label>
+          <div class="dashboard-filter-group">
+            <label>🏢 القسم / الفرع</label>
             <select id="dbFilterDept" onchange="applyDashboardFilters()">
               <option value="ALL">كل الأقسام</option>
             </select>
           </div>
-          <div style="flex:1; display:flex; justify-content:flex-end; gap:8px">
-            <button class="btn btn-ghost" onclick="exportDashboardReport()" style="display:flex; align-items:center; gap:6px">
-              🖨️ طباعة التقرير الشامل
+          <div class="anx-toolbar-actions">
+            <button type="button" class="anx-reset-btn" id="dbResetFiltersBtn" onclick="resetDashboardFilters()">
+              ✕ إعادة التعيين
             </button>
-            <button class="btn btn-primary" onclick="loadGlobalAnalytics(true)" id="dbRefreshBtn" style="display:flex; align-items:center; gap:6px">
+            <button class="btn btn-ghost" onclick="exportDashboardReport()" style="padding:9px 16px; font-size:13px">
+              🖨️ طباعة التقرير
+            </button>
+            <button class="btn btn-primary" onclick="loadGlobalAnalytics(true)" id="dbRefreshBtn" style="padding:9px 18px; font-size:13px">
               <span id="dbRefreshSpinner" style="display:none; animation:spin 1s linear infinite">🔄</span>
               <span id="dbRefreshIcon">🔄</span>
-              تحديث إحصائيات المنظومة
+              تحديث البيانات
             </button>
           </div>
         </div>
 
-        <!-- شبكة بطاقات الأداء السريعة (KPI Cards) -->
+        <!-- 2. الصف الأول: البطاقتان الرئيسيتان (Hero Spotlight Pair) -->
+        <div class="anx-hero-grid">
+          <!-- البطاقة المحورية 1: إجمالي الخريجين + مؤشرات الأداء الفورية -->
+          <div class="anx-hero-card anx-hero-primary">
+            <div class="anx-hero-top">
+              <div>
+                <div class="anx-hero-label">👨‍🎓 إجمالي الطلبة الخريجين المؤرشفين</div>
+                <div class="anx-hero-num-row">
+                  <div class="anx-hero-value" id="dbKpiStudents">—</div>
+                  <span class="anx-pill-subtle" id="dbKpiStudentsDetail">سجل خريج مؤرشف</span>
+                </div>
+              </div>
+              <div class="anx-icon-well emerald">🎓</div>
+            </div>
+            <div class="anx-hero-metrics">
+              <div class="anx-mini-stat">
+                <span class="anx-mini-stat-label">متوسط المعدل العام</span>
+                <span class="anx-mini-stat-val" id="anxHeroAvgGpa" style="color:var(--primary)">—</span>
+              </div>
+              <div class="anx-mini-stat">
+                <span class="anx-mini-stat-label">نسبة النجاح بالدور الأول</span>
+                <span class="anx-mini-stat-val" id="anxHeroFirstRate" style="color:#F59E0B">—</span>
+              </div>
+              <div class="anx-mini-stat">
+                <span class="anx-mini-stat-label">توازن الجنس (ذكور / إناث)</span>
+                <span class="anx-mini-stat-val" id="anxHeroGenderSplit">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- البطاقة المحورية 2: طلبات إصدار التأييد والوثائق -->
+          <div class="anx-hero-card">
+            <div class="anx-hero-top">
+              <div>
+                <div class="anx-hero-label">📄 إجمالي تأييدات ووثائق التخرج الصادرة</div>
+                <div class="anx-hero-num-row">
+                  <div class="anx-hero-value" id="dbKpiExportCount">—</div>
+                  <span class="anx-pill-subtle" id="dbKpiExportDetail">عام: 0 | خدمة: 0 | دراسات: 0</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px">
+                <button onclick="loadGlobalAnalytics(true)" title="تحديث أعداد التصدير" class="anx-refresh-icon-btn no-print" id="dbKpiExportRefreshBtn">🔄</button>
+                <div class="anx-icon-well amber">📄</div>
+              </div>
+            </div>
+            <div class="anx-export-breakdown">
+              <div class="anx-export-chip">
+                <span>🎓 تأييد عام</span>
+                <strong id="anxExpGeneral" style="color:#10B981">0</strong>
+              </div>
+              <div class="anx-export-chip">
+                <span>🏛️ مجلس الخدمة</span>
+                <strong id="anxExpService" style="color:#38BDF8">0</strong>
+              </div>
+              <div class="anx-export-chip">
+                <span>📚 دراسات عليا</span>
+                <strong id="anxExpPostgrad" style="color:#A855F7">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. الصف الثاني: بطاقات المؤشرات التنظيمية (Clean Monochrome Surface Cards) -->
         <div class="dashboard-kpi-grid">
-          <div class="dashboard-kpi-card" style="background: linear-gradient(135deg, #00796B, #004D40);">
-            <div class="kpi-icon">🏫</div>
-            <div class="kpi-title">الكليات والمؤسسات</div>
-            <div class="kpi-value" id="dbKpiColleges">-</div>
+          <div class="dashboard-kpi-card" style="--kpi-accent: #10B981;">
+            <div class="kpi-card-head">
+              <div class="kpi-title" id="dbKpiCollegesTitle">الكليات والمؤسسات</div>
+              <div class="anx-icon-well teal" style="width:36px; height:36px; font-size:17px">🏫</div>
+            </div>
+            <div class="kpi-value" id="dbKpiColleges">—</div>
             <div class="kpi-trend" id="dbKpiCollegesDetail">نشطة بالكامل</div>
           </div>
-          <div class="dashboard-kpi-card" style="background: linear-gradient(135deg, #1565C0, #0D47A1); display: flex; flex-direction: column;">
-            <div class="kpi-icon">🏢</div>
-            <div class="kpi-title">الأقسام العلمية والفروع</div>
-            <div class="kpi-value" id="dbKpiDepts">-</div>
-            <div>
-              <div class="kpi-trend" id="dbKpiDeptsDetail">قسم علمي وفرع مفعل</div>
+
+          <div class="dashboard-kpi-card" style="--kpi-accent: #38BDF8;">
+            <div class="kpi-card-head">
+              <div class="kpi-title">الأقسام العلمية والفروع</div>
+              <div class="anx-icon-well blue" style="width:36px; height:36px; font-size:17px">🏢</div>
             </div>
-            <div id="dbKpiDeptsList" style="margin-top: 10px; font-size: 10.5px; opacity: 0.95; display: flex; flex-direction: column; gap: 4px; line-height: 1.4; text-align: right; max-height: 80px; overflow-y: auto; padding-left: 5px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.3) transparent;"></div>
+            <div style="display:flex; align-items:baseline; gap:10px">
+              <div class="kpi-value" id="dbKpiDepts">—</div>
+              <div class="kpi-trend" id="dbKpiDeptsDetail">قسم علمي مفعل</div>
+            </div>
+            <div id="dbKpiDeptsList" class="anx-dept-chips"></div>
           </div>
-          <div class="dashboard-kpi-card" id="dbKpiUsersCard" style="background: linear-gradient(135deg, #7B1FA2, #4A148C);">
-            <div class="kpi-icon">👥</div>
-            <div class="kpi-title">حسابات المستخدمين</div>
-            <div class="kpi-value" id="dbKpiUsers">-</div>
-            <div class="kpi-trend" id="dbKpiUsersDetail">صلاحيات مختلفة</div>
+
+          <div class="dashboard-kpi-card" style="--kpi-accent: #06B6D4;">
+            <div class="kpi-card-head">
+              <div class="kpi-title">سنوات التخرج المؤرشفة</div>
+              <div class="anx-icon-well cyan" style="width:36px; height:36px; font-size:17px">📅</div>
+            </div>
+            <div class="kpi-value" id="dbKpiYears">—</div>
+            <div class="kpi-trend" id="dbKpiYearsDetail">النطاق الزمني الكامل</div>
           </div>
-          <div class="dashboard-kpi-card" style="background: linear-gradient(135deg, #FF6F00, #E65100);">
-            <div class="kpi-icon">👨‍🎓</div>
-            <div class="kpi-title">إجمالي الطلاب الخريجين</div>
-            <div class="kpi-value" id="dbKpiStudents">-</div>
-            <div class="kpi-trend" id="dbKpiStudentsDetail">خريج مؤرشف</div>
-          </div>
-          <div class="dashboard-kpi-card" style="background: linear-gradient(135deg, #0288D1, #01579B);">
-            <div class="kpi-icon">📅</div>
-            <div class="kpi-title">عدد سنوات التخرج</div>
-            <div class="kpi-value" id="dbKpiYears">-</div>
-            <div class="kpi-trend" id="dbKpiYearsDetail">&nbsp;</div>
-          </div>
-          <div class="dashboard-kpi-card" style="background: linear-gradient(135deg, #388E3C, #1B5E20); position: relative;">
-            <button onclick="loadGlobalAnalytics(true)" title="تحديث أعداد التصدير" style="position: absolute; left: 12px; top: 12px; background: none; border: none; color: rgba(255,255,255,0.75); cursor: pointer; padding: 4px; font-size: 13px; display: flex; align-items: center; justify-content: center; transition: color 0.2s, transform 0.2s; outline: none;" onmouseover="this.style.color='#fff'; this.style.transform='rotate(180deg) scale(1.2)';" onmouseout="this.style.color='rgba(255,255,255,0.75)'; this.style.transform='rotate(0deg) scale(1)';" class="no-print" id="dbKpiExportRefreshBtn">
-              🔄
-            </button>
-            <div class="kpi-icon">📄</div>
-            <div class="kpi-title">عدد طلبات إصدار التأييد / وثيقة تخرج</div>
-            <div class="kpi-value" id="dbKpiExportCount">-</div>
-            <div class="kpi-trend" id="dbKpiExportDetail">تأييد عام: ٠ | خدمة: ٠ | دراسات: ٠</div>
+
+          <div class="dashboard-kpi-card" id="dbKpiUsersCard" style="--kpi-accent: #A855F7;">
+            <div class="kpi-card-head">
+              <div class="kpi-title">حسابات المستخدمين</div>
+              <div class="anx-icon-well violet" style="width:36px; height:36px; font-size:17px">👥</div>
+            </div>
+            <div class="kpi-value" id="dbKpiUsers">—</div>
+            <div class="kpi-trend" id="dbKpiUsersDetail">حسابات مفعّلة بالنظام</div>
           </div>
         </div>
 
-        <!-- شبكة الرسوم البيانية التفاعلية -->
+        <!-- 4. شبكة الرسوم البيانية التفاعلية (توزيع الحجم + الذكاء الديموغرافي) -->
         <div class="dashboard-charts-grid">
-          <!-- نمو وتوزيع الطلاب -->
+          <!-- نمو وتوزيع الطلاب مع مفتاح التبديل التفاعلي -->
           <div class="dashboard-chart-box">
             <div class="dashboard-chart-title">
-              <span>📊 أعداد الطلاب وتوزيع الحجم والتطور</span>
-              <span style="font-size:11px; opacity:0.8" id="chart1TitleDetail">منظور شامل</span>
+              <div>
+                <span>📊 توزيع الخريجين ونمو الدفعات</span>
+                <span class="dct-sub" id="chart1TitleDetail">التوزيع التفاعلي حسب السنوات الدراسية</span>
+              </div>
+              <div class="anx-segmented" id="mainChartModeSwitch">
+                <button type="button" class="anx-seg-btn active" id="chartMode_years" onclick="setMainChartMode('years')">السنوات</button>
+                <button type="button" class="anx-seg-btn" id="chartMode_depts" onclick="setMainChartMode('depts')">الأقسام</button>
+                <button type="button" class="anx-seg-btn" id="chartMode_colleges" onclick="setMainChartMode('colleges')">الكليات</button>
+              </div>
             </div>
             <div class="dashboard-chart-container">
               <canvas id="dbChartMain"></canvas>
             </div>
           </div>
-          <!-- توزيع الجنس والدور -->
-          <div class="dashboard-chart-box" style="display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div class="dashboard-chart-title" style="margin-bottom:8px">
-                <span>🚻 التوزيع الديموغرافي والدراسي</span>
+
+          <!-- التوزيع الديموغرافي والدراسي مع النسب والأشرطة المقارنة -->
+          <div class="dashboard-chart-box" style="display:flex; flex-direction:column;">
+            <div class="dashboard-chart-title">
+              <div>
+                <span>🎯 التوزيع الديموغرافي وأدوار التخرج</span>
+                <span class="dct-sub">تحليل النسب المئوية حسب الجنس والدور</span>
               </div>
-              <div style="display:flex; justify-content:space-around; align-items:center; gap:12px; height:280px">
-                <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
-                  <div style="font-size:11px; font-weight:700; color:var(--text-sub); margin-bottom:8px">الجنس (ذكور/إناث)</div>
-                  <div style="position:relative; width:130px; height:130px">
-                    <canvas id="dbChartGender"></canvas>
+            </div>
+            <div class="anx-demo-split" style="flex:1">
+              <!-- لوحة الجنس -->
+              <div class="anx-demo-panel">
+                <div class="anx-demo-panel-title">توزيع الجنس</div>
+                <div class="anx-donut-wrap">
+                  <canvas id="dbChartGender"></canvas>
+                  <div class="anx-donut-center">
+                    <strong id="genderCenterPct">—</strong>
+                    <span id="genderCenterLbl">—</span>
                   </div>
                 </div>
-                <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
-                  <div style="font-size:11px; font-weight:700; color:var(--text-sub); margin-bottom:8px">الدور (أول/ثاني)</div>
-                  <div style="position:relative; width:130px; height:130px">
-                    <canvas id="dbChartAttempt"></canvas>
+                <div class="anx-demo-legend">
+                  <div class="anx-ratio-bar">
+                    <div id="genderBarMale" style="background:#38BDF8; width:50%; transition:width .4s"></div>
+                    <div id="genderBarFemale" style="background:#F43F5E; width:50%; transition:width .4s"></div>
+                  </div>
+                  <div class="anx-legend-row">
+                    <span class="anx-legend-name"><span class="anx-dot" style="background:#38BDF8"></span>ذكور</span>
+                    <span id="genderStatMale">0 (0%)</span>
+                  </div>
+                  <div class="anx-legend-row">
+                    <span class="anx-legend-name"><span class="anx-dot" style="background:#F43F5E"></span>إناث</span>
+                    <span id="genderStatFemale">0 (0%)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- لوحة الدور -->
+              <div class="anx-demo-panel">
+                <div class="anx-demo-panel-title">دور التخرج</div>
+                <div class="anx-donut-wrap">
+                  <canvas id="dbChartAttempt"></canvas>
+                  <div class="anx-donut-center">
+                    <strong id="attemptCenterPct">—</strong>
+                    <span id="attemptCenterLbl">—</span>
+                  </div>
+                </div>
+                <div class="anx-demo-legend">
+                  <div class="anx-ratio-bar">
+                    <div id="attemptBarFirst" style="background:#F59E0B; width:50%; transition:width .4s"></div>
+                    <div id="attemptBarSecond" style="background:#10B981; width:50%; transition:width .4s"></div>
+                  </div>
+                  <div class="anx-legend-row">
+                    <span class="anx-legend-name"><span class="anx-dot" style="background:#F59E0B"></span>الدور الأول</span>
+                    <span id="attemptStatFirst">0 (0%)</span>
+                  </div>
+                  <div class="anx-legend-row">
+                    <span class="anx-legend-name"><span class="anx-dot" style="background:#10B981"></span>الدور الثاني</span>
+                    <span id="attemptStatSecond">0 (0%)</span>
                   </div>
                 </div>
               </div>
@@ -2355,30 +2920,36 @@ header .spacer { flex: 1; }
           </div>
         </div>
 
-        <!-- الرسم البياني الإضافي: تقدم المعدلات عبر السنوات -->
-        <div class="dashboard-chart-box" style="margin-bottom: 24px;">
+        <!-- 5. مؤشر المسار الأكاديمي ومتوسط المعدلات عبر السنوات -->
+        <div class="dashboard-chart-box" style="margin-bottom: 20px;">
           <div class="dashboard-chart-title">
-            <span>📈 اتجاهات التحصيل العلمي ومتوسط المعدلات الدراسية</span>
-            <span style="font-size:11px; opacity:0.8">متوسط المعدلات العامة للطلاب الخريجين</span>
+            <div>
+              <span>📈 المسار الزمني للتحصيل العلمي ومتوسط المعدلات</span>
+              <span class="dct-sub">تتبع تطور متوسط معدلات الخريجين عبر السنوات الأكاديمية</span>
+            </div>
+            <div class="anx-gpa-badges">
+              <span class="anx-gpa-badge">المتوسط العام: <strong id="gpaBadgeAvg">—</strong></span>
+              <span class="anx-gpa-badge">أعلى دفعة: <strong id="gpaBadgePeak">—</strong></span>
+              <span class="anx-gpa-badge">أحدث دفعة: <strong id="gpaBadgeLatest">—</strong></span>
+            </div>
           </div>
-          <div class="dashboard-chart-container" style="height: 180px;">
+          <div class="dashboard-chart-container" style="height: 220px;">
             <canvas id="dbChartGpaTrend"></canvas>
           </div>
         </div>
 
-        <!-- الجداول التفصيلية وعلامات التبويب الخاصة بها -->
+        <!-- 6. الجداول الإحصائية التفصيلية -->
         <div class="dashboard-chart-box">
-          <div class="dashboard-tables-tabs">
-            <button class="dashboard-tab-trigger active" id="dbTabTriggerDepts" onclick="switchDbTableTab('depts')">📋 جدول إحصائيات الأقسام والتخصصات</button>
-            <button class="dashboard-tab-trigger" id="dbTabTriggerYears" onclick="switchDbTableTab('years')">📅 أرشيف السنوات الأكاديمية</button>
+          <div class="anx-tables-head">
+            <div class="dashboard-tables-tabs">
+              <button class="dashboard-tab-trigger active" id="dbTabTriggerDepts" onclick="switchDbTableTab('depts')">📋 إحصائيات الأقسام والتخصصات</button>
+              <button class="dashboard-tab-trigger" id="dbTabTriggerYears" onclick="switchDbTableTab('years')">📅 أرشيف السنوات الأكاديمية</button>
+            </div>
+            <input type="text" id="dbTableDeptsSearch" class="search-input" placeholder="🔍 تصفية سريعة في الجدول..." oninput="filterDashboardTables()" style="width: 260px; font-size:12.5px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--text-main); outline: none; font-family: 'Cairo', sans-serif">
           </div>
 
           <!-- جدول الأقسام -->
           <div id="dbTableSection_depts">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
-              <span style="font-size:12px; color:var(--text-sub)" id="dbTableDeptsTitle">تفصيل الأقسام العلمية وتوزيع طلبتها</span>
-              <input type="text" id="dbTableDeptsSearch" class="search-input" placeholder="🔍 ابحث في الأقسام أو الكليات..." oninput="filterDashboardTables()" style="width: 250px; font-size:12px; padding: 6px 12px; border-radius: var(--radius-sm)">
-            </div>
             <div style="overflow-x:auto">
               <table class="admin-table">
                 <thead>
@@ -2386,16 +2957,16 @@ header .spacer { flex: 1; }
                     <th>الكلية</th>
                     <th>السنة الدراسية</th>
                     <th>القسم / الفرع</th>
-                    <th>عدد الطلاب (الخريجين)</th>
+                    <th>إجمالي الخريجين</th>
                     <th>الذكور</th>
                     <th>الإناث</th>
                     <th>الدور الأول</th>
                     <th>الدور الثاني</th>
-                    <th>متوسط المعدل العام</th>
+                    <th>متوسط المعدل</th>
                   </tr>
                 </thead>
                 <tbody id="dbTableDeptsTbody">
-                  <tr><td colspan="9" style="text-align:center; padding:20px; color:var(--text-muted)">⏳ جارِ تحميل وتجميع البيانات الإحصائية للمنظومة...</td></tr>
+                  <tr><td colspan="9" style="text-align:center; padding:24px; color:var(--text-muted)">⏳ جارِ تحميل وتجميع البيانات الإحصائية للمنظومة...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2403,9 +2974,6 @@ header .spacer { flex: 1; }
 
           <!-- جدول السنوات -->
           <div id="dbTableSection_years" style="display:none">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
-              <span style="font-size:12px; color:var(--text-sub)">الأرشيف التاريخي لمخرجات السنوات الأكاديمية</span>
-            </div>
             <div style="overflow-x:auto">
               <table class="admin-table">
                 <thead>
@@ -2417,11 +2985,11 @@ header .spacer { flex: 1; }
                     <th>إناث</th>
                     <th>دور أول</th>
                     <th>دور ثاني</th>
-                    <th>متوسط المعدل الأكاديمي للدفعة</th>
+                    <th>متوسط معدل الدفعة</th>
                   </tr>
                 </thead>
                 <tbody id="dbTableYearsTbody">
-                  <tr><td colspan="8" style="text-align:center; padding:20px; color:var(--text-muted)">⏳ جارِ تحميل وتجميع البيانات الإحصائية للمنظومة...</td></tr>
+                  <tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted)">⏳ جارِ تحميل وتجميع البيانات الإحصائية للمنظومة...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -5880,13 +6448,43 @@ function updateDeptFilterOptions() {
   }
 }
 
+let _mainChartMode = 'years'; // 'years' | 'depts' | 'colleges'
+
+function setMainChartMode(mode) {
+  _mainChartMode = mode;
+  ['years', 'depts', 'colleges'].forEach(m => {
+    const btn = document.getElementById('chartMode_' + m);
+    if (btn) btn.classList.toggle('active', m === mode);
+  });
+  applyDashboardFilters();
+}
+
+function resetDashboardFilters() {
+  const role = sessionStorage.getItem('xlRole') || 'editor';
+  const collegeSel = document.getElementById('dbFilterCollege');
+  const yearSel = document.getElementById('dbFilterYear');
+  const deptSel = document.getElementById('dbFilterDept');
+  if (role !== 'admin' && collegeSel) collegeSel.value = 'ALL';
+  if (yearSel) yearSel.value = 'ALL';
+  updateDeptFilterOptions();
+  if (deptSel) deptSel.value = 'ALL';
+  applyDashboardFilters();
+}
+
 function applyDashboardFilters() {
   const collegeVal = document.getElementById('dbFilterCollege').value;
   const yearVal = document.getElementById('dbFilterYear').value;
   const deptVal = document.getElementById('dbFilterDept').value;
-  
+
   if (!_dashboardData) return;
-  
+
+  const role = sessionStorage.getItem('xlRole') || 'editor';
+  const resetBtn = document.getElementById('dbResetFiltersBtn');
+  if (resetBtn) {
+    const hasFilter = (role !== 'admin' && collegeVal !== 'ALL') || yearVal !== 'ALL' || deptVal !== 'ALL';
+    resetBtn.style.display = hasFilter ? 'inline-flex' : 'none';
+  }
+
   // تصفية السجلات التجميعية
   const filtered = _dashboardData.rawAggregated.filter(row => {
     const matchClg = (collegeVal === 'ALL' || row.collegeName === collegeVal);
@@ -5894,7 +6492,7 @@ function applyDashboardFilters() {
     const matchDept = (deptVal === 'ALL' || row.dept === deptVal);
     return matchClg && matchYear && matchDept;
   });
-  
+
   // حساب المؤشرات
   let totalStudents = 0;
   let totalMale = 0;
@@ -5903,79 +6501,102 @@ function applyDashboardFilters() {
   let totalSecond = 0;
   let sumGpa = 0;
   let gpaCount = 0;
-  
+
   const activeColleges = new Set();
   const activeYears = new Set();
   const activeDepts = new Set();
-  
+
   filtered.forEach(row => {
     totalStudents += row.studentCount;
     activeColleges.add(row.collegeName);
     activeYears.add(row.year);
     activeDepts.add(row.dept);
-    
-    if (row.gender === 'ذكر') {
-      totalMale += row.studentCount;
-    } else if (row.gender === 'أنثى') {
-      totalFemale += row.studentCount;
-    }
-    
-    if (row.attempt === 'الأول') {
-      totalFirst += row.studentCount;
-    } else if (row.attempt === 'الثاني') {
-      totalSecond += row.studentCount;
-    }
-    
+
+    if (row.gender === 'ذكر') totalMale += row.studentCount;
+    else if (row.gender === 'أنثى') totalFemale += row.studentCount;
+
+    if (row.attempt === 'الأول') totalFirst += row.studentCount;
+    else if (row.attempt === 'الثاني') totalSecond += row.studentCount;
+
     if (row.avgGpa > 0) {
       sumGpa += row.avgGpa * row.studentCount;
       gpaCount += row.studentCount;
     }
   });
-  
+
   const avgGpaValue = gpaCount > 0 ? parseFloat((sumGpa / gpaCount).toFixed(2)) : 0;
-  
-  // تحديث بطاقات الأداء KPIs
-  const role = sessionStorage.getItem('xlRole') || 'editor';
-  const kpiCollegeCardTitle = document.querySelector('#dbKpiColleges').parentElement.querySelector('.kpi-title');
+
+  // تحديث بطاقة الخريجين الرئيسية والمؤشرات الفرعية
+  document.getElementById('dbKpiStudents').textContent = totalStudents.toLocaleString('en-US');
+  document.getElementById('dbKpiStudentsDetail').textContent = totalStudents > 0 ? 'سجل خريج مؤرشف في D1' : 'لا توجد سجلات';
+
+  const heroAvgEl = document.getElementById('anxHeroAvgGpa');
+  if (heroAvgEl) heroAvgEl.textContent = avgGpaValue > 0 ? avgGpaValue.toFixed(2) + '%' : '—';
+
+  const attemptTotal = totalFirst + totalSecond;
+  const firstPct = attemptTotal > 0 ? Math.round((totalFirst / attemptTotal) * 100) : 0;
+  const heroFirstEl = document.getElementById('anxHeroFirstRate');
+  if (heroFirstEl) heroFirstEl.textContent = attemptTotal > 0 ? firstPct + '%' : '—';
+
+  const genderTotal = totalMale + totalFemale;
+  const malePct = genderTotal > 0 ? Math.round((totalMale / genderTotal) * 100) : 0;
+  const femalePct = genderTotal > 0 ? (100 - malePct) : 0;
+  const heroGenderEl = document.getElementById('anxHeroGenderSplit');
+  if (heroGenderEl) {
+    heroGenderEl.innerHTML = genderTotal > 0
+      ? `<span style="color:#38BDF8">${malePct}% ذ</span> <span style="opacity:.4">/</span> <span style="color:#F43F5E">${femalePct}% أ</span>`
+      : '—';
+  }
+
+  // تحديث البطاقات التنظيمية الـ 4
+  const kpiCollegeCardTitle = document.getElementById('dbKpiCollegesTitle');
   if (role === 'admin') {
     if (kpiCollegeCardTitle) kpiCollegeCardTitle.textContent = 'الكلية الحالية';
-    document.getElementById('dbKpiColleges').textContent = '١';
-    document.getElementById('dbKpiCollegesDetail').textContent = sessionStorage.getItem('xlCollegeName');
+    document.getElementById('dbKpiColleges').textContent = '1';
+    document.getElementById('dbKpiCollegesDetail').textContent = sessionStorage.getItem('xlCollegeName') || '—';
   } else {
     if (kpiCollegeCardTitle) kpiCollegeCardTitle.textContent = 'الكليات والمؤسسات';
-    document.getElementById('dbKpiColleges').textContent = collegeVal === 'ALL' ? activeColleges.size : 1;
-    document.getElementById('dbKpiCollegesDetail').textContent = collegeVal === 'ALL' ? 'كلية مسجلة ونشطة' : collegeVal;
+    const registeredCount = (_dashboardData.colleges && _dashboardData.colleges.length) || activeColleges.size;
+    document.getElementById('dbKpiColleges').textContent = collegeVal === 'ALL' ? registeredCount : 1;
+    document.getElementById('dbKpiCollegesDetail').textContent = collegeVal === 'ALL'
+      ? `${activeColleges.size} كلية تحتوي بيانات خريجين`
+      : collegeVal;
   }
-  
-  document.getElementById('dbKpiDepts').textContent = activeDepts.size;
-  const deptsDetailEl = document.getElementById('dbKpiDeptsDetail');
-  deptsDetailEl.textContent = deptVal === 'ALL' ? 'قسم علمي وفرع مفعل' : deptVal;
-  
-  const activeDeptsArr = Array.from(activeDepts).filter(d => d && d !== 'غير محدد');
+
+  const activeDeptsArr = Array.from(activeDepts).filter(d => d && d !== 'غير محدد').sort();
+  document.getElementById('dbKpiDepts').textContent = activeDeptsArr.length || activeDepts.size;
+  document.getElementById('dbKpiDeptsDetail').textContent = deptVal === 'ALL' ? 'قسم / فرع نشط' : deptVal;
+
   const deptsListEl = document.getElementById('dbKpiDeptsList');
   deptsListEl.innerHTML = '';
-  activeDeptsArr.forEach(dept => {
-    const item = document.createElement('div');
-    item.style.display = 'flex';
-    item.style.alignItems = 'flex-start';
-    item.style.gap = '6px';
-    item.innerHTML = `<span style="color: rgba(255,255,255,0.6); font-size: 8px; margin-top: 4px;">▪</span> <span>${dept}</span>`;
-    deptsListEl.appendChild(item);
+  activeDeptsArr.slice(0, 6).forEach(dept => {
+    const chip = document.createElement('span');
+    chip.className = 'anx-dept-chip';
+    chip.textContent = dept;
+    deptsListEl.appendChild(chip);
   });
-  
-  document.getElementById('dbKpiUsers').textContent = _dashboardData.summary.totalUsers;
-  
-  document.getElementById('dbKpiStudents').textContent = totalStudents.toLocaleString('ar-EG');
-  document.getElementById('dbKpiStudentsDetail').textContent = 'سجل خريج مؤرشف';
-  
-  document.getElementById('dbKpiYears').textContent = activeYears.size;
-  const yearsDetailEl = document.getElementById('dbKpiYearsDetail');
-  if (yearVal === 'ALL') {
-    yearsDetailEl.innerHTML = '&nbsp;';
-  } else {
-    yearsDetailEl.textContent = yearVal;
+  if (activeDeptsArr.length > 6) {
+    const more = document.createElement('span');
+    more.className = 'anx-dept-chip';
+    more.textContent = `+${activeDeptsArr.length - 6} أخرى`;
+    deptsListEl.appendChild(more);
   }
-  
+
+  document.getElementById('dbKpiUsers').textContent = (_dashboardData.summary.totalUsers || 0).toLocaleString('en-US');
+
+  const sortedActiveYears = Array.from(activeYears).filter(Boolean).sort();
+  document.getElementById('dbKpiYears').textContent = sortedActiveYears.length;
+  const yearsDetailEl = document.getElementById('dbKpiYearsDetail');
+  if (yearVal !== 'ALL') {
+    yearsDetailEl.textContent = 'السنة المحددة: ' + yearVal;
+  } else if (sortedActiveYears.length >= 2) {
+    yearsDetailEl.textContent = `${sortedActiveYears[0]} ← ${sortedActiveYears[sortedActiveYears.length - 1]}`;
+  } else if (sortedActiveYears.length === 1) {
+    yearsDetailEl.textContent = sortedActiveYears[0];
+  } else {
+    yearsDetailEl.textContent = 'لا توجد سنوات';
+  }
+
   // حساب أعداد طلبات التصدير
   let exportCounts = { general: 0, service: 0, postgrad: 0, total: 0 };
   if (_dashboardData.exportCounters) {
@@ -6002,16 +6623,22 @@ function applyDashboardFilters() {
       }
     }
   }
-  
-  document.getElementById('dbKpiExportCount').textContent = exportCounts.total.toLocaleString('ar-EG');
+
+  document.getElementById('dbKpiExportCount').textContent = exportCounts.total.toLocaleString('en-US');
   document.getElementById('dbKpiExportDetail').textContent = `عام: ${exportCounts.general} | خدمة: ${exportCounts.service} | دراسات: ${exportCounts.postgrad}`;
-  
-  // رسم المخططات البيانية
+  const expG = document.getElementById('anxExpGeneral');
+  const expS = document.getElementById('anxExpService');
+  const expP = document.getElementById('anxExpPostgrad');
+  if (expG) expG.textContent = exportCounts.general.toLocaleString('en-US');
+  if (expS) expS.textContent = exportCounts.service.toLocaleString('en-US');
+  if (expP) expP.textContent = exportCounts.postgrad.toLocaleString('en-US');
+
+  // رسم المخططات البيانية الاحترافية
   renderMainChart(filtered, collegeVal);
   renderGenderChart(totalMale, totalFemale);
   renderAttemptChart(totalFirst, totalSecond);
-  renderGpaTrendChart(filtered);
-  
+  renderGpaTrendChart(filtered, avgGpaValue);
+
   // بناء الجداول الإحصائية
   renderDashboardTables(filtered);
 }
@@ -6020,58 +6647,73 @@ function renderMainChart(filtered, collegeFilter) {
   const canvas = document.getElementById('dbChartMain');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  
+
   if (_dbCharts.main) {
     _dbCharts.main.destroy();
     _dbCharts.main = null;
   }
-  
+
   const labels = [];
   const counts = [];
   const titleDetail = document.getElementById('chart1TitleDetail');
-  
-  if (collegeFilter === 'ALL') {
-    const collegeGroups = {};
+
+  const groups = {};
+  if (_mainChartMode === 'years') {
     filtered.forEach(row => {
-      collegeGroups[row.collegeName] = (collegeGroups[row.collegeName] || 0) + row.studentCount;
+      const k = row.year || 'غير محدد';
+      groups[k] = (groups[k] || 0) + row.studentCount;
     });
-    
-    Object.keys(collegeGroups).sort().forEach(name => {
-      labels.push(name);
-      counts.push(collegeGroups[name]);
+    Object.keys(groups).sort().forEach(k => { labels.push(k); counts.push(groups[k]); });
+    if (titleDetail) titleDetail.textContent = 'تطور أعداد الخريجين عبر السنوات الدراسية';
+  } else if (_mainChartMode === 'depts') {
+    filtered.forEach(row => {
+      const k = row.dept || 'غير محدد';
+      groups[k] = (groups[k] || 0) + row.studentCount;
     });
-    
-    if (titleDetail) titleDetail.textContent = 'توزيع الطلاب الكلي عبر الكليات';
+    Object.keys(groups).sort((a, b) => groups[b] - groups[a]).forEach(k => { labels.push(k); counts.push(groups[k]); });
+    if (titleDetail) titleDetail.textContent = 'توزيع أعداد الخريجين حسب الأقسام العلمية';
   } else {
-    const deptGroups = {};
     filtered.forEach(row => {
-      deptGroups[row.dept] = (deptGroups[row.dept] || 0) + row.studentCount;
+      const k = row.collegeName || 'غير محدد';
+      groups[k] = (groups[k] || 0) + row.studentCount;
     });
-    
-    Object.keys(deptGroups).sort().forEach(name => {
-      labels.push(name);
-      counts.push(deptGroups[name]);
-    });
-    
-    if (titleDetail) titleDetail.textContent = 'توزيع طلاب كليـة ' + collegeFilter + ' حسب الأقسام';
+    Object.keys(groups).sort((a, b) => groups[b] - groups[a]).forEach(k => { labels.push(k); counts.push(groups[k]); });
+    if (titleDetail) titleDetail.textContent = 'توزيع أعداد الخريجين حسب الكليات';
   }
-  
+
   const isDark = document.body.getAttribute('data-theme') === 'dark';
-  const barColor = collegeFilter === 'ALL' ? '#00796B' : '#1565C0';
-  const gridColor = isDark ? '#2C3E3B' : '#E0EFED';
-  const textColor = isDark ? '#A5B8B5' : '#1A2E2B';
+  const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,77,64,0.08)';
+  const textColor = isDark ? '#A5B8B5' : '#4A6360';
+
+  const grad = ctx.createLinearGradient(0, 0, 0, 290);
+  if (_mainChartMode === 'years') {
+    grad.addColorStop(0, '#14B8A6');
+    grad.addColorStop(1, 'rgba(13, 148, 136, 0.25)');
+  } else if (_mainChartMode === 'depts') {
+    grad.addColorStop(0, '#38BDF8');
+    grad.addColorStop(1, 'rgba(2, 132, 199, 0.25)');
+  } else {
+    grad.addColorStop(0, '#A855F7');
+    grad.addColorStop(1, 'rgba(126, 34, 206, 0.25)');
+  }
+
+  const borderStroke = _mainChartMode === 'years' ? '#2DD4BF' : (_mainChartMode === 'depts' ? '#38BDF8' : '#C084FC');
+  const totalAll = counts.reduce((a, b) => a + b, 0) || 1;
 
   _dbCharts.main = new Chart(ctx, {
     type: 'bar',
     data: {
       labels: labels,
       datasets: [{
-        label: 'عدد الطلاب',
+        label: 'عدد الخريجين',
         data: counts,
-        backgroundColor: barColor,
-        borderRadius: 6,
-        borderWidth: 0,
-        maxBarThickness: 45
+        backgroundColor: grad,
+        borderColor: borderStroke,
+        borderWidth: 1.5,
+        borderRadius: { topLeft: 10, topRight: 10, bottomLeft: 0, bottomRight: 0 },
+        borderSkipped: 'bottom',
+        maxBarThickness: 46,
+        hoverBackgroundColor: borderStroke
       }]
     },
     options: {
@@ -6080,23 +6722,36 @@ function renderMainChart(filtered, collegeFilter) {
       plugins: {
         legend: { display: false },
         tooltip: {
-          titleFont: { family: 'Cairo', size: 12 },
+          backgroundColor: isDark ? '#0F1716' : '#1A2E2B',
+          titleFont: { family: 'Cairo', size: 12.5, weight: 'bold' },
           bodyFont: { family: 'Cairo', size: 12 },
-          rtl: true
+          padding: 12,
+          cornerRadius: 10,
+          rtl: true,
+          callbacks: {
+            label: function(c) {
+              const pct = ((c.raw / totalAll) * 100).toFixed(1);
+              return ` ${c.raw.toLocaleString('en-US')} خريج (${pct}%)`;
+            }
+          }
         }
       },
       scales: {
         x: {
           grid: { display: false },
+          border: { display: false },
           ticks: {
-            font: { family: 'Cairo', size: 10, weight: 'bold' },
+            font: { family: 'Cairo', size: 11, weight: '700' },
             color: textColor
           }
         },
         y: {
-          grid: { color: gridColor },
+          beginAtZero: true,
+          border: { display: false, dash: [4, 4] },
+          grid: { color: gridColor, drawTicks: false },
           ticks: {
-            font: { family: 'Cairo', size: 10 },
+            padding: 8,
+            font: { family: 'Tajawal', size: 11, weight: '700' },
             color: textColor
           }
         }
@@ -6109,46 +6764,67 @@ function renderGenderChart(male, female) {
   const canvas = document.getElementById('dbChartGender');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  
+
   if (_dbCharts.gender) {
     _dbCharts.gender.destroy();
     _dbCharts.gender = null;
   }
-  
-  const isDark = document.body.getAttribute('data-theme') === 'dark';
-  const textColor = isDark ? '#A5B8B5' : '#1A2E2B';
-  
-  if (male === 0 && female === 0) {
-    return;
-  }
 
+  const total = male + female;
+  const malePct = total > 0 ? ((male / total) * 100).toFixed(1) : '0.0';
+  const femalePct = total > 0 ? ((female / total) * 100).toFixed(1) : '0.0';
+
+  const cPct = document.getElementById('genderCenterPct');
+  const cLbl = document.getElementById('genderCenterLbl');
+  const sMale = document.getElementById('genderStatMale');
+  const sFemale = document.getElementById('genderStatFemale');
+  const bMale = document.getElementById('genderBarMale');
+  const bFemale = document.getElementById('genderBarFemale');
+
+  if (cPct && cLbl) {
+    if (total === 0) {
+      cPct.textContent = '0%';
+      cLbl.textContent = 'لا بيانات';
+    } else if (male >= female) {
+      cPct.textContent = Math.round(Number(malePct)) + '%';
+      cLbl.textContent = 'ذكور';
+    } else {
+      cPct.textContent = Math.round(Number(femalePct)) + '%';
+      cLbl.textContent = 'إناث';
+    }
+  }
+  if (sMale) sMale.textContent = `${male.toLocaleString('en-US')} (${malePct}%)`;
+  if (sFemale) sFemale.textContent = `${female.toLocaleString('en-US')} (${femalePct}%)`;
+  if (bMale) bMale.style.width = (total > 0 ? malePct : 50) + '%';
+  if (bFemale) bFemale.style.width = (total > 0 ? femalePct : 50) + '%';
+
+  if (total === 0) return;
+
+  const isDark = document.body.getAttribute('data-theme') === 'dark';
   _dbCharts.gender = new Chart(ctx, {
     type: 'doughnut',
     data: {
-      labels: ['ذكور 🔵', 'إناث 🟣'],
+      labels: ['ذكور', 'إناث'],
       datasets: [{
         data: [male, female],
-        backgroundColor: ['#1E88E5', '#D81B60'],
-        borderWidth: isDark ? 2 : 0,
-        borderColor: isDark ? '#1E2927' : '#ffffff'
+        backgroundColor: ['#38BDF8', '#F43F5E'],
+        borderWidth: 3,
+        borderColor: isDark ? '#16201F' : '#F5FAFA',
+        hoverOffset: 5
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: '65%',
+      cutout: '72%',
       plugins: {
-        legend: {
-          position: 'bottom',
-          labels: {
-            font: { family: 'Cairo', size: 9, weight: 'bold' },
-            color: textColor,
-            boxWidth: 10
-          }
-        },
+        legend: { display: false },
         tooltip: {
           rtl: true,
-          bodyFont: { family: 'Cairo', size: 11 }
+          backgroundColor: isDark ? '#0F1716' : '#1A2E2B',
+          bodyFont: { family: 'Cairo', size: 11.5 },
+          padding: 10,
+          cornerRadius: 8
         }
       }
     }
@@ -6159,102 +6835,143 @@ function renderAttemptChart(first, second) {
   const canvas = document.getElementById('dbChartAttempt');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  
+
   if (_dbCharts.attempt) {
     _dbCharts.attempt.destroy();
     _dbCharts.attempt = null;
   }
-  
-  const isDark = document.body.getAttribute('data-theme') === 'dark';
-  const textColor = isDark ? '#A5B8B5' : '#1A2E2B';
-  
-  if (first === 0 && second === 0) {
-    return;
-  }
 
+  const total = first + second;
+  const firstPct = total > 0 ? ((first / total) * 100).toFixed(1) : '0.0';
+  const secondPct = total > 0 ? ((second / total) * 100).toFixed(1) : '0.0';
+
+  const cPct = document.getElementById('attemptCenterPct');
+  const cLbl = document.getElementById('attemptCenterLbl');
+  const sFirst = document.getElementById('attemptStatFirst');
+  const sSecond = document.getElementById('attemptStatSecond');
+  const bFirst = document.getElementById('attemptBarFirst');
+  const bSecond = document.getElementById('attemptBarSecond');
+
+  if (cPct && cLbl) {
+    if (total === 0) {
+      cPct.textContent = '0%';
+      cLbl.textContent = 'لا بيانات';
+    } else if (first >= second) {
+      cPct.textContent = Math.round(Number(firstPct)) + '%';
+      cLbl.textContent = 'دور أول';
+    } else {
+      cPct.textContent = Math.round(Number(secondPct)) + '%';
+      cLbl.textContent = 'دور ثاني';
+    }
+  }
+  if (sFirst) sFirst.textContent = `${first.toLocaleString('en-US')} (${firstPct}%)`;
+  if (sSecond) sSecond.textContent = `${second.toLocaleString('en-US')} (${secondPct}%)`;
+  if (bFirst) bFirst.style.width = (total > 0 ? firstPct : 50) + '%';
+  if (bSecond) bSecond.style.width = (total > 0 ? secondPct : 50) + '%';
+
+  if (total === 0) return;
+
+  const isDark = document.body.getAttribute('data-theme') === 'dark';
   _dbCharts.attempt = new Chart(ctx, {
     type: 'doughnut',
     data: {
-      labels: ['دور أول 🥇', 'دور ثاني 🥈'],
+      labels: ['الدور الأول', 'الدور الثاني'],
       datasets: [{
         data: [first, second],
-        backgroundColor: ['#FFB300', '#F57C00'],
-        borderWidth: isDark ? 2 : 0,
-        borderColor: isDark ? '#1E2927' : '#ffffff'
+        backgroundColor: ['#F59E0B', '#10B981'],
+        borderWidth: 3,
+        borderColor: isDark ? '#16201F' : '#F5FAFA',
+        hoverOffset: 5
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: '65%',
+      cutout: '72%',
       plugins: {
-        legend: {
-          position: 'bottom',
-          labels: {
-            font: { family: 'Cairo', size: 9, weight: 'bold' },
-            color: textColor,
-            boxWidth: 10
-          }
-        },
+        legend: { display: false },
         tooltip: {
           rtl: true,
-          bodyFont: { family: 'Cairo', size: 11 }
+          backgroundColor: isDark ? '#0F1716' : '#1A2E2B',
+          bodyFont: { family: 'Cairo', size: 11.5 },
+          padding: 10,
+          cornerRadius: 8
         }
       }
     }
   });
 }
 
-function renderGpaTrendChart(filtered) {
+function renderGpaTrendChart(filtered, overallAvg) {
   const canvas = document.getElementById('dbChartGpaTrend');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  
+
   if (_dbCharts.gpa) {
     _dbCharts.gpa.destroy();
     _dbCharts.gpa = null;
   }
-  
-  const isDark = document.body.getAttribute('data-theme') === 'dark';
-  const textColor = isDark ? '#A5B8B5' : '#1A2E2B';
-  const gridColor = isDark ? '#2C3E3B' : '#E0EFED';
-  
+
   const yearGroups = {};
   filtered.forEach(row => {
     if (row.avgGpa > 0) {
-      if (!yearGroups[row.year]) {
-        yearGroups[row.year] = { sumGpa: 0, count: 0 };
-      }
+      if (!yearGroups[row.year]) yearGroups[row.year] = { sumGpa: 0, count: 0 };
       yearGroups[row.year].sumGpa += row.avgGpa * row.studentCount;
       yearGroups[row.year].count += row.studentCount;
     }
   });
-  
+
   const labels = Object.keys(yearGroups).sort();
   const dataPoints = labels.map(y => {
     const g = yearGroups[y];
     return g.count > 0 ? parseFloat((g.sumGpa / g.count).toFixed(2)) : 0;
   });
-  
-  if (labels.length === 0) {
-    return;
+
+  const avgBadge = document.getElementById('gpaBadgeAvg');
+  const peakBadge = document.getElementById('gpaBadgePeak');
+  const latestBadge = document.getElementById('gpaBadgeLatest');
+  if (avgBadge) avgBadge.textContent = overallAvg > 0 ? overallAvg.toFixed(2) + '%' : '—';
+  if (peakBadge) {
+    if (dataPoints.length > 0) {
+      const maxVal = Math.max(...dataPoints);
+      const maxYr = labels[dataPoints.indexOf(maxVal)];
+      peakBadge.textContent = `${maxVal.toFixed(2)}% (${maxYr})`;
+    } else peakBadge.textContent = '—';
   }
+  if (latestBadge) {
+    latestBadge.textContent = dataPoints.length > 0 ? `${dataPoints[dataPoints.length - 1].toFixed(2)}% (${labels[labels.length - 1]})` : '—';
+  }
+
+  if (labels.length === 0) return;
+
+  const isDark = document.body.getAttribute('data-theme') === 'dark';
+  const textColor = isDark ? '#A5B8B5' : '#4A6360';
+  const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,77,64,0.08)';
+
+  const areaGrad = ctx.createLinearGradient(0, 0, 0, 220);
+  areaGrad.addColorStop(0, 'rgba(16, 185, 129, 0.34)');
+  areaGrad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+  const minVal = Math.max(50, Math.floor(Math.min(...dataPoints) - 5));
+  const maxVal = Math.min(100, Math.ceil(Math.max(...dataPoints) + 5));
 
   _dbCharts.gpa = new Chart(ctx, {
     type: 'line',
     data: {
       labels: labels,
       datasets: [{
-        label: 'معدل التحصيل العلمي (%)',
+        label: 'متوسط المعدل العام (%)',
         data: dataPoints,
-        borderColor: '#43A047',
-        backgroundColor: 'rgba(67, 160, 71, 0.06)',
+        borderColor: '#10B981',
+        backgroundColor: areaGrad,
         fill: true,
-        tension: 0.3,
-        borderWidth: 2.5,
-        pointBackgroundColor: '#43A047',
-        pointRadius: 4,
-        pointHoverRadius: 6
+        tension: 0.38,
+        borderWidth: 3,
+        pointBackgroundColor: '#10B981',
+        pointBorderColor: isDark ? '#1E2927' : '#ffffff',
+        pointBorderWidth: 2.5,
+        pointRadius: 5,
+        pointHoverRadius: 7
       }]
     },
     options: {
@@ -6264,24 +6981,35 @@ function renderGpaTrendChart(filtered) {
         legend: { display: false },
         tooltip: {
           rtl: true,
-          bodyFont: { family: 'Cairo', size: 11 }
+          backgroundColor: isDark ? '#0F1716' : '#1A2E2B',
+          titleFont: { family: 'Cairo', size: 12, weight: 'bold' },
+          bodyFont: { family: 'Cairo', size: 12 },
+          padding: 11,
+          cornerRadius: 10,
+          callbacks: {
+            label: c => ` متوسط المعدل: ${c.raw}%`
+          }
         }
       },
       scales: {
         x: {
           grid: { display: false },
+          border: { display: false },
           ticks: {
-            font: { family: 'Cairo', size: 10, weight: 'bold' },
+            font: { family: 'Cairo', size: 11, weight: '700' },
             color: textColor
           }
         },
         y: {
-          min: 50,
-          max: 100,
-          grid: { color: gridColor },
+          min: minVal,
+          max: maxVal,
+          border: { display: false },
+          grid: { color: gridColor, drawTicks: false },
           ticks: {
-            font: { family: 'Cairo', size: 10 },
-            color: textColor
+            padding: 8,
+            font: { family: 'Tajawal', size: 11, weight: '700' },
+            color: textColor,
+            callback: v => v + '%'
           }
         }
       }
@@ -6293,7 +7021,14 @@ function renderDashboardTables(filtered) {
   const deptsTbody = document.getElementById('dbTableDeptsTbody');
   if (!deptsTbody) return;
   deptsTbody.innerHTML = '';
-  
+
+  const formatGpaPill = (sum, cnt) => {
+    if (!cnt) return '<span style="color:var(--text-muted)">—</span>';
+    const v = sum / cnt;
+    const cls = v >= 75 ? 'high' : (v >= 68 ? 'mid' : 'low');
+    return `<span class="anx-gpa-pill ${cls}">${v.toFixed(2)}%</span>`;
+  };
+
   const deptGroups = {};
   filtered.forEach(row => {
     const key = row.collegeName + '||' + row.year + '||' + row.dept;
@@ -6311,55 +7046,54 @@ function renderDashboardTables(filtered) {
         gpaCount: 0
       };
     }
-    
+
     const g = deptGroups[key];
     g.total += row.studentCount;
     if (row.gender === 'ذكر') g.males += row.studentCount;
     else if (row.gender === 'أنثى') g.females += row.studentCount;
-    
+
     if (row.attempt === 'الأول') g.first += row.studentCount;
     else if (row.attempt === 'الثاني') g.second += row.studentCount;
-    
+
     if (row.avgGpa > 0) {
       g.sumGpa += row.avgGpa * row.studentCount;
       g.gpaCount += row.studentCount;
     }
   });
-  
+
   const deptRows = Object.values(deptGroups);
-  
+
   if (deptRows.length === 0) {
-    deptsTbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:20px; color:var(--text-muted)">📭 لا توجد بيانات مطابقة لخيارات التصفية</td></tr>';
+    deptsTbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--text-muted)">📭 لا توجد بيانات مطابقة لخيارات التصفية</td></tr>';
   } else {
     deptRows.sort((a, b) => {
       if (a.year !== b.year) return b.year.localeCompare(a.year);
       if (a.collegeName !== b.collegeName) return a.collegeName.localeCompare(b.collegeName);
       return a.dept.localeCompare(b.dept);
     });
-    
+
     deptRows.forEach(r => {
-      const avg = r.gpaCount > 0 ? (r.sumGpa / r.gpaCount).toFixed(2) + '%' : '-';
       const tr = document.createElement('tr');
       tr.setAttribute('data-search', (r.collegeName + ' ' + r.year + ' ' + r.dept).toLowerCase());
       tr.innerHTML = `
-        <td style="font-weight:700; color:var(--primary-dark)">${r.collegeName}</td>
-        <td><span class="badge" style="background:var(--primary-light); color:var(--primary-dark); font-weight:700">${r.year}</span></td>
-        <td style="text-align:right; font-weight:600">${r.dept}</td>
-        <td style="font-weight:700">${r.total}</td>
-        <td style="color:#1E88E5; font-weight:600">${r.males}</td>
-        <td style="color:#D81B60; font-weight:600">${r.females}</td>
-        <td>${r.first}</td>
-        <td>${r.second}</td>
-        <td style="font-weight:700; color:var(--success)">${avg}</td>
+        <td style="font-weight:800; color:var(--text-main)">${escapeHtml(r.collegeName)}</td>
+        <td><span class="code-pill">${escapeHtml(r.year)}</span></td>
+        <td style="text-align:right; font-weight:700">${escapeHtml(r.dept)}</td>
+        <td style="font-weight:900; font-size:14px">${r.total}</td>
+        <td><span class="anx-gender-pill male">${r.males}</span></td>
+        <td><span class="anx-gender-pill female">${r.females}</span></td>
+        <td style="font-weight:700">${r.first}</td>
+        <td style="font-weight:700; color:var(--text-sub)">${r.second}</td>
+        <td>${formatGpaPill(r.sumGpa, r.gpaCount)}</td>
       `;
       deptsTbody.appendChild(tr);
     });
   }
-  
+
   const yearsTbody = document.getElementById('dbTableYearsTbody');
   if (!yearsTbody) return;
   yearsTbody.innerHTML = '';
-  
+
   const yearGroups = {};
   filtered.forEach(row => {
     const key = row.year;
@@ -6376,47 +7110,46 @@ function renderDashboardTables(filtered) {
         gpaCount: 0
       };
     }
-    
+
     const g = yearGroups[key];
     g.colleges.add(row.collegeName);
     g.total += row.studentCount;
     if (row.gender === 'ذكر') g.males += row.studentCount;
     else if (row.gender === 'أنثى') g.females += row.studentCount;
-    
+
     if (row.attempt === 'الأول') g.first += row.studentCount;
     else if (row.attempt === 'الثاني') g.second += row.studentCount;
-    
+
     if (row.avgGpa > 0) {
       g.sumGpa += row.avgGpa * row.studentCount;
       g.gpaCount += row.studentCount;
     }
   });
-  
+
   const yearRows = Object.values(yearGroups);
-  
+
   if (yearRows.length === 0) {
-    yearsTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:var(--text-muted)">📭 لا توجد بيانات مطابقة لخيارات التصفية</td></tr>';
+    yearsTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted)">📭 لا توجد بيانات مطابقة لخيارات التصفية</td></tr>';
   } else {
     yearRows.sort((a, b) => b.year.localeCompare(a.year));
-    
+
     yearRows.forEach(r => {
-      const avg = r.gpaCount > 0 ? (r.sumGpa / r.gpaCount).toFixed(2) + '%' : '-';
       const tr = document.createElement('tr');
       tr.setAttribute('data-search', r.year.toLowerCase());
       tr.innerHTML = `
-        <td><span class="badge" style="background:var(--primary); color:#fff; padding:6px 14px; font-weight:700">${r.year}</span></td>
-        <td>${Array.from(r.colleges).join('، ')}</td>
-        <td style="font-weight:700">${r.total}</td>
-        <td style="color:#1E88E5; font-weight:600">${r.males}</td>
-        <td style="color:#D81B60; font-weight:600">${r.females}</td>
-        <td>${r.first}</td>
-        <td>${r.second}</td>
-        <td style="font-weight:700; color:var(--success)">${avg}</td>
+        <td><span class="db-badge" style="font-family:monospace">${escapeHtml(r.year)}</span></td>
+        <td style="font-weight:700">${escapeHtml(Array.from(r.colleges).join('، '))}</td>
+        <td style="font-weight:900; font-size:14px">${r.total}</td>
+        <td><span class="anx-gender-pill male">${r.males}</span></td>
+        <td><span class="anx-gender-pill female">${r.females}</span></td>
+        <td style="font-weight:700">${r.first}</td>
+        <td style="font-weight:700; color:var(--text-sub)">${r.second}</td>
+        <td>${formatGpaPill(r.sumGpa, r.gpaCount)}</td>
       `;
       yearsTbody.appendChild(tr);
     });
   }
-  
+
   filterDashboardTables();
 }
 
