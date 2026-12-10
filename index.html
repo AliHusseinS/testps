@@ -2962,7 +2962,7 @@ body[data-theme="dark"] .yc-share-pct {
           <div class="wph-desc" id="wphDesc">التقرير الإحصائي الدوري لأعداد الخريجين، التوزيع الديموغرافي، ومؤشرات التحصيل العلمي</div>
         </div>
       </div>
-      <div class="wph-status-pill">
+      <div class="wph-status-pill" id="wphStatusPill">
         <span class="sidebar-cloud-dot"></span>
         <span id="settingsFoot">جاهز</span>
       </div>
@@ -6513,8 +6513,8 @@ const WORKSPACE_TAB_META = {
   },
   lookup: {
     iconName: 'graduation-cap',
-    title: 'استعلام الطلاب والسنوات',
-    desc: 'البحث السريع في أرشيف الطلبة الخريجين وتصدير تأييدات التخرج الرسمية'
+    title: 'إصدار تأييد تخرج',
+    desc: ''
   },
   college: {
     iconName: 'building-2',
@@ -6651,7 +6651,15 @@ function switchMainTab(tabName) {
       wphIcon.innerHTML = meta.iconName ? ic(meta.iconName, 18) : '';
     }
     if (wphTitle) wphTitle.textContent = (tabName === 'analytics' && role === 'admin' && meta.adminTitle) ? meta.adminTitle : meta.title;
-    if (wphDesc) wphDesc.textContent = meta.desc;
+    if (wphDesc) {
+      wphDesc.textContent = meta.desc || '';
+      wphDesc.style.display = meta.desc ? '' : 'none';
+    }
+  }
+
+  const statusPill = document.getElementById('wphStatusPill');
+  if (statusPill) {
+    statusPill.style.display = (tabName === 'lookup') ? 'none' : 'inline-flex';
   }
 
   closeMobileSidebar();
@@ -6660,7 +6668,7 @@ function switchMainTab(tabName) {
     loadGlobalAnalytics();
   } else if (tabName === 'lookup') {
     const foot = document.getElementById('settingsFoot');
-    if (foot) foot.textContent = `إجمالي الطلبة: ${_allStudents.length} • السنوات: ${_yearSheetsData.length}`;
+    if (foot) foot.textContent = '';
   } else if (tabName === 'college') {
     loadCollegeSettings();
   } else if (tabName === 'colleges_list') {
