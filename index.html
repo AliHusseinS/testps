@@ -11,101 +11,107 @@
 
 <style>
 :root {
-  /* نظام الألوان المؤسسي الموحّد — جامعة الكوفة (الوضع الفاتح) */
-  --primary: #0F5C52;
-  --primary-dark: #0A453E;
-  --primary-light: #2C7A70;
-  --primary-tint: rgba(15, 92, 82, 0.08);
-  --primary-border: rgba(15, 92, 82, 0.22);
-  --accent: #9A7434;
-  --accent-light: #FAF5EA;
+  /* نظام الألوان المؤسسي الموحّد — مطابق لهوية j.physplan.com (الوضع الفاتح) */
+  --primary: #0284C7;
+  --primary-dark: #0369A1;
+  --primary-light: #38BDF8;
+  --navy: #0F172A;
+  --navy-hover: #1E293B;
+  --primary-tint: #EFF8FF;
+  --primary-border: #BAE6FD;
+  --accent: #D97706;
+  --accent-light: #FFF4CB;
 
-  /* سطوح محايدة هادئة (ورق أبيض نقي + رمادي حجري خفيف) */
-  --bg: #F4F6F6;
+  /* سطوح ثلجية ناعمة وبطاقات بيضاء صافية */
+  --bg: #F5F9FC;
   --surface: #FFFFFF;
-  --surface-alt: #F8FAFA;
-  --surface-trans: #F8FAFA;
-  --border: #DCE3E2;
-  --text-main: #172120;
-  --text-sub: #4E5E5C;
-  --text-muted: #7C8C8A;
+  --surface-alt: #F8FAFC;
+  --surface-trans: #F8FAFC;
+  --border: #E2E8F0;
+  --text-main: #0F172A;
+  --text-sub: #475569;
+  --text-muted: #64748B;
 
-  /* ألوان دلالية هادئة ومنضبطة */
-  --success: #1B6B53;
-  --success-bg: #ECF5F2;
-  --success-border: #BDD9D0;
-  --success-text: #145340;
-  --danger: #B83B32;
-  --danger-bg: #FBF0EF;
-  --danger-border: #E7C4C1;
-  --danger-text: #8F2A23;
-  --warning-bg: #FAF5EA;
-  --warning-border: #E4D2AD;
-  --warning-text: #78581E;
-  --info-bg: #EEF3F7;
-  --info-border: #C5D5E3;
-  --info-text: #294D6B;
+  /* ألوان دلالية متناغمة مع هوية المنظومة */
+  --success: #058B66;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
+  --success-text: #065F46;
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --danger-text: #991B1B;
+  --warning-bg: #FFFBEB;
+  --warning-border: #FDE68A;
+  --warning-text: #92400E;
+  --info-bg: #EFF8FF;
+  --info-border: #BAE6FD;
+  --info-text: #0369A1;
 
-  /* ترويسة وجداول بدون تدرجات صارخة */
-  --header-bg: #0A453E;
-  --table-hdr-bg-start: #F2F5F5;
-  --table-hdr-bg-end: #F2F5F5;
-  --table-seq-bg: #F6F8F8;
-  --table-row-even: #FAFCFC;
+  /* ترويسة كحلية محيطية ورؤوس جداول كحلية داكنة مطابقة للنظام الشقيق */
+  --header-bg: linear-gradient(110deg, #0E1D32 0%, #0C4365 55%, #093550 100%);
+  --table-hdr-bg-start: #0F172A;
+  --table-hdr-bg-end: #0F172A;
+  --table-hdr-text: #F8FAFC;
+  --table-seq-bg: #F8FAFC;
+  --table-row-even: #FAFCFF;
   --table-sticky-actions-bg: #FFFFFF;
 
-  --shadow-sm: 0 1px 3px rgba(17, 25, 24, 0.05);
-  --shadow-md: 0 4px 14px rgba(17, 25, 24, 0.08);
-  --shadow-lg: 0 12px 32px rgba(17, 25, 24, 0.12);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
   --radius: 8px;
   --radius-sm: 6px;
   --radius-pill: 50px;
 }
 
 body[data-theme="dark"] {
-  /* نظام الألوان المؤسسي الموحّد — جامعة الكوفة (الوضع الداكن) */
-  --primary: #2B8E82;
-  --primary-dark: #1F7268;
-  --primary-light: #5DB5AA;
-  --primary-tint: rgba(43, 142, 130, 0.14);
-  --primary-border: rgba(43, 142, 130, 0.30);
-  --accent: #BA9658;
-  --accent-light: rgba(186, 150, 88, 0.14);
+  /* نظام الألوان المؤسسي الموحّد — مطابق لهوية j.physplan.com (الوضع الداكن) */
+  --primary: #0EA5E9;
+  --primary-dark: #0284C7;
+  --primary-light: #38BDF8;
+  --navy: #0284C7;
+  --navy-hover: #0369A1;
+  --primary-tint: rgba(14, 165, 233, 0.13);
+  --primary-border: rgba(56, 189, 248, 0.28);
+  --accent: #F59E0B;
+  --accent-light: rgba(245, 158, 11, 0.14);
 
-  --bg: #111515;
-  --surface: #181E1E;
-  --surface-alt: #1E2626;
-  --surface-trans: #1E2626;
-  --border: #2A3434;
-  --text-main: #E6ECEB;
-  --text-sub: #9DAEAD;
-  --text-muted: #6E7F7E;
+  --bg: #0B1120;
+  --surface: #0F172A;
+  --surface-alt: #172236;
+  --surface-trans: #172236;
+  --border: #243247;
+  --text-main: #F1F5F9;
+  --text-sub: #94A3B8;
+  --text-muted: #64748B;
 
-  --success: #349174;
-  --success-bg: rgba(52, 145, 116, 0.14);
-  --success-border: rgba(52, 145, 116, 0.30);
-  --success-text: #7CCAB0;
-  --danger: #D05B52;
-  --danger-bg: rgba(208, 91, 82, 0.14);
-  --danger-border: rgba(208, 91, 82, 0.30);
-  --danger-text: #E89993;
-  --warning-bg: rgba(186, 150, 88, 0.14);
-  --warning-border: rgba(186, 150, 88, 0.32);
-  --warning-text: #DFC086;
-  --info-bg: rgba(91, 141, 184, 0.14);
-  --info-border: rgba(91, 141, 184, 0.30);
-  --info-text: #92B9DA;
+  --success: #10B981;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(16, 185, 129, 0.30);
+  --success-text: #6EE7B7;
+  --danger: #EF4444;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.30);
+  --danger-text: #FCA5A5;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.32);
+  --warning-text: #FCD34D;
+  --info-bg: rgba(14, 165, 233, 0.14);
+  --info-border: rgba(56, 189, 248, 0.30);
+  --info-text: #7DD3FC;
 
-  --header-bg: #132322;
-  --table-hdr-bg-start: #1E2626;
-  --table-hdr-bg-end: #1E2626;
-  --table-seq-bg: #1B2323;
-  --table-row-even: #161C1C;
-  --table-sticky-actions-bg: #181E1E;
+  --header-bg: linear-gradient(110deg, #091322 0%, #0C2D48 58%, #092136 100%);
+  --table-hdr-bg-start: #172236;
+  --table-hdr-bg-end: #172236;
+  --table-hdr-text: #E2E8F0;
+  --table-seq-bg: #131D30;
+  --table-row-even: #121B2E;
+  --table-sticky-actions-bg: #0F172A;
 
-  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.30);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.38);
-  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
 
 /* ===== بطاقة اختيار السنة الدراسية مخصصة ===== */
@@ -266,8 +272,8 @@ header .spacer { flex: 1; }
   gap: 7px;
   padding: 10px 22px;
   border-radius: 8px;
-  border: 1px solid var(--primary-dark);
-  background: var(--primary);
+  border: 1px solid var(--navy);
+  background: var(--navy);
   color: #fff;
   font-family: 'Cairo', sans-serif;
   font-size: 13.5px;
@@ -276,7 +282,7 @@ header .spacer { flex: 1; }
   transition: background .15s;
   white-space: nowrap;
 }
-.lookup-search-btn:hover { background: var(--primary-dark); }
+.lookup-search-btn:hover { background: var(--navy-hover); border-color: var(--navy-hover); }
 
 .lookup-clear-btn {
   display: inline-flex;
@@ -301,18 +307,18 @@ header .spacer { flex: 1; }
   background: var(--surface-alt);
 }
 
-/* ===== الأزرار (موحّدة بدون تدرجات صارخة) ===== */
+/* ===== الأزرار (موحّدة بنمط j.physplan.com — كحلي داكن رئيسي) ===== */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 18px; border: 1px solid transparent; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; white-space: nowrap; }
 .btn-primary,
-.btn-success { background: var(--primary); border-color: var(--primary-dark); color: #fff; box-shadow: none; }
+.btn-success { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: none; }
 .btn-primary:hover,
-.btn-success:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+.btn-success:hover { background: var(--navy-hover); border-color: var(--navy-hover); color: #fff; }
 .btn-primary:disabled,
 .btn-success:disabled { opacity: .55; cursor: not-allowed; }
 .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; box-shadow: none; }
 .btn-danger:hover { opacity: .92; }
 .btn-ghost { background: var(--surface); color: var(--text-sub); border: 1px solid var(--border); }
-.btn-ghost:hover { border-color: var(--primary); color: var(--primary); background: var(--surface-alt); }
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-tint); }
 
 /* أزرار التصدير الرسمية داخل بطاقة الطالب (تصميم مؤسسي هادئ وموحّد) */
 .btn-export-general,
@@ -329,12 +335,12 @@ header .spacer { flex: 1; }
   transition: background .15s, border-color .15s, color .15s;
 }
 .btn-export-general {
-  background: var(--primary);
-  border-color: var(--primary-dark);
+  background: var(--navy);
+  border-color: var(--navy);
   color: #ffffff;
 }
 .btn-export-general:hover:not(:disabled) {
-  background: var(--primary-dark);
+  background: var(--navy-hover);
   transform: none;
   box-shadow: none;
 }
@@ -431,15 +437,15 @@ header .spacer { flex: 1; }
 
 .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
 .field { background: var(--surface); padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--border); transition: border-color .2s, box-shadow .2s; }
-.field:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,105,92,.08); }
+.field:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-tint); }
 .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; letter-spacing: .2px; }
 .field input { width: 100%; padding: 8px 0; font-family: 'Cairo', sans-serif; font-size: 14px; color: var(--text-main); border: none; border-bottom: 1.5px solid var(--border); background: transparent; transition: border-color .2s; direction: rtl; }
 .field input:focus { outline: none; border-bottom-color: var(--primary); }
 .field input::placeholder { color: var(--text-muted); font-size: 13px; }
-.field input[readonly] { color: var(--primary-dark); font-weight: 700; cursor: default; }
+.field input[readonly] { color: var(--text-main); font-weight: 700; cursor: default; }
 
 /* ===== شريط الإجراءات السفلي ===== */
-.actions-bar { background: var(--surface); border-top: 2px solid var(--border); padding: 16px 32px; display: flex; align-items: center; gap: 12px; justify-content: center; position: sticky; bottom: 0; z-index: 90; box-shadow: 0 -4px 20px rgba(0,77,64,.07); flex-wrap: wrap; }
+.actions-bar { background: var(--surface); border-top: 1px solid var(--border); padding: 14px 28px; display: flex; align-items: center; gap: 12px; justify-content: center; position: sticky; bottom: 0; z-index: 90; flex-wrap: wrap; }
 
 /* ===== Toast ===== */
 /* ===== نظام الأيقونات الموحّد (Iconify Lucide — icones.js.org) ===== */
@@ -650,16 +656,16 @@ body[data-theme="dark"] .year-card:hover {
   font-size: 10.5px;
   font-weight: 700;
   color: var(--primary);
-  background: rgba(0, 105, 92, 0.1);
-  border: 1px solid rgba(0, 105, 92, 0.22);
+  background: var(--primary-tint);
+  border: 1px solid var(--primary-border);
   padding: 2px 8px;
   border-radius: 5px;
   line-height: 1.4;
 }
 body[data-theme="dark"] .yc-newest-tag {
   color: var(--primary-light);
-  background: rgba(38, 166, 154, 0.14);
-  border-color: rgba(38, 166, 154, 0.3);
+  background: var(--primary-tint);
+  border-color: var(--primary-border);
 }
 
 .yc-mid {
@@ -931,9 +937,9 @@ body[data-theme="dark"] .yc-newest-tag {
 #ysmTable { width: 100%; border-collapse: separate; border-spacing: 0; direction: rtl; min-width: max-content; }
 #ysmTable thead { background: var(--table-hdr-bg-start); position: sticky; top: 0; z-index: 5; }
 #ysmTable thead th {
-  padding: 12px 14px; font-size: 12px; font-weight: 800;
-  color: var(--text-sub); text-align: center;
-  border-bottom: 1.5px solid var(--border);
+  padding: 12px 14px; font-size: 12px; font-weight: 700;
+  color: var(--table-hdr-text); text-align: center;
+  border-bottom: 1px solid var(--border);
   white-space: nowrap; min-width: 110px;
 }
 #ysmTable thead th.col-seq { min-width: 50px; width: 50px; position: sticky; right: 0; background: var(--table-hdr-bg-start); z-index: 6; }
@@ -1072,30 +1078,30 @@ body[data-theme="dark"] .yc-newest-tag {
 #logoutBtn.show { display: inline-flex; }
 #logoutBtn:hover { background: var(--danger); border-color: var(--danger); }
 
-/* ===== شاشة تسجيل الدخول وشاشة التحميل (تصميم مؤسسي موحّد) ===== */
-#xlo { position: fixed; inset: 0; z-index: 9999; background: #0A3832; display: flex; align-items: center; justify-content: center; }
-#loadOverlay { position: fixed; inset: 0; z-index: 9998; background: #0A3832; display: none; align-items: center; justify-content: center; }
+/* ===== شاشة تسجيل الدخول وشاشة التحميل (مطابقة لهوية j.physplan.com) ===== */
+#xlo { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(120deg, #0E1D32 0%, #0C4365 55%, #093550 100%); display: flex; align-items: center; justify-content: center; }
+#loadOverlay { position: fixed; inset: 0; z-index: 9998; background: linear-gradient(120deg, #0E1D32 0%, #0C4365 55%, #093550 100%); display: none; align-items: center; justify-content: center; }
 #loadOverlay.show { display: flex; }
-.xlc { background: #FFFFFF; border: 1px solid #DCE3E2; border-radius: 10px; padding: 36px 34px 26px; width: 380px; max-width: 94vw; box-shadow: 0 20px 50px rgba(0,0,0,.28); text-align: center; animation: xlci .35s ease-out; }
+.xlc { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 36px 34px 26px; width: 380px; max-width: 94vw; box-shadow: 0 20px 50px rgba(9,25,45,.32); text-align: center; animation: xlci .35s ease-out; }
 @keyframes xlci { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.xll { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; overflow: hidden; border: 2px solid #DCE3E2; }
+.xll { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0; }
 .xll img { width: 100%; height: 100%; object-fit: cover; }
-.xlc h2 { color: #172120; font-size: 1.28rem; font-weight: 800; margin-bottom: 3px; }
-.xlc p { color: #4E5E5C; font-size: .8rem; margin-bottom: 22px; }
+.xlc h2 { color: #0F172A; font-size: 1.28rem; font-weight: 800; margin-bottom: 3px; }
+.xlc p { color: #475569; font-size: .8rem; margin-bottom: 22px; }
 .xlf { margin-bottom: 14px; text-align: right; }
-.xlf label { display: flex; align-items: center; gap: 6px; color: #4E5E5C; font-weight: 700; font-size: .8rem; margin-bottom: 6px; }
-.xlf input { width: 100%; padding: 10px 13px; border-radius: 6px; border: 1px solid #DCE3E2; font-family: 'Cairo', sans-serif; font-size: .9rem; color: #172120; background: #F8FAFA; direction: ltr; text-align: left; outline: none; transition: border-color .15s, background .15s; }
-.xlf input:focus { border-color: #0F5C52; background: #FFFFFF; }
-.xle { background: #FBF0EF; color: #8F2A23; border-radius: 6px; padding: 8px 12px; font-size: .8rem; border: 1px solid #E7C4C1; display: none; margin-bottom: 12px; text-align: center; }
+.xlf label { display: flex; align-items: center; gap: 6px; color: #475569; font-weight: 700; font-size: .8rem; margin-bottom: 6px; }
+.xlf input { width: 100%; padding: 10px 13px; border-radius: 6px; border: 1px solid #E2E8F0; font-family: 'Cairo', sans-serif; font-size: .9rem; color: #0F172A; background: #F8FAFC; direction: ltr; text-align: left; outline: none; transition: border-color .15s, background .15s; }
+.xlf input:focus { border-color: #0284C7; background: #FFFFFF; box-shadow: 0 0 0 3px #EFF8FF; }
+.xle { background: #FEF2F2; color: #991B1B; border-radius: 6px; padding: 8px 12px; font-size: .8rem; border: 1px solid #FECACA; display: none; margin-bottom: 12px; text-align: center; }
 .xle.show { display: block; }
-.xlb { width: 100%; padding: 11px; border-radius: 6px; border: 1px solid #0A453E; cursor: pointer; background: #0F5C52; color: #FFFFFF; font-family: 'Cairo', sans-serif; font-size: .92rem; font-weight: 700; transition: background .15s; margin-top: 4px; }
-.xlb:hover { background: #0A453E; }
+.xlb { width: 100%; padding: 11px; border-radius: 6px; border: 1px solid #0F172A; cursor: pointer; background: #0F172A; color: #FFFFFF; font-family: 'Cairo', sans-serif; font-size: .92rem; font-weight: 700; transition: background .15s; margin-top: 4px; }
+.xlb:hover { background: #1E293B; }
 .xlb:disabled { opacity: .65; cursor: not-allowed; }
-.xld { height: 1px; background: #DCE3E2; margin: 20px 0 14px; }
-.xlft { font-size: .73rem; color: #7C8C8A; line-height: 1.9; }
-.xlft b { display: block; color: #0F5C52; font-weight: 700; font-size: .8rem; }
-.xlft small { display: block; margin-top: 4px; font-size: .7rem; color: #7C8C8A; }
-.xlft small span { color: #0F5C52; font-weight: 700; }
+.xld { height: 1px; background: #E2E8F0; margin: 20px 0 14px; }
+.xlft { font-size: .73rem; color: #64748B; line-height: 1.9; }
+.xlft b { display: block; color: #0284C7; font-weight: 700; font-size: .8rem; }
+.xlft small { display: block; margin-top: 4px; font-size: .7rem; color: #64748B; }
+.xlft small span { color: #0F172A; font-weight: 700; }
 
   /* جداول لوحة التحكم للمدير العام */
   .admin-table {
@@ -1217,13 +1223,13 @@ body[data-theme="dark"] .yc-newest-tag {
     cursor: not-allowed;
   }
   .eu-btn-primary {
-    background: var(--primary);
-    border-color: var(--primary-dark);
+    background: var(--navy);
+    border-color: var(--navy);
     color: #ffffff;
   }
   .eu-btn-primary:hover {
-    background: var(--primary-dark);
-    border-color: var(--primary-dark);
+    background: var(--navy-hover);
+    border-color: var(--navy-hover);
     color: #ffffff;
   }
   .eu-btn-subtle {
@@ -1800,19 +1806,17 @@ body[data-theme="dark"] .yc-newest-tag {
     background: transparent;
   }
   .eu-stat-table thead th {
-    padding: 10px 12px;
+    padding: 11px 12px;
     font-size: 11.5px;
-    font-weight: 800;
-    color: var(--text-sub);
+    font-weight: 700;
+    color: var(--table-hdr-text);
     text-align: center;
-    background: transparent;
-    border-top: 2px solid var(--text-main);
+    background: var(--table-hdr-bg-start);
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
-  body[data-theme="dark"] .eu-stat-table thead th {
-    border-top-color: #6B807D;
-  }
+  .eu-stat-table thead th:first-child { border-radius: 0 6px 0 0; }
+  .eu-stat-table thead th:last-child { border-radius: 6px 0 0 0; }
   .eu-stat-table thead th.col-right,
   .eu-stat-table tbody td.col-right,
   .eu-stat-table tfoot td.col-right {
@@ -1838,7 +1842,7 @@ body[data-theme="dark"] .yc-newest-tag {
     text-align: center;
   }
   body[data-theme="dark"] .eu-stat-table tfoot td {
-    border-bottom-color: #6B807D;
+    border-bottom-color: #334155;
   }
   .eu-num {
     font-family: 'Tajawal', 'Cairo', sans-serif;
@@ -1873,12 +1877,12 @@ body[data-theme="dark"] .yc-newest-tag {
     border-radius: 50%;
     flex-shrink: 0;
   }
-  .eu-gpa-dot.high { background: #0F5C52; }
-  .eu-gpa-dot.mid  { background: #2E5573; }
-  .eu-gpa-dot.low  { background: #9A7434; }
-  body[data-theme="dark"] .eu-gpa-dot.high { background: #2B8E82; }
-  body[data-theme="dark"] .eu-gpa-dot.mid  { background: #4F7EA6; }
-  body[data-theme="dark"] .eu-gpa-dot.low  { background: #B08C52; }
+  .eu-gpa-dot.high { background: #058B66; }
+  .eu-gpa-dot.mid  { background: #0284C7; }
+  .eu-gpa-dot.low  { background: #D97706; }
+  body[data-theme="dark"] .eu-gpa-dot.high { background: #10B981; }
+  body[data-theme="dark"] .eu-gpa-dot.mid  { background: #38BDF8; }
+  body[data-theme="dark"] .eu-gpa-dot.low  { background: #F59E0B; }
 
   @media (max-width: 1180px) {
     .eu-kpi-band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2303,7 +2307,7 @@ body[data-theme="dark"] .yc-newest-tag {
     outline: none;
     border-color: var(--primary) !important;
     background: var(--surface) !important;
-    box-shadow: 0 0 0 3.5px rgba(0, 105, 92, 0.12);
+    box-shadow: 0 0 0 3px var(--primary-tint);
   }
   .main-section .field input[readonly] {
     opacity: 0.8;
@@ -2339,12 +2343,12 @@ body[data-theme="dark"] .yc-newest-tag {
     box-shadow: none;
   }
   .admin-table th {
-    background: var(--surface-alt);
-    color: var(--text-sub);
-    font-weight: 800;
+    background: var(--table-hdr-bg-start);
+    color: var(--table-hdr-text);
+    font-weight: 700;
     font-size: 12px;
     padding: 12px 14px;
-    border-bottom: 1.5px solid var(--border);
+    border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
   .admin-table td {
@@ -2808,7 +2812,7 @@ body[data-theme="dark"] .yc-newest-tag {
         id="exportTitleInput" 
         placeholder="مثال: دائرة التربية في محافظة النجف الأشرف"
         style="width:100%; padding:12px 14px; font-family:'Cairo',sans-serif; font-size:14px; color:var(--text-main); background:var(--surface-alt); border:1.5px solid var(--border); border-radius:var(--radius); transition:all .2s; direction:rtl;"
-        onfocus="this.style.borderColor='var(--primary)'; this.style.boxShadow='0 0 0 3px rgba(0,105,92,.1)'; this.style.background='#fff'"
+        onfocus="this.style.borderColor='var(--primary)'; this.style.boxShadow='0 0 0 3px var(--primary-tint)'; this.style.background='var(--surface)'"
         onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none'; this.style.background='var(--surface-alt)'"
         onkeypress="if(event.key==='Enter') doExport();"
       />
@@ -3284,16 +3288,16 @@ body[data-theme="dark"] .yc-newest-tag {
                 <div class="eu-demo-details">
                   <div class="eu-demo-heading">التوزيع حسب الجنس</div>
                   <div class="eu-ratio-track">
-                    <div id="genderBarMale" style="background:#2E5E7E; width:50%; transition:width .35s"></div>
-                    <div id="genderBarFemale" style="background:#9E4A5B; width:50%; transition:width .35s"></div>
+                    <div id="genderBarMale" style="background:#0284C7; width:50%; transition:width .35s"></div>
+                    <div id="genderBarFemale" style="background:#8B4A6B; width:50%; transition:width .35s"></div>
                   </div>
                   <div class="eu-legend-list">
                     <div class="eu-legend-row">
-                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchMale" style="background:#2E5E7E"></span>ذكور</span>
+                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchMale" style="background:#0284C7"></span>ذكور</span>
                       <span class="eu-legend-val" id="genderStatMale">0 (0%)</span>
                     </div>
                     <div class="eu-legend-row">
-                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchFemale" style="background:#9E4A5B"></span>إناث</span>
+                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchFemale" style="background:#8B4A6B"></span>إناث</span>
                       <span class="eu-legend-val" id="genderStatFemale">0 (0%)</span>
                     </div>
                   </div>
@@ -3312,16 +3316,16 @@ body[data-theme="dark"] .yc-newest-tag {
                 <div class="eu-demo-details">
                   <div class="eu-demo-heading">التوزيع حسب دور التخرج</div>
                   <div class="eu-ratio-track">
-                    <div id="attemptBarFirst" style="background:#0F766E; width:50%; transition:width .35s"></div>
-                    <div id="attemptBarSecond" style="background:#B47B2B; width:50%; transition:width .35s"></div>
+                    <div id="attemptBarFirst" style="background:#058B66; width:50%; transition:width .35s"></div>
+                    <div id="attemptBarSecond" style="background:#D97706; width:50%; transition:width .35s"></div>
                   </div>
                   <div class="eu-legend-list">
                     <div class="eu-legend-row">
-                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchFirst" style="background:#0F766E"></span>الدور الأول</span>
+                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchFirst" style="background:#058B66"></span>الدور الأول</span>
                       <span class="eu-legend-val" id="attemptStatFirst">0 (0%)</span>
                     </div>
                     <div class="eu-legend-row">
-                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchSecond" style="background:#B47B2B"></span>الدور الثاني</span>
+                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchSecond" style="background:#D97706"></span>الدور الثاني</span>
                       <span class="eu-legend-val" id="attemptStatSecond">0 (0%)</span>
                     </div>
                   </div>
@@ -6793,41 +6797,41 @@ function getEuChartPalette() {
   const isDark = document.body.getAttribute('data-theme') === 'dark';
   return isDark ? {
     isDark: true,
-    primaryBar: '#2B8E82',
-    primaryBarHover: '#37A396',
-    deptBar: '#4F7EA6',
-    deptBarHover: '#6694BA',
-    collegeBar: '#B08C52',
-    collegeBarHover: '#C4A066',
-    male: '#4F7EA6',
-    female: '#B46A7A',
-    first: '#2B8E82',
-    second: '#B08C52',
-    gpaLine: '#2B8E82',
-    gpaFill: 'rgba(43, 142, 130, 0.11)',
-    refLine: 'rgba(157, 174, 173, 0.45)',
-    grid: 'rgba(230, 236, 235, 0.08)',
-    tick: '#9DAEAD',
-    tooltipBg: '#111515',
-    ringBorder: '#181E1E'
+    primaryBar: '#0EA5E9',
+    primaryBarHover: '#38BDF8',
+    deptBar: '#475569',
+    deptBarHover: '#64748B',
+    collegeBar: '#D97706',
+    collegeBarHover: '#F59E0B',
+    male: '#38BDF8',
+    female: '#C07496',
+    first: '#10B981',
+    second: '#F59E0B',
+    gpaLine: '#38BDF8',
+    gpaFill: 'rgba(14, 165, 233, 0.12)',
+    refLine: 'rgba(148, 163, 184, 0.45)',
+    grid: 'rgba(241, 245, 249, 0.08)',
+    tick: '#94A3B8',
+    tooltipBg: '#0B1120',
+    ringBorder: '#0F172A'
   } : {
     isDark: false,
-    primaryBar: '#0F5C52',
-    primaryBarHover: '#0A453E',
-    deptBar: '#2E5573',
-    deptBarHover: '#23425A',
-    collegeBar: '#8A6934',
-    collegeBarHover: '#705326',
-    male: '#2E5573',
-    female: '#944A59',
-    first: '#0F5C52',
-    second: '#9A7434',
-    gpaLine: '#0F5C52',
-    gpaFill: 'rgba(15, 92, 82, 0.07)',
-    refLine: 'rgba(78, 94, 92, 0.42)',
-    grid: 'rgba(23, 33, 32, 0.07)',
-    tick: '#4E5E5C',
-    tooltipBg: '#172120',
+    primaryBar: '#0284C7',
+    primaryBarHover: '#0369A1',
+    deptBar: '#0F172A',
+    deptBarHover: '#1E293B',
+    collegeBar: '#0C4365',
+    collegeBarHover: '#093550',
+    male: '#0284C7',
+    female: '#8B4A6B',
+    first: '#058B66',
+    second: '#D97706',
+    gpaLine: '#0284C7',
+    gpaFill: 'rgba(2, 132, 199, 0.08)',
+    refLine: 'rgba(71, 85, 105, 0.42)',
+    grid: 'rgba(15, 23, 42, 0.07)',
+    tick: '#475569',
+    tooltipBg: '#0F172A',
     ringBorder: '#FFFFFF'
   };
 }
@@ -7956,7 +7960,7 @@ function exportDashboardReport() {
       <style>
         body {
           font-family: 'Cairo', sans-serif;
-          color: #1A2E2B;
+          color: #0F172A;
           margin: 34px 40px;
           line-height: 1.55;
           direction: rtl;
@@ -7967,31 +7971,31 @@ function exportDashboardReport() {
           display: flex;
           justify-content: space-between;
           align-items: flex-end;
-          border-bottom: 2px solid #004D40;
+          border-bottom: 2px solid #0F172A;
           padding-bottom: 14px;
           margin-bottom: 18px;
         }
         .masthead-eyebrow {
           font-size: 11px;
           font-weight: 700;
-          color: #00695C;
+          color: #0284C7;
           margin-bottom: 2px;
         }
         .masthead h1 {
           font-size: 20px;
           font-weight: 800;
           margin: 0;
-          color: #1A2E2B;
+          color: #0F172A;
         }
         .masthead-sub {
           font-size: 12px;
-          color: #5C7A76;
+          color: #475569;
           margin-top: 3px;
         }
         .masthead-date {
           text-align: left;
           font-size: 11px;
-          color: #5C7A76;
+          color: #475569;
           line-height: 1.7;
         }
         .meta-strip {
@@ -7999,35 +8003,35 @@ function exportDashboardReport() {
           flex-wrap: wrap;
           gap: 18px;
           padding: 9px 14px;
-          background: #F6F9F8;
-          border: 1px solid #D8E6E4;
+          background: #EFF8FF;
+          border: 1px solid #BAE6FD;
           border-radius: 4px;
           font-size: 11.5px;
-          color: #4A6360;
+          color: #334155;
           margin-bottom: 20px;
         }
-        .meta-strip strong { color: #1A2E2B; }
+        .meta-strip strong { color: #0F172A; }
         .kpi-strip {
           display: grid;
           grid-template-columns: repeat(5, 1fr);
-          border: 1px solid #D8E6E4;
-          border-top: 2px solid #00695C;
+          border: 1px solid #E2E8F0;
+          border-top: 2px solid #0284C7;
           border-radius: 4px;
           margin-bottom: 24px;
         }
         .kpi-cell {
           padding: 12px 14px;
-          border-left: 1px solid #D8E6E4;
+          border-left: 1px solid #E2E8F0;
         }
         .kpi-cell:last-child { border-left: none; }
-        .kpi-cell .k-lbl { font-size: 10.5px; font-weight: 700; color: #5C7A76; }
-        .kpi-cell .k-val { font-size: 22px; font-weight: 800; color: #1A2E2B; font-family: 'Tajawal', sans-serif; margin: 4px 0 2px; }
-        .kpi-cell .k-sub { font-size: 10px; color: #6E8884; }
+        .kpi-cell .k-lbl { font-size: 10.5px; font-weight: 700; color: #475569; }
+        .kpi-cell .k-val { font-size: 22px; font-weight: 800; color: #0F172A; font-family: 'Tajawal', sans-serif; margin: 4px 0 2px; }
+        .kpi-cell .k-sub { font-size: 10px; color: #64748B; }
         .sec-head {
           font-size: 13px;
           font-weight: 800;
-          color: #1A2E2B;
-          border-bottom: 1px solid #CBDCD9;
+          color: #0F172A;
+          border-bottom: 1px solid #CBD5E1;
           padding-bottom: 5px;
           margin: 22px 0 12px;
         }
@@ -8038,7 +8042,7 @@ function exportDashboardReport() {
           margin-bottom: 16px;
         }
         .fig-box {
-          border: 1px solid #D8E6E4;
+          border: 1px solid #E2E8F0;
           border-radius: 4px;
           padding: 12px 14px;
           text-align: center;
@@ -8046,10 +8050,10 @@ function exportDashboardReport() {
         .fig-title {
           font-size: 11.5px;
           font-weight: 800;
-          color: #1A2E2B;
+          color: #0F172A;
           text-align: right;
           margin-bottom: 8px;
-          border-bottom: 1px solid #EDF3F2;
+          border-bottom: 1px solid #F1F5F9;
           padding-bottom: 5px;
         }
         .fig-box img { max-width: 100%; height: auto; max-height: 205px; }
@@ -8063,24 +8067,22 @@ function exportDashboardReport() {
         }
         thead th {
           padding: 8px 9px;
-          border-top: 2px solid #1A2E2B;
-          border-bottom: 1px solid #B8CECA;
-          font-weight: 800;
-          color: #36504C;
+          background: #0F172A;
+          color: #F8FAFC;
+          font-weight: 700;
           text-align: center;
-          background: transparent;
         }
         tbody td {
           padding: 7px 9px;
-          border-bottom: 1px solid #E5EFED;
+          border-bottom: 1px solid #E2E8F0;
           text-align: center;
         }
         tfoot td {
           padding: 8px 9px;
-          border-top: 1.5px solid #5C7A76;
-          border-bottom: 2px solid #1A2E2B;
+          border-top: 1.5px solid #475569;
+          border-bottom: 2px solid #0F172A;
           font-weight: 800;
-          background: #F6F9F8;
+          background: #F8FAFC;
           text-align: center;
         }
         .col-right { text-align: right !important; }
@@ -8090,15 +8092,15 @@ function exportDashboardReport() {
           justify-content: space-between;
           margin-top: 32px;
           padding-top: 10px;
-          border-top: 1px solid #D8E6E4;
+          border-top: 1px solid #E2E8F0;
           font-size: 10.5px;
-          color: #6E8884;
+          color: #64748B;
         }
         .btn-print-exec {
           padding: 8px 16px;
           font-family: 'Cairo', sans-serif;
           font-weight: 700;
-          background: #004D40;
+          background: #0F172A;
           color: #fff;
           border: none;
           border-radius: 4px;
