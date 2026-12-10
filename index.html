@@ -762,29 +762,51 @@ body[data-theme="dark"] .yc-share-pct {
 
 .yc-foot {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 8px;
-  padding-top: 12px;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: auto;
   border-top: 1px solid var(--border);
   font-size: 12px;
 }
-.yc-dept-info {
-  color: var(--text-sub);
+.yc-dept-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.yc-dept-item {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 10.5px;
+  line-height: 1.45;
   font-weight: 600;
+  color: var(--text-sub);
+}
+.yc-dept-idx {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 /* زر فتح السجل المدمج الداكن (مطابق لزر Apply في Dribbble) */
 .yc-open-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   background: var(--navy);
   color: #FFFFFF;
-  padding: 5px 13px;
+  padding: 5px 12px;
   border-radius: 7px;
   font-weight: 700;
   font-size: 11.5px;
+  flex-shrink: 0;
+  white-space: nowrap;
   transition: background .15s ease;
 }
 .year-card:hover .yc-open-link {
@@ -817,7 +839,15 @@ body[data-theme="dark"] .yc-share-pct {
 .years-grid.list-view .yc-foot {
   border-top: none;
   padding-top: 0;
-  gap: 18px;
+  margin-top: 0;
+  align-items: center;
+  gap: 16px;
+}
+.years-grid.list-view .yc-dept-list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  flex: initial;
 }
 
 .year-card.empty { opacity: .6; }
@@ -4171,14 +4201,23 @@ function buildYearCards(yearSheets) {
   const maxCount = Math.max.apply(null, yearSheets.map(function(y) { return y.count || 0; })) || 1;
   const totalAll = yearSheets.reduce(function(sum, y) { return sum + (y.count || 0); }, 0);
 
-  // حساب عدد الأقسام الفعلية في كل سنة من بيانات الطلبة
+  // جمع أسماء الأقسام الفعلية في كل سنة مع توحيد التهجئة وإزالة التكرار
   const deptsBySheet = {};
   (_allStudents || []).forEach(function(st) {
     const sh = st._sheet;
     if (!sh) return;
-    if (!deptsBySheet[sh]) deptsBySheet[sh] = new Set();
-    const d = String(st['القسم'] || '').trim();
-    if (d) deptsBySheet[sh].add(d);
+    const raw = String(st['القسم'] || '').replace(/\s+/g, ' ').trim();
+    if (!raw) return;
+    const key = cleanDeptName(raw);
+    if (!key) return;
+    if (!deptsBySheet[sh]) deptsBySheet[sh] = {};
+    if (!deptsBySheet[sh][key]) {
+      deptsBySheet[sh][key] = { label: raw, count: 0 };
+    }
+    deptsBySheet[sh][key].count++;
+    if (/[إأ]/.test(raw) && !/[إأ]/.test(deptsBySheet[sh][key].label)) {
+      deptsBySheet[sh][key].label = raw;
+    }
   });
 
   updateYearsHeader(yearSheets.length, totalAll);
@@ -4198,9 +4237,15 @@ function buildYearCards(yearSheets) {
     };
 
     const progressPct = maxCount > 0 ? Math.round((ys.count / maxCount) * 100) : 0;
-    const sharePct = totalAll > 0 ? ((ys.count / totalAll) * 100).toFixed(1) : '0.0';
-    const deptCount = deptsBySheet[ys.sheetName] ? deptsBySheet[ys.sheetName].size : 0;
-    const deptLabel = deptCount > 0 ? (deptCount === 1 ? 'قسم علمي واحد' : (deptCount === 2 ? 'قسمان علميان' : deptCount + ' أقسام علمية')) : 'سجل الدفعة';
+    const deptMap = deptsBySheet[ys.sheetName] || {};
+    const deptNames = Object.keys(deptMap)
+      .map(function(k) { return deptMap[k].label; })
+      .sort(function(a, b) { return a.localeCompare(b, 'ar'); });
+    const deptHtml = deptNames.length > 0
+      ? '<div class="yc-dept-list">' + deptNames.map(function(d, i) {
+          return '<span class="yc-dept-item"><span class="yc-dept-idx">' + (i + 1) + '.</span>' + escapeHtml(d) + '</span>';
+        }).join('') + '</div>'
+      : '<div class="yc-dept-list"><span class="yc-dept-item">سجل الدفعة</span></div>';
 
     const deleteBtnHtml = canDelete
       ? '<button type="button" class="yc-delete-btn" title="حذف السنة الدراسية وكافة بياناتها" onclick="event.stopPropagation(); promptDeleteYear(\'' + escapeJs(ys.sheetName) + '\', \'' + escapeJs(ys.label) + '\')">' +
@@ -4211,7 +4256,7 @@ function buildYearCards(yearSheets) {
     card.innerHTML =
       '<div class="yc-top">' +
         '<div class="yc-year-meta">' +
-          '<span class="yc-year-caption">السنة الدراسية</span>' +
+          '<span class="yc-year-caption">خريجي دفعة</span>' +
           '<div class="yc-year-row">' +
             '<span class="yc-year-numbers">' + ys.yearStart + '<span class="yc-dash">–</span>' + ys.yearEnd + '</span>' +
             (isNewest ? '<span class="yc-newest-tag">الأحدث</span>' : '') +
@@ -4223,18 +4268,17 @@ function buildYearCards(yearSheets) {
         '<div class="yc-metric-line">' +
           '<div class="yc-count-inline">' +
             '<span class="yc-count-num">' + (ys.count || 0).toLocaleString('en-US') + '</span>' +
-            '<span class="yc-count-unit">خريج</span>' +
+            '<span class="yc-count-unit">متخرج</span>' +
           '</div>' +
-          '<span class="yc-share-pct">' + sharePct + '%</span>' +
         '</div>' +
         '<div class="yc-bar-track">' +
           '<div class="yc-progress-bar" style="width:' + progressPct + '%"></div>' +
         '</div>' +
       '</div>' +
       '<div class="yc-foot">' +
-        '<span class="yc-dept-info">' + escapeHtml(deptLabel) + '</span>' +
+        deptHtml +
         '<span class="yc-open-link">' +
-          'عرض السجل' +
+          'عرض' +
           ic('chevron-left', 14) +
         '</span>' +
       '</div>';
