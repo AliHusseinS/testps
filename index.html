@@ -353,43 +353,63 @@ body[data-theme="dark"] .search-wrapper { box-shadow: none; }
 .btn-ghost { background: var(--surface); color: var(--text-main); border: 1px solid var(--border); }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-tint); }
 
-/* أزرار التصدير الرسمية داخل بطاقة الطالب (تصميم مؤسسي هادئ وموحّد) */
+.ss-close-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-sub);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.ss-close-icon-btn:hover {
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+/* أزرار التصدير الرسمية داخل بطاقة الطالب (لون فاتح موحّد هادئ) */
 .btn-export-general,
 .btn-export-service,
 .btn-export-postgrad {
   border-radius: 8px;
-  padding: 9px 16px;
+  padding: 9px 18px;
   font-size: 13px;
   font-weight: 700;
   box-shadow: none;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-main);
+  border: 1px solid #C7E0F4;
+  background: #EBF5FC;
+  color: #1E4E75;
   transition: background .15s, border-color .15s, color .15s;
 }
-.btn-export-general {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #ffffff;
-}
-.btn-export-general:hover:not(:disabled) {
-  background: var(--navy-hover);
-  transform: none;
-  box-shadow: none;
-}
-.btn-export-service:hover:not(:disabled) {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: var(--surface-alt);
-  transform: none;
-  box-shadow: none;
-}
+.btn-export-general:hover:not(:disabled),
+.btn-export-service:hover:not(:disabled),
 .btn-export-postgrad:hover:not(:disabled) {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: var(--surface-alt);
+  background: #DCEEFB;
+  border-color: #93C5FD;
+  color: #0F3554;
   transform: none;
   box-shadow: none;
+}
+body[data-theme="dark"] .btn-export-general,
+body[data-theme="dark"] .btn-export-service,
+body[data-theme="dark"] .btn-export-postgrad {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #BAE6FD;
+}
+body[data-theme="dark"] .btn-export-general:hover:not(:disabled),
+body[data-theme="dark"] .btn-export-service:hover:not(:disabled),
+body[data-theme="dark"] .btn-export-postgrad:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.48);
+  color: #E0F2FE;
 }
 
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
@@ -917,19 +937,14 @@ body[data-theme="dark"] .yc-share-pct {
 
 /* شريط إصدار الوثائق المدمج أسفل سجل الطالب (غير عائم ولا يحجب الشاشة) */
 .dossier-actions-bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
   padding: 14px 20px;
   background: var(--surface-alt);
   border-top: 1px solid var(--border);
-}
-.dossier-actions-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-sub);
-  justify-self: start;
 }
 .dossier-actions-btns {
   display: flex;
@@ -937,17 +952,6 @@ body[data-theme="dark"] .yc-share-pct {
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
-  justify-self: center;
-}
-@media (max-width: 900px) {
-  .dossier-actions-bar {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-  .dossier-actions-label {
-    justify-self: center;
-  }
 }
 
 @media (max-width: 768px) {
@@ -3024,9 +3028,6 @@ body[data-theme="dark"] .yc-share-pct {
     <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
     بحث
   </button>
-  <button class="lookup-clear-btn" onclick="clearForm()">
-    تفريغ
-  </button>
 </div>
 
 <!-- ===== بطاقة سجل الخريج المحدد (تظهر مباشرة أسفل البحث مع أدوات الإصدار المدمجة) ===== -->
@@ -3041,27 +3042,22 @@ body[data-theme="dark"] .yc-share-pct {
         <div class="ss-meta" id="ssMeta">—</div>
       </div>
     </div>
-    <button class="lookup-clear-btn" onclick="clearSelectedStudent()">
-      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"></use></svg>
-      إغلاق السجل
+    <button type="button" class="ss-close-icon-btn" onclick="clearSelectedStudent()" title="إغلاق السجل" aria-label="إغلاق السجل">
+      <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"></use></svg>
     </button>
   </div>
   <div class="ss-grid" id="ssGrid"></div>
 
   <!-- شريط إصدار التأييدات المدمج داخل سجل الطالب -->
   <div class="dossier-actions-bar">
-    <span class="dossier-actions-label">إصدار وثيقة تأييد التخرج:</span>
     <div class="dossier-actions-btns">
       <button id="exportGeneralBtn" class="btn btn-export-general" onclick="confirmExport('general')" disabled>
-        <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-graduation-cap"></use></svg>
         تأييد تخرج عام
       </button>
       <button id="exportServiceBtn" class="btn btn-export-service" onclick="confirmExport('service')" disabled>
-        <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-landmark"></use></svg>
         تأييد مجلس الخدمة
       </button>
       <button id="exportPostgradBtn" class="btn btn-export-postgrad" onclick="confirmExport('postgrad')" disabled>
-        <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book-open"></use></svg>
         تأييد دراسات عليا
       </button>
     </div>
@@ -4258,7 +4254,6 @@ function buildYearCards(yearSheets) {
           '<span class="yc-year-caption">خريجي دفعة</span>' +
           '<div class="yc-year-row">' +
             '<span class="yc-year-numbers">' + ys.yearStart + '<span class="yc-dash">–</span>' + ys.yearEnd + '</span>' +
-            (isNewest ? '<span class="yc-newest-tag">الأحدث</span>' : '') +
           '</div>' +
         '</div>' +
         deleteBtnHtml +
@@ -5496,7 +5491,7 @@ function showSelectedStudent(student) {
   // العنوان والميتا
   document.getElementById('ssName').textContent = student._name || '—';
   document.getElementById('ssMeta').textContent =
-    'رقم الطالب: ' + (student._id || '—') +
+    'تسلسل الطالب: ' + (student._id || '—') +
     ' • السنة: ' + (student._yearLabel || '—');
 
   // أعمدة هذا الطالب (حسب sheet السنة)
@@ -6561,7 +6556,7 @@ const WORKSPACE_TAB_META = {
     desc: 'التقرير الإحصائي الدوري لأعداد الخريجين، التوزيع الديموغرافي، ومؤشرات التحصيل العلمي'
   },
   lookup: {
-    iconName: 'graduation-cap',
+    iconName: '',
     title: 'إصدار تأييد تخرج',
     desc: ''
   },
@@ -6698,6 +6693,7 @@ function switchMainTab(tabName) {
     const wphDesc = document.getElementById('wphDesc');
     if (wphIcon) {
       wphIcon.innerHTML = meta.iconName ? ic(meta.iconName, 18) : '';
+      wphIcon.style.display = meta.iconName ? '' : 'none';
     }
     if (wphTitle) wphTitle.textContent = (tabName === 'analytics' && role === 'admin' && meta.adminTitle) ? meta.adminTitle : meta.title;
     if (wphDesc) {
