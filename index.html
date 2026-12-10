@@ -2073,15 +2073,20 @@ body[data-theme="dark"] .yc-newest-tag {
     font-size: 10.5px;
     font-weight: 800;
     color: var(--text-muted);
-    padding: 10px 10px 6px;
+    padding: 10px 10px 4px;
     letter-spacing: 0.3px;
     text-transform: uppercase;
+  }
+  .sidebar-section-label:not(:first-child) {
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
 
   .main-tabs {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     width: 100%;
     flex: 1;
   }
@@ -2089,25 +2094,25 @@ body[data-theme="dark"] .yc-newest-tag {
     width: 100%;
     background: transparent;
     border: 1px solid transparent;
-    padding: 11px 12px;
+    padding: 9px 11px;
     font-family: 'Cairo', sans-serif;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--text-main);
     cursor: pointer;
     position: relative;
-    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
     display: flex;
     align-items: center;
-    gap: 11px;
-    border-radius: 12px;
+    gap: 10px;
+    border-radius: 10px;
     text-align: right;
   }
   .main-tabs button .nav-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     background: var(--surface-alt);
     border: 1px solid var(--border);
     color: var(--text-sub);
@@ -2116,7 +2121,7 @@ body[data-theme="dark"] .yc-newest-tag {
     justify-content: center;
     font-size: 16px;
     flex-shrink: 0;
-    transition: all 0.22s ease;
+    transition: all 0.2s ease;
   }
   .main-tabs button .nav-label {
     overflow: hidden;
@@ -2127,7 +2132,6 @@ body[data-theme="dark"] .yc-newest-tag {
     color: var(--primary-dark);
     background: var(--surface-alt);
     border-color: var(--border);
-    transform: translateX(-3px);
   }
   body[data-theme="dark"] .main-tabs button:hover {
     color: var(--primary-light);
@@ -2141,26 +2145,25 @@ body[data-theme="dark"] .yc-newest-tag {
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
     color: #ffffff;
     border-color: transparent;
-    box-shadow: 0 6px 18px rgba(0, 105, 92, 0.26);
-    transform: none;
+    box-shadow: 0 4px 14px rgba(0, 105, 92, 0.22);
   }
   .main-tabs button.active .nav-icon {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.26);
     color: #ffffff;
   }
   .main-tabs button.active::before {
     content: '';
     position: absolute;
-    right: -14px;
-    top: 10px;
-    bottom: 10px;
-    width: 4px;
+    right: 0;
+    top: 9px;
+    bottom: 9px;
+    width: 3px;
     background: var(--accent);
-    border-radius: 4px 0 0 4px;
+    border-radius: 3px 0 0 3px;
   }
   .app-sidebar.collapsed .main-tabs button.active::before {
-    right: -10px;
+    right: 0;
   }
 
   .sidebar-footer-card {
@@ -2633,7 +2636,8 @@ body[data-theme="dark"] .yc-newest-tag {
     </div>
 
     <div class="main-tabs" id="mainTabs">
-      <div class="sidebar-section-label">نظرة عامة والاستعلام</div>
+      <!-- المجموعة 1: الاستعلام والبيانات -->
+      <div class="sidebar-section-label">الاستعلام والبيانات</div>
       <button onclick="switchMainTab('analytics')" id="mainTabBtn_analytics" style="display:none" title="الإحصائيات العامة">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bar-chart-3"></use></svg></span>
         <span class="nav-label">الإحصائيات العامة</span>
@@ -2642,7 +2646,23 @@ body[data-theme="dark"] .yc-newest-tag {
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-graduation-cap"></use></svg></span>
         <span class="nav-label">استعلام الطلاب والسنوات</span>
       </button>
+      <button id="dbBtn" onclick="closeMobileSidebar(); openDatabaseModal()" title="قاعدة بيانات الطلاب" style="display:none">
+        <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-database"></use></svg></span>
+        <span class="nav-label">قاعدة بيانات الطلاب</span>
+      </button>
 
+      <!-- المجموعة 2: العمليات والأرشفة -->
+      <div class="sidebar-section-label" id="navGroupToolsLabel" style="display:none">العمليات والأرشفة</div>
+      <button id="importYearBtn" onclick="closeMobileSidebar(); openImportModal()" title="استيراد سنة دراسية جديدة" style="display:none">
+        <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg></span>
+        <span class="nav-label">استيراد سنة</span>
+      </button>
+      <button id="logsBtn" onclick="closeMobileSidebar(); openLogsModal()" title="سجل العمليات" style="display:none">
+        <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-clipboard-list"></use></svg></span>
+        <span class="nav-label">سجل العمليات</span>
+      </button>
+
+      <!-- المجموعة 3: الإدارة والإعدادات -->
       <div class="sidebar-section-label" id="navGroupAdminLabel" style="display:none">الإدارة والإعدادات</div>
       <button onclick="switchMainTab('college')" id="mainTabBtn_college" style="display:none" title="إعدادات الكلية">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-building-2"></use></svg></span>
@@ -2659,32 +2679,6 @@ body[data-theme="dark"] .yc-newest-tag {
       <button onclick="switchMainTab('provision')" id="mainTabBtn_provision" style="display:none" title="تجهيز الكليات">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-rocket"></use></svg></span>
         <span class="nav-label">تجهيز الكليات</span>
-      </button>
-
-      <div class="sidebar-section-label" id="navGroupToolsLabel" style="display:none">الأدوات والعمليات</div>
-      <button id="dbBtn" onclick="closeMobileSidebar(); openDatabaseModal()" title="قاعدة بيانات الطلاب" style="display:none">
-        <span class="nav-icon">
-          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-database"></use></svg>
-        </span>
-        <span class="nav-label">قاعدة بيانات الطلاب</span>
-      </button>
-      <button id="importYearBtn" onclick="closeMobileSidebar(); openImportModal()" title="استيراد سنة دراسية جديدة" style="display:none">
-        <span class="nav-icon">
-          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg>
-        </span>
-        <span class="nav-label">استيراد سنة</span>
-      </button>
-      <button id="logsBtn" onclick="closeMobileSidebar(); openLogsModal()" title="سجل العمليات" style="display:none">
-        <span class="nav-icon">
-          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-clipboard-list"></use></svg>
-        </span>
-        <span class="nav-label">سجل العمليات</span>
-      </button>
-      <button id="settingsBtn" onclick="closeMobileSidebar(); openSettingsModal()" title="الإعدادات" style="display:none">
-        <span class="nav-icon">
-          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-settings"></use></svg>
-        </span>
-        <span class="nav-label">الإعدادات</span>
       </button>
     </div>
 
@@ -4359,23 +4353,22 @@ function showUserBadge(username, role) {
   badge.classList.add('show');
   logoutBtn.classList.add('show');
 
-  // إظهار أزرار الأدوات في الشريط الجانبي حسب الصلاحية
+  // إظهار أزرار البيانات والعمليات في الشريط الجانبي حسب الصلاحية
   const toolsLabel = document.getElementById('navGroupToolsLabel');
-  if (toolsLabel) toolsLabel.style.display = 'block';
-  document.getElementById('dbBtn').style.display = 'flex';
+  const dbBtn = document.getElementById('dbBtn');
+  const logsBtn = document.getElementById('logsBtn');
+  const importYearBtn = document.getElementById('importYearBtn');
+
+  if (dbBtn) dbBtn.style.display = 'flex';
   
   if (role === 'admin' || role === 'superadmin') {
-    document.getElementById('logsBtn').style.display = 'flex';
-    document.getElementById('settingsBtn').style.display = 'flex';
-    if (role === 'superadmin') {
-      document.getElementById('importYearBtn').style.display = 'none';
-    } else {
-      document.getElementById('importYearBtn').style.display = 'flex';
-    }
+    if (toolsLabel) toolsLabel.style.display = 'block';
+    if (logsBtn) logsBtn.style.display = 'flex';
+    if (importYearBtn) importYearBtn.style.display = (role === 'superadmin') ? 'none' : 'flex';
   } else {
-    document.getElementById('logsBtn').style.display = 'none';
-    document.getElementById('settingsBtn').style.display = 'none';
-    document.getElementById('importYearBtn').style.display = 'none';
+    if (toolsLabel) toolsLabel.style.display = 'none';
+    if (logsBtn) logsBtn.style.display = 'none';
+    if (importYearBtn) importYearBtn.style.display = 'none';
   }
 }
 
