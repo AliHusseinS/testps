@@ -1059,66 +1059,549 @@ header .spacer { flex: 1; }
   }
 
   /* ============================================================ */
-  /* 🗺️ تبويبات المنظومة الرئيسية (Main Workspace Tabs Layout) */
+  /* 🗺️ تصميم المنظومة الاحترافي + الشريط الجانبي العمودي (RTL Sidebar) */
   /* ============================================================ */
-  .main-tabs-container {
-    max-width: 1450px;
-    margin: 0 auto;
-    padding: 0 24px;
-    margin-top: 24px;
+  .sidebar-mobile-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
   }
-  .main-tabs {
+  .sidebar-mobile-toggle:hover {
+    background: rgba(255,255,255,0.28);
+  }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 22, 0.52);
+    backdrop-filter: blur(3px);
+    z-index: 140;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .sidebar-backdrop.show {
+    display: block;
+    opacity: 1;
+  }
+
+  .app-shell {
     display: flex;
+    align-items: flex-start;
+    min-height: calc(100vh - 72px);
+    width: 100%;
+    position: relative;
+  }
+  .app-shell.no-sidebar {
+    display: block;
+  }
+
+  /* الشريط الجانبي الأيمن العمودي */
+  .app-sidebar {
+    width: 278px;
+    flex: 0 0 278px;
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: -4px 0 24px rgba(0, 77, 64, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 14px 16px;
+    z-index: 90;
+    overflow-y: auto;
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), flex-basis 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  body[data-theme="dark"] .app-sidebar {
+    box-shadow: -4px 0 28px rgba(0, 0, 0, 0.35);
+  }
+  .app-sidebar.collapsed {
+    width: 78px;
+    flex: 0 0 78px;
+    padding: 18px 10px 16px;
+  }
+  .app-sidebar.collapsed .sidebar-brand-text,
+  .app-sidebar.collapsed .sidebar-section-label,
+  .app-sidebar.collapsed .nav-label,
+  .app-sidebar.collapsed .sidebar-footer-card {
+    display: none !important;
+  }
+  .app-sidebar.collapsed .main-tabs button {
+    justify-content: center;
+    padding: 12px;
+  }
+  .app-sidebar.collapsed .sidebar-head {
+    justify-content: center;
+    padding: 0 0 14px;
+  }
+
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px 14px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
     gap: 8px;
-    border-bottom: 2px solid var(--border);
-    padding-bottom: 0;
-    overflow-x: auto;
-    scrollbar-width: none; /* Firefox */
   }
-  .main-tabs::-webkit-scrollbar {
-    display: none; /* Safari and Chrome */
+  .sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
   }
-  .main-tabs button {
-    background: none;
-    border: none;
-    padding: 14px 22px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 15px;
+  .sidebar-brand-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: 0.2px;
+  }
+  body[data-theme="dark"] .sidebar-brand-title {
+    color: var(--primary-light);
+  }
+  .sidebar-cloud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--text-sub);
+  }
+  .sidebar-cloud-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  }
+  .sidebar-collapse-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-collapse-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface);
+  }
+
+  .sidebar-section-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    padding: 10px 10px 6px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  .main-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    flex: 1;
+  }
+  .main-tabs button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 11px 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-main);
     cursor: pointer;
     position: relative;
-    transition: all 0.25s ease;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
     display: flex;
     align-items: center;
-    gap: 8px;
-    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    gap: 11px;
+    border-radius: 12px;
+    text-align: right;
+  }
+  .main-tabs button .nav-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: all 0.22s ease;
+  }
+  .main-tabs button .nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
   }
   .main-tabs button:hover {
-    color: var(--primary);
+    color: var(--primary-dark);
     background: var(--surface-alt);
+    border-color: var(--border);
+    transform: translateX(-3px);
+  }
+  body[data-theme="dark"] .main-tabs button:hover {
+    color: var(--primary-light);
+  }
+  .main-tabs button:hover .nav-icon {
+    border-color: var(--primary-light);
+    background: rgba(0, 105, 92, 0.09);
   }
   .main-tabs button.active {
-    color: var(--primary);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(0, 105, 92, 0.26);
+    transform: none;
   }
-  .main-tabs button.active::after {
+  .main-tabs button.active .nav-icon {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+  }
+  .main-tabs button.active::before {
     content: '';
     position: absolute;
-    bottom: -2px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--primary);
-    border-radius: 3px;
+    right: -14px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    background: var(--accent);
+    border-radius: 4px 0 0 4px;
   }
+  .app-sidebar.collapsed .main-tabs button.active::before {
+    right: -10px;
+  }
+
+  .sidebar-footer-card {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-sub);
+    line-height: 1.7;
+    text-align: center;
+  }
+  .sidebar-footer-card strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  body[data-theme="dark"] .sidebar-footer-card strong {
+    color: var(--primary-light);
+  }
+
+  /* المساحة الرئيسية للمحتوى */
+  .app-main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 30px 36px;
+    max-width: 1460px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* ترويسة الصفحة الديناميكية */
+  .workspace-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .wph-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .wph-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(0, 105, 92, 0.14), rgba(0, 137, 123, 0.07));
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .wph-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.3;
+  }
+  body[data-theme="dark"] .wph-title {
+    color: var(--text-main);
+  }
+  .wph-desc {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+  .wph-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 700;
+    max-width: 100%;
+  }
+
+  /* البطاقات الإدارية والنماذج الاحترافية داخل الأقسام */
+  .pro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.25s ease;
+  }
+  .pro-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .pro-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .pro-card-header h4 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+  body[data-theme="dark"] .pro-card-header h4 {
+    color: var(--primary-light);
+  }
+  .pro-card-subtitle {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* تحسين حقول الإدخال داخل الأقسام الرئيسية (إزالة الصندوق المزدوج وجعلها أنيقة وعصرية) */
+  .main-section .field {
+    background: transparent;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .main-section .field:focus-within {
+    border: none;
+    box-shadow: none;
+  }
+  .main-section .field label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 7px;
+  }
+  .main-section .field input,
+  .main-section .field select {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--surface-alt) !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 10px !important;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    direction: rtl;
+  }
+  .main-section .field input:focus,
+  .main-section .field select:focus {
+    outline: none;
+    border-color: var(--primary) !important;
+    background: var(--surface) !important;
+    box-shadow: 0 0 0 3.5px rgba(0, 105, 92, 0.12);
+  }
+  .main-section .field input[readonly] {
+    opacity: 0.8;
+    cursor: default;
+  }
+
+  /* تحسين شريط البحث داخل قسم الاستعلام ليتناسق مع التصميم البطاقي */
+  #mainSection_lookup .search-wrapper {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+    padding: 16px 20px;
+  }
+
+  /* تحسين الجداول الإدارية */
+  .pro-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .pro-table-wrap .pro-card-header {
+    padding: 16px 22px 14px;
+    margin-bottom: 0;
+    background: var(--surface-alt);
+  }
+  .pro-table-wrap .admin-table {
+    margin-top: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .admin-table th {
+    background: var(--surface-alt);
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 13px 16px;
+    border-bottom: 1.5px solid var(--border);
+    white-space: nowrap;
+  }
+  body[data-theme="dark"] .admin-table th {
+    color: var(--primary-light);
+  }
+  .admin-table td {
+    padding: 13px 16px;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  .admin-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .code-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  body[data-theme="dark"] .code-pill {
+    color: var(--primary-light);
+  }
+  .db-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 50px;
+    background: rgba(0, 105, 92, 0.09);
+    border: 1px solid rgba(0, 105, 92, 0.22);
+    color: var(--primary-dark);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  body[data-theme="dark"] .db-badge {
+    background: rgba(38, 166, 154, 0.16);
+    border-color: rgba(38, 166, 154, 0.35);
+    color: var(--primary-light);
+  }
+
   .main-section {
     display: none;
-    animation: mainFadeIn 0.4s ease;
+    animation: mainFadeIn 0.32s ease;
   }
   @keyframes mainFadeIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* التجاوب مع الشاشات المتوسطة والجوال (Mobile Drawer من الجانب الأيمن) */
+  @media (max-width: 992px) {
+    .sidebar-mobile-toggle {
+      display: inline-flex;
+    }
+    .sidebar-collapse-btn {
+      display: none;
+    }
+    .app-sidebar {
+      position: fixed;
+      top: 72px;
+      right: 0;
+      bottom: 0;
+      height: calc(100vh - 72px);
+      width: 280px !important;
+      flex: none !important;
+      z-index: 150;
+      transform: translateX(105%);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.25);
+    }
+    .app-sidebar.mobile-open {
+      transform: translateX(0);
+    }
+    .app-main {
+      padding: 18px 14px 28px;
+    }
+    .workspace-page-header {
+      padding: 14px 16px;
+    }
+    .pro-card {
+      padding: 16px;
+    }
+    .pro-form-grid-2,
+    .pro-form-grid-3 {
+      grid-template-columns: 1fr !important;
+    }
   }
 </style>
 
@@ -1178,6 +1661,7 @@ header .spacer { flex: 1; }
 
 <!-- ===== الهيدر ===== -->
 <header>
+  <button id="mobileSidebarBtn" class="sidebar-mobile-toggle" onclick="toggleMobileSidebar()" title="فتح القائمة الجانبية" aria-label="القائمة">☰</button>
   <div class="header-icon">🎓</div>
   <div>
     <div class="header-title">منظومة طلبة الدراسات الأولية</div>
@@ -1249,20 +1733,78 @@ header .spacer { flex: 1; }
   </button>
 </header>
 
-<!-- ===== شريط التبويبات الرئيسي للمنظومة ===== -->
-<div class="main-tabs-container" id="mainTabsContainer" style="display:none">
-  <div class="main-tabs" id="mainTabs">
-    <button onclick="switchMainTab('analytics')" id="mainTabBtn_analytics" style="display:none">📊 الإحصائيات العامة</button>
-    <button onclick="switchMainTab('lookup')" id="mainTabBtn_lookup" style="display:none">🎓 استعلام الطلاب والسنوات</button>
-    <button onclick="switchMainTab('college')" id="mainTabBtn_college" style="display:none">🏫 إعدادات الكلية</button>
-    <button onclick="switchMainTab('colleges_list')" id="mainTabBtn_colleges_list" style="display:none">🗃️ إدارة الكليات</button>
-    <button onclick="switchMainTab('users_list')" id="mainTabBtn_users_list" style="display:none">👥 حسابات المستخدمين</button>
-    <button onclick="switchMainTab('provision')" id="mainTabBtn_provision" style="display:none">🚀 تجهيز الكليات</button>
-  </div>
-</div>
+<!-- ===== الغطاء المعتم للقائمة الجانبية في الجوال ===== -->
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileSidebar()"></div>
 
-<!-- ===== الحاوية الرئيسية للمساحة الإدارية والعمليات ===== -->
-<div id="mainWorkspace" style="display:none; max-width:1450px; margin:0 auto; padding:24px">
+<!-- ===== الهيكل الرئيسي الاحترافي (شريط جانبي أيمن عمودي + مساحة العمل) ===== -->
+<div class="app-shell" id="appShell" style="display:none">
+
+  <!-- الشريط الجانبي الأيمن العمودي للتنقل -->
+  <aside class="app-sidebar" id="mainTabsContainer" style="display:none">
+    <div class="sidebar-head">
+      <div class="sidebar-brand-text">
+        <span class="sidebar-brand-title">لوحة التنقل الرئيسية</span>
+        <span class="sidebar-cloud-pill">
+          <span class="sidebar-cloud-dot"></span>
+          Cloudflare D1 متصل
+        </span>
+      </div>
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" title="طي / توسيع القائمة الجانبية">⇄</button>
+    </div>
+
+    <div class="main-tabs" id="mainTabs">
+      <div class="sidebar-section-label">نظرة عامة والاستعلام</div>
+      <button onclick="switchMainTab('analytics')" id="mainTabBtn_analytics" style="display:none" title="الإحصائيات العامة">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">الإحصائيات العامة</span>
+      </button>
+      <button onclick="switchMainTab('lookup')" id="mainTabBtn_lookup" style="display:none" title="استعلام الطلاب والسنوات">
+        <span class="nav-icon">🎓</span>
+        <span class="nav-label">استعلام الطلاب والسنوات</span>
+      </button>
+
+      <div class="sidebar-section-label" id="navGroupAdminLabel" style="display:none">الإدارة والإعدادات</div>
+      <button onclick="switchMainTab('college')" id="mainTabBtn_college" style="display:none" title="إعدادات الكلية">
+        <span class="nav-icon">🏫</span>
+        <span class="nav-label">إعدادات الكلية</span>
+      </button>
+      <button onclick="switchMainTab('colleges_list')" id="mainTabBtn_colleges_list" style="display:none" title="إدارة الكليات">
+        <span class="nav-icon">🗃️</span>
+        <span class="nav-label">إدارة الكليات</span>
+      </button>
+      <button onclick="switchMainTab('users_list')" id="mainTabBtn_users_list" style="display:none" title="حسابات المستخدمين">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label">حسابات المستخدمين</span>
+      </button>
+      <button onclick="switchMainTab('provision')" id="mainTabBtn_provision" style="display:none" title="تجهيز الكليات">
+        <span class="nav-icon">🚀</span>
+        <span class="nav-label">تجهيز الكليات</span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer-card">
+      <strong>منظومة الدراسات الأولية</strong>
+      جامعة الكوفة • الإصدار السحابي 2.0
+    </div>
+  </aside>
+
+  <!-- ===== الحاوية الرئيسية للمساحة الإدارية والعمليات ===== -->
+  <main id="mainWorkspace" class="app-main" style="display:none">
+
+    <!-- ترويسة الصفحة النشطة الديناميكية -->
+    <div class="workspace-page-header" id="workspacePageHeader">
+      <div class="wph-right">
+        <div class="wph-icon" id="wphIcon">📊</div>
+        <div>
+          <div class="wph-title" id="wphTitle">الإحصائيات العامة</div>
+          <div class="wph-desc" id="wphDesc">متابعة وتحليل مؤشرات الخريجين والكليات بشكل فوري</div>
+        </div>
+      </div>
+      <div class="wph-status-pill">
+        <span class="sidebar-cloud-dot"></span>
+        <span id="settingsFoot">جاهز</span>
+      </div>
+    </div>
 
   <!-- التبويب 1: استعلام الطلاب والسنوات -->
   <div id="mainSection_lookup" class="main-section" style="display:none">
@@ -1889,58 +2431,71 @@ header .spacer { flex: 1; }
 
       <!-- القسم 1: إعدادات الكلية -->
       <div id="mainSection_college" class="main-section" style="display:none">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px">
-          <div class="field">
-            <label>🏫 اسم الكلية</label>
-            <input type="text" id="settingCollegeName" placeholder="اسم الكلية">
+        <div class="pro-card">
+          <div class="pro-card-header">
+            <div>
+              <h4>🏫 بيانات وهوية الكلية</h4>
+              <div class="pro-card-subtitle">تُستخدم هذه البيانات تلقائياً في ترويسة المنظومة وقوالب تصدير تأييدات التخرج</div>
+            </div>
           </div>
-          <div class="field">
-            <label>🎓 اسم الجامعة</label>
-            <input type="text" id="settingUniversityName" placeholder="اسم الجامعة">
+          <div class="pro-form-grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px">
+            <div class="field">
+              <label>🏫 اسم الكلية</label>
+              <input type="text" id="settingCollegeName" placeholder="اسم الكلية">
+            </div>
+            <div class="field">
+              <label>🎓 اسم الجامعة</label>
+              <input type="text" id="settingUniversityName" placeholder="اسم الجامعة">
+            </div>
+            <div class="field">
+              <label>🏛️ اسم العميد (مع اللقب العلمي)</label>
+              <input type="text" id="settingDeanName" placeholder="مثال: أ.د. أحمد علي محمد">
+            </div>
+            <div class="field">
+              <label>📚 اسم مسجل الكلية (مدير التسجيل)</label>
+              <input type="text" id="settingRegistrarName" placeholder="مثال: السيد حسن جاسم">
+            </div>
+            <div class="field">
+              <label>📁 معرّف مجلد الحفظ في Drive (Output Folder ID)</label>
+              <input type="text" id="settingOutputFolder" placeholder="Folder ID">
+            </div>
+            <div class="field">
+              <label>🗃️ معرّف قاعدة البيانات (قراءة فقط)</label>
+              <input type="text" id="settingSpreadsheetId" readonly>
+            </div>
+            <div style="grid-column: span 2" class="field">
+              <label>🖼️ رابط شعار الكلية (Logo URL)</label>
+              <input type="text" id="settingLogoUrl" placeholder="https://...">
+            </div>
           </div>
-          <div class="field">
-            <label>🏛️ اسم العميد (مع اللقب العلمي)</label>
-            <input type="text" id="settingDeanName" placeholder="مثال: أ.د. أحمد علي محمد">
+          
+          <!-- مخفي نهائياً لتفادي تعديله من قبل المستخدمين -->
+          <div style="display:none">
+            <input type="text" id="settingDoc_general_male">
+            <input type="text" id="settingDoc_general_female">
+            <input type="text" id="settingDoc_service_male">
+            <input type="text" id="settingDoc_service_female">
+            <input type="text" id="settingDoc_postgrad_male">
+            <input type="text" id="settingDoc_postgrad_female">
           </div>
-          <div class="field">
-            <label>📚 اسم مسجل الكلية (مدير التسجيل)</label>
-            <input type="text" id="settingRegistrarName" placeholder="مثال: السيد حسن جاسم">
+          
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:flex-end">
+            <button class="btn btn-primary" onclick="saveCollegeSettings()">💾 حفظ الإعدادات</button>
           </div>
-          <div class="field">
-            <label>📁 معرّف مجلد الحفظ في Drive (Output Folder ID)</label>
-            <input type="text" id="settingOutputFolder" placeholder="Folder ID">
-          </div>
-          <div class="field">
-            <label>🗃️ معرّف جدول قاعدة البيانات (قراءة فقط)</label>
-            <input type="text" id="settingSpreadsheetId" readonly>
-          </div>
-          <div style="grid-column: span 2" class="field">
-            <label>🖼️ رابط شعار الكلية (Logo URL)</label>
-            <input type="text" id="settingLogoUrl" placeholder="https://...">
-          </div>
-        </div>
-        
-        <!-- مخفي نهائياً لتفادي تعديله من قبل المستخدمين -->
-        <div style="display:none">
-          <input type="text" id="settingDoc_general_male">
-          <input type="text" id="settingDoc_general_female">
-          <input type="text" id="settingDoc_service_male">
-          <input type="text" id="settingDoc_service_female">
-          <input type="text" id="settingDoc_postgrad_male">
-          <input type="text" id="settingDoc_postgrad_female">
-        </div>
-        
-        <div style="margin-top:20px; display:flex; justify-content:flex-end">
-          <button class="btn btn-primary" onclick="saveCollegeSettings()">💾 حفظ الإعدادات</button>
         </div>
       </div>
       
       <!-- القسم 2: إدارة الكليات (المدير العام فقط) -->
       <div id="mainSection_colleges_list" class="main-section" style="display:none">
         <!-- إضافة كلية جديدة -->
-        <div style="background:var(--surface-alt); padding:16px 20px; border-radius:var(--radius); border:1px solid var(--border); margin-bottom:20px">
-          <h4 style="font-size:14px; font-weight:800; color:var(--primary-dark); margin-bottom:12px">➕ تسجيل كلية جديدة في المنظومة</h4>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px">
+        <div class="pro-card">
+          <div class="pro-card-header">
+            <div>
+              <h4>➕ تسجيل أو تعديل كلية في المنظومة</h4>
+              <div class="pro-card-subtitle">أدخل بيانات الكلية لربطها تلقائياً بقاعدة بيانات Cloudflare D1</div>
+            </div>
+          </div>
+          <div class="pro-form-grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px">
             <div class="field">
               <label>🔑 كود الكلية (Tenant ID) بالإنجليزية وبدون مسافات</label>
               <input type="text" id="addClgTenantId" placeholder="مثال: science">
@@ -1958,32 +2513,45 @@ header .spacer { flex: 1; }
               <input type="text" id="addClgSpreadsheetId" placeholder="اتركه فارغاً للإنشاء التلقائي في Cloudflare D1">
             </div>
           </div>
-          <button class="btn btn-success" onclick="addNewCollegeSubmit()">تسجيل الكلية وإنشاء قاعدة بياناتها</button>
+          <div style="display:flex; justify-content:flex-end; gap:10px; padding-top:12px; border-top:1px solid var(--border)">
+            <button class="btn btn-success" onclick="addNewCollegeSubmit()">✅ تسجيل الكلية وإنشاء قاعدة بياناتها</button>
+          </div>
         </div>
         
         <!-- جدول الكليات -->
-        <div style="overflow-x:auto">
-          <table id="collegesTable" class="admin-table">
-            <thead>
-              <tr>
-                <th>الكود (Tenant)</th>
-                <th>الكلية</th>
-                <th>الجامعة</th>
-                <th>قاعدة البيانات</th>
-                <th>إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="collegesTbody"></tbody>
-          </table>
+        <div class="pro-table-wrap">
+          <div class="pro-card-header">
+            <h4>🏛️ الكليات المسجلة في المنظومة</h4>
+            <span class="db-badge">☁️ Cloudflare D1</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table id="collegesTable" class="admin-table">
+              <thead>
+                <tr>
+                  <th>الكود (Tenant)</th>
+                  <th>الكلية</th>
+                  <th>الجامعة</th>
+                  <th>قاعدة البيانات</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="collegesTbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
       
       <!-- القسم 3: إدارة حسابات المستخدمين (المدير العام فقط) -->
       <div id="mainSection_users_list" class="main-section" style="display:none">
         <!-- إضافة مستخدم جديد -->
-        <div style="background:var(--surface-alt); padding:18px 22px; border-radius:var(--radius); border:1px solid var(--border); margin-bottom:20px">
-          <h4 id="addUserFormTitle" style="font-size:14.5px; font-weight:800; color:var(--primary-dark); margin-bottom:14px; border-bottom:1.5px solid var(--border); padding-bottom:8px">➕ إضافة حساب مستخدم جديد</h4>
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:14px">
+        <div class="pro-card">
+          <div class="pro-card-header">
+            <div>
+              <h4 id="addUserFormTitle">➕ إضافة حساب مستخدم جديد</h4>
+              <div class="pro-card-subtitle">إدارة صلاحيات الدخول وربط الحسابات بالكليات المختصة</div>
+            </div>
+          </div>
+          <div class="pro-form-grid-3" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px">
             <div class="field">
               <label>👤 اسم المستخدم (Username) *</label>
               <input type="text" id="addUserUsername" placeholder="مثال: admin_science" autocomplete="off">
@@ -1994,47 +2562,57 @@ header .spacer { flex: 1; }
             </div>
             <div class="field">
               <label>🏫 الكلية التابع لها (Tenant ID)</label>
-              <select id="addUserTenantId" style="width:100%; padding:10px 14px; font-family:'Cairo',sans-serif; font-size:13px; background:#fff; border:1.5px solid var(--border); border-radius:var(--radius); outline:none">
+              <select id="addUserTenantId">
                 <!-- يتم ملؤها ديناميكياً -->
               </select>
             </div>
-            <div class="field" style="grid-column: span 3">
+            <div class="field" style="grid-column: 1 / -1">
               <label>🏷️ الدور (Role) *</label>
-              <select id="addUserRole" style="width:100%; padding:10px 14px; font-family:'Cairo',sans-serif; font-size:13px; background:#fff; border:1.5px solid var(--border); border-radius:var(--radius); outline:none">
+              <select id="addUserRole">
                 <option value="editor">مدخل بيانات خريجين (Editor)</option>
                 <option value="admin">مدير الكلية (Admin)</option>
                 <option value="superadmin">المدير العام للمنظومة (Super Admin)</option>
               </select>
             </div>
           </div>
-          <div id="addUserButtonContainer" style="display:flex; gap:10px; margin-top:8px">
-            <button class="btn btn-success" id="addUserSubmitBtn" onclick="addNewUserSubmit()">➕ إنشاء الحساب</button>
+          <div id="addUserButtonContainer" style="display:flex; justify-content:flex-end; gap:10px; padding-top:12px; border-top:1px solid var(--border)">
             <button class="btn btn-ghost" id="addUserCancelBtn" onclick="cancelEditUser()" style="display:none; color:var(--text-sub); border-color:var(--border)">❌ إلغاء</button>
+            <button class="btn btn-success" id="addUserSubmitBtn" onclick="addNewUserSubmit()">➕ إنشاء الحساب</button>
           </div>
         </div>
         
         <!-- جدول الحسابات -->
-        <div style="overflow-x:auto">
-          <table id="usersTable" class="admin-table">
-            <thead>
-              <tr>
-                <th>اسم المستخدم</th>
-                <th>كلمة المرور</th>
-                <th>الكلية (Tenant)</th>
-                <th>الدور</th>
-                <th>إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="usersTbody"></tbody>
-          </table>
+        <div class="pro-table-wrap">
+          <div class="pro-card-header">
+            <h4>👥 الحسابات النشطة والصلاحيات</h4>
+          </div>
+          <div style="overflow-x:auto">
+            <table id="usersTable" class="admin-table">
+              <thead>
+                <tr>
+                  <th>اسم المستخدم</th>
+                  <th>كلمة المرور</th>
+                  <th>الكلية (Tenant)</th>
+                  <th>الدور</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="usersTbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       <!-- القسم 4: تجهيز منظومة متكاملة (المدير العام فقط) -->
       <div id="mainSection_provision" class="main-section" style="display:none">
-        <div style="background:var(--surface-alt); padding:18px 22px; border-radius:var(--radius); border:1px solid var(--border); margin-bottom:20px">
-          <h4 style="font-size:14.5px; font-weight:800; color:var(--primary-dark); margin-bottom:14px; border-bottom:1.5px solid var(--border); padding-bottom:8px">👤 1. الحساب الإداري للكلية (Admin Account)</h4>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px">
+        <div class="pro-card">
+          <div class="pro-card-header">
+            <div>
+              <h4>👤 1. الحساب الإداري للكلية (Admin Account)</h4>
+              <div class="pro-card-subtitle">بيانات الدخول الأولية لمدير الكلية الجديدة</div>
+            </div>
+          </div>
+          <div class="pro-form-grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px">
             <div class="field">
               <label>👤 اسم المستخدم للفرع الجديد (Username) *</label>
               <input type="text" id="provUsername" placeholder="مثال: admin_science">
@@ -2045,8 +2623,13 @@ header .spacer { flex: 1; }
             </div>
           </div>
 
-          <h4 style="font-size:14.5px; font-weight:800; color:var(--primary-dark); margin-bottom:14px; border-bottom:1.5px solid var(--border); padding-bottom:8px; margin-top:20px">🏫 2. هوية وإعدادات الكلية (College Details)</h4>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px">
+          <div class="pro-card-header" style="margin-top:8px">
+            <div>
+              <h4>🏫 2. هوية وإعدادات الكلية (College Details)</h4>
+              <div class="pro-card-subtitle">تعريف الكلية والجامعة والشعار ومعرّف الحفظ</div>
+            </div>
+          </div>
+          <div class="pro-form-grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px">
             <div class="field">
               <label>🔑 كود الفرع / الكلية (Tenant ID) بالإنجليزية بدون مسافات *</label>
               <input type="text" id="provTenantId" placeholder="مثال: science">
@@ -2073,47 +2656,50 @@ header .spacer { flex: 1; }
             </div>
           </div>
 
-          <h4 style="font-size:14.5px; font-weight:800; color:var(--primary-dark); margin-bottom:14px; border-bottom:1.5px solid var(--border); padding-bottom:8px; margin-top:20px">📄 3. قوالب وثائق التخرج (Google Docs Template IDs)</h4>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px">
+          <div class="pro-card-header" style="margin-top:8px">
+            <div>
+              <h4>📄 3. قوالب وثائق التخرج (Google Docs Template IDs)</h4>
+              <div class="pro-card-subtitle">اتركها فارغة لاستخدام القوالب القياسية المعتمدة تلقائياً</div>
+            </div>
+          </div>
+          <div class="pro-form-grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px">
             <!-- تأييد تخرج عام -->
             <div class="field">
               <label>👨‍🎓 قالب تأييد عام - ذكور</label>
-              <input type="text" id="provDoc_general_male" placeholder="Doc ID">
+              <input type="text" id="provDoc_general_male" placeholder="Doc ID (اختياري)">
             </div>
             <div class="field">
               <label>👩‍🎓 قالب تأييد عام - إناث</label>
-              <input type="text" id="provDoc_general_female" placeholder="Doc ID">
+              <input type="text" id="provDoc_general_female" placeholder="Doc ID (اختياري)">
             </div>
             <!-- تأييد الخدمة -->
             <div class="field">
               <label>🏛️ قالب مجلس الخدمة - ذكور</label>
-              <input type="text" id="provDoc_service_male" placeholder="Doc ID">
+              <input type="text" id="provDoc_service_male" placeholder="Doc ID (اختياري)">
             </div>
             <div class="field">
               <label>🏛️ قالب مجلس الخدمة - إناث</label>
-              <input type="text" id="provDoc_service_female" placeholder="Doc ID">
+              <input type="text" id="provDoc_service_female" placeholder="Doc ID (اختياري)">
             </div>
             <!-- تأييد الدراسات العليا -->
             <div class="field">
               <label>📚 قالب الدراسات العليا - ذكور</label>
-              <input type="text" id="provDoc_postgrad_male" placeholder="Doc ID">
+              <input type="text" id="provDoc_postgrad_male" placeholder="Doc ID (اختياري)">
             </div>
             <div class="field">
               <label>📚 قالب الدراسات العليا - إناث</label>
-              <input type="text" id="provDoc_postgrad_female" placeholder="Doc ID">
+              <input type="text" id="provDoc_postgrad_female" placeholder="Doc ID (اختياري)">
             </div>
           </div>
           
-          <div style="margin-top:24px; text-align:left">
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:flex-end">
             <button class="btn btn-success" id="provSubmitBtn" onclick="submitProvisionNewSystem()" style="padding:12px 30px; font-size:15px">🚀 البدء بتجهيز المنظومة المتكاملة للكلية</button>
           </div>
         </div>
       </div>
-      
-  <!-- شريط الحالة (Footer) للمساحة الإدارية -->
-  <div class="main-workspace-foot" id="settingsFoot" style="margin-top:24px; padding:12px 20px; background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius-sm); text-align:center; color:var(--text-sub); font-size:13px; font-weight:700">—</div>
 
-</div> <!-- نهاية mainWorkspace -->
+  </main> <!-- نهاية mainWorkspace -->
+</div> <!-- نهاية appShell -->
 
 <div id="toast"></div>
 
@@ -4480,6 +5066,62 @@ function submitImportData() {
 // ============================================================
 let _collegesList = [];
 
+function toggleSidebarCollapse() {
+  const sidebar = document.getElementById('mainTabsContainer');
+  if (!sidebar) return;
+  const isCollapsed = sidebar.classList.toggle('collapsed');
+  try { localStorage.setItem('sidebarCollapsed', isCollapsed ? '1' : '0'); } catch(e) {}
+}
+
+function toggleMobileSidebar() {
+  const sidebar = document.getElementById('mainTabsContainer');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (!sidebar) return;
+  const isOpen = sidebar.classList.toggle('mobile-open');
+  if (backdrop) backdrop.classList.toggle('show', isOpen);
+}
+
+function closeMobileSidebar() {
+  const sidebar = document.getElementById('mainTabsContainer');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (sidebar) sidebar.classList.remove('mobile-open');
+  if (backdrop) backdrop.classList.remove('show');
+}
+
+const WORKSPACE_TAB_META = {
+  analytics: {
+    icon: '📊',
+    title: 'الإحصائيات العامة',
+    adminTitle: 'إحصائيات الكلية',
+    desc: 'متابعة مؤشرات الأداء، توزيع الخريجين، والرسوم البيانية الفورية من Cloudflare D1'
+  },
+  lookup: {
+    icon: '🎓',
+    title: 'استعلام الطلاب والسنوات',
+    desc: 'البحث السريع في أرشيف الطلبة الخريجين وتصدير تأييدات التخرج الرسمية'
+  },
+  college: {
+    icon: '🏫',
+    title: 'إعدادات الكلية',
+    desc: 'تحديث اسم الكلية والجامعة والعميد ومسجل الكلية والشعار الرسمي'
+  },
+  colleges_list: {
+    icon: '🗃️',
+    title: 'إدارة الكليات',
+    desc: 'إضافة وتعديل الكليات والمؤسسات المرتبطة بقاعدة البيانات السحابية'
+  },
+  users_list: {
+    icon: '👥',
+    title: 'حسابات المستخدمين',
+    desc: 'إدارة حسابات الموظفين والمدراء وصلاحيات الوصول لكل كلية'
+  },
+  provision: {
+    icon: '🚀',
+    title: 'تجهيز الكليات',
+    desc: 'تهيئة كلية جديدة بالكامل مع حساب إداري وقوالب وثائق التخرج بخطوة واحدة'
+  }
+};
+
 function initMainNavigation(role) {
   const tabIds = ['analytics', 'lookup', 'college', 'colleges_list', 'users_list', 'provision'];
   tabIds.forEach(id => {
@@ -4487,20 +5129,40 @@ function initMainNavigation(role) {
     if (btn) btn.style.display = 'none';
   });
 
-  const workspaceVisible = (document.getElementById('mainWorkspace').style.display === 'block');
+  const appShell = document.getElementById('appShell');
+  const sidebar = document.getElementById('mainTabsContainer');
+  const workspace = document.getElementById('mainWorkspace');
+  const adminLabel = document.getElementById('navGroupAdminLabel');
+  const mobileBtn = document.getElementById('mobileSidebarBtn');
+  const workspaceVisible = (workspace.style.display === 'block');
 
-  document.getElementById('mainTabsContainer').style.display = 'block';
-  document.getElementById('mainWorkspace').style.display = 'block';
+  if (appShell) appShell.style.display = 'flex';
+  workspace.style.display = 'block';
+
+  try {
+    if (localStorage.getItem('sidebarCollapsed') === '1' && sidebar) {
+      sidebar.classList.add('collapsed');
+    }
+  } catch(e) {}
+
+  const setTabLabel = (btnEl, text) => {
+    if (!btnEl) return;
+    const lbl = btnEl.querySelector('.nav-label');
+    if (lbl) lbl.textContent = text;
+    else btnEl.textContent = text;
+    btnEl.setAttribute('title', text);
+  };
 
   if (role === 'superadmin') {
+    if (appShell) appShell.classList.remove('no-sidebar');
+    if (sidebar) sidebar.style.display = 'flex';
+    if (adminLabel) adminLabel.style.display = 'block';
+    if (mobileBtn) mobileBtn.style.display = '';
     tabIds.forEach(id => {
       const btn = document.getElementById('mainTabBtn_' + id);
-      if (btn) btn.style.display = 'inline-flex';
+      if (btn) btn.style.display = 'flex';
     });
-    const tabAnalyticsBtn = document.getElementById('mainTabBtn_analytics');
-    if (tabAnalyticsBtn) {
-      tabAnalyticsBtn.textContent = '📊 الإحصائيات العامة';
-    }
+    setTabLabel(document.getElementById('mainTabBtn_analytics'), 'الإحصائيات العامة');
     if (!workspaceVisible) {
       switchMainTab('analytics');
     } else {
@@ -4511,13 +5173,19 @@ function initMainNavigation(role) {
       switchMainTab(currentActive || 'analytics');
     }
   } else if (role === 'admin') {
+    if (appShell) appShell.classList.remove('no-sidebar');
+    if (sidebar) sidebar.style.display = 'flex';
+    if (adminLabel) adminLabel.style.display = 'block';
+    if (mobileBtn) mobileBtn.style.display = '';
     const tabAnalyticsBtn = document.getElementById('mainTabBtn_analytics');
     if (tabAnalyticsBtn) {
-      tabAnalyticsBtn.style.display = 'inline-flex';
-      tabAnalyticsBtn.textContent = '📊 إحصائيات الكلية';
+      tabAnalyticsBtn.style.display = 'flex';
+      setTabLabel(tabAnalyticsBtn, 'إحصائيات الكلية');
     }
-    document.getElementById('mainTabBtn_lookup').style.display = 'inline-flex';
-    document.getElementById('mainTabBtn_college').style.display = 'inline-flex';
+    const lookupBtn = document.getElementById('mainTabBtn_lookup');
+    const collegeBtn = document.getElementById('mainTabBtn_college');
+    if (lookupBtn) lookupBtn.style.display = 'flex';
+    if (collegeBtn) collegeBtn.style.display = 'flex';
     if (!workspaceVisible) {
       switchMainTab('lookup');
     } else {
@@ -4528,7 +5196,10 @@ function initMainNavigation(role) {
       switchMainTab(currentActive || 'lookup');
     }
   } else {
-    document.getElementById('mainTabsContainer').style.display = 'none';
+    if (appShell) appShell.classList.add('no-sidebar');
+    if (sidebar) sidebar.style.display = 'none';
+    if (adminLabel) adminLabel.style.display = 'none';
+    if (mobileBtn) mobileBtn.style.display = 'none';
     switchMainTab('lookup');
   }
 }
@@ -4551,8 +5222,25 @@ function switchMainTab(tabName) {
     activeSec.style.display = 'block';
   }
 
+  // تحديث ترويسة الصفحة النشطة
+  const meta = WORKSPACE_TAB_META[tabName];
+  if (meta) {
+    const role = sessionStorage.getItem('xlRole') || 'editor';
+    const wphIcon = document.getElementById('wphIcon');
+    const wphTitle = document.getElementById('wphTitle');
+    const wphDesc = document.getElementById('wphDesc');
+    if (wphIcon) wphIcon.textContent = meta.icon;
+    if (wphTitle) wphTitle.textContent = (tabName === 'analytics' && role === 'admin' && meta.adminTitle) ? meta.adminTitle : meta.title;
+    if (wphDesc) wphDesc.textContent = meta.desc;
+  }
+
+  closeMobileSidebar();
+
   if (tabName === 'analytics') {
     loadGlobalAnalytics();
+  } else if (tabName === 'lookup') {
+    const foot = document.getElementById('settingsFoot');
+    if (foot) foot.textContent = `إجمالي الطلبة: ${_allStudents.length} • السنوات: ${_yearSheetsData.length}`;
   } else if (tabName === 'college') {
     loadCollegeSettings();
   } else if (tabName === 'colleges_list') {
@@ -4701,12 +5389,12 @@ function renderCollegesTable(list) {
   list.forEach(clg => {
     const tr = document.createElement('tr');
     tr.innerHTML = 
-      `<td style="font-family:monospace">${escapeHtml(clg.tenantId)}</td>` +
-      `<td style="font-weight:bold">${escapeHtml(clg.collegeName)}</td>` +
+      `<td><span class="code-pill">${escapeHtml(clg.tenantId)}</span></td>` +
+      `<td style="font-weight:800; color:var(--text-main)">${escapeHtml(clg.collegeName)}</td>` +
       `<td>${escapeHtml(clg.universityName)}</td>` +
-      `<td style="font-family:monospace; font-size:11px">${escapeHtml(clg.spreadsheetId || 'سيتم إنشاؤه تلقائياً')}</td>` +
+      `<td><span class="db-badge">☁️ Cloudflare D1</span></td>` +
       `<td>` +
-        `<button class="btn btn-ghost" style="padding:4px 10px; font-size:11px" onclick="editCollege('${escapeJs(clg.tenantId)}')">✏️ تعديل</button>` +
+        `<button class="btn btn-ghost" style="padding:5px 14px; font-size:12px" onclick="editCollege('${escapeJs(clg.tenantId)}')">✏️ تعديل</button>` +
       `</td>`;
     tbody.appendChild(tr);
   });
