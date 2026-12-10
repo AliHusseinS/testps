@@ -4236,7 +4236,6 @@ function buildYearCards(yearSheets) {
       else showToast('لا توجد بيانات طلبة لهذه السنة', 'error');
     };
 
-    const progressPct = maxCount > 0 ? Math.round((ys.count / maxCount) * 100) : 0;
     const deptMap = deptsBySheet[ys.sheetName] || {};
     const deptNames = Object.keys(deptMap)
       .map(function(k) { return deptMap[k].label; })
@@ -4271,9 +4270,6 @@ function buildYearCards(yearSheets) {
             '<span class="yc-count-unit">متخرج</span>' +
           '</div>' +
         '</div>' +
-        '<div class="yc-bar-track">' +
-          '<div class="yc-progress-bar" style="width:' + progressPct + '%"></div>' +
-        '</div>' +
       '</div>' +
       '<div class="yc-foot">' +
         deptHtml +
@@ -4291,8 +4287,8 @@ function buildYearCards(yearSheets) {
 function updateYearsHeader(yearsCount, totalStudents) {
   const mount = document.getElementById('yearsStatsMount');
   if (!mount) return;
-  mount.innerHTML =
-    '<span class="years-stat-item"><strong>' + totalStudents.toLocaleString('en-US') + '</strong><span>خريج</span></span>';
+  mount.innerHTML = '';
+  mount.style.display = 'none';
 }
 
 
