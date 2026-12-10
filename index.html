@@ -109,30 +109,26 @@ body[data-theme="dark"] .year-select-card:hover {
   transform: scale(1.02);
 }
 
-/* ===== زر حذف السنة الدراسية في الكارت ===== */
+/* ===== زر حذف السنة الدراسية (تصميم إداري هادئ) ===== */
 .yc-delete-btn {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  width: 24px;
-  height: 24px;
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  border-radius: 50%;
-  display: flex;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 6px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
   cursor: pointer;
   z-index: 10;
-  transition: all 0.2s ease;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  border: 1px solid transparent;
+  flex-shrink: 0;
 }
 .yc-delete-btn:hover {
-  background: var(--danger);
-  border-color: var(--danger);
-  color: #ffffff;
-  transform: scale(1.1);
+  background: rgba(229, 57, 53, 0.1);
+  border-color: rgba(229, 57, 53, 0.35);
+  color: var(--danger);
 }
 
 #importStep2 {
@@ -202,12 +198,85 @@ header .spacer { flex: 1; }
 .header-btn-logs:hover     { background: rgba(126,87,194,.5); border-color: rgba(126,87,194,.7); }
 
 /* ===== شريط البحث ===== */
-.search-wrapper { background: var(--surface-trans); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1.5px solid var(--border); padding: 18px 32px; display: flex; align-items: center; gap: 12px; position: relative; transition: background 0.3s, border-color 0.3s; }
-.search-field { position: relative; flex: 1; max-width: 460px; }
-.search-field svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
-.search-field input { width: 100%; padding: 11px 42px 11px 16px; font-family: 'Cairo', sans-serif; font-size: 14px; color: var(--text-main); background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: var(--radius); transition: all .2s; direction: rtl; }
-.search-field input:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(0,105,92,.1); }
-.search-field input::placeholder { color: var(--text-muted); }
+/* ===== شريط البحث المؤسسي (Registrar Lookup Bar) ===== */
+.search-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease;
+}
+.search-wrapper:focus-within {
+  border-color: var(--primary);
+}
+.search-field { position: relative; flex: 1; max-width: none; }
+.search-field svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.search-field input {
+  width: 100%;
+  padding: 10px 40px 10px 14px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color .15s, background .15s;
+  direction: rtl;
+}
+.search-field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--surface);
+}
+.search-field input::placeholder { color: var(--text-muted); font-weight: 500; }
+
+.lookup-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--primary-dark);
+  background: var(--primary);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.lookup-search-btn:hover { background: var(--primary-dark); }
+
+.lookup-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-sub);
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+  white-space: nowrap;
+}
+.lookup-clear-btn:hover {
+  color: var(--text-main);
+  border-color: var(--text-muted);
+  background: var(--surface-alt);
+}
 
 /* ===== الأزرار ===== */
 .btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 22px; border: none; border-radius: var(--radius-pill); font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; white-space: nowrap; }
@@ -219,26 +288,101 @@ header .spacer { flex: 1; }
 .btn-ghost { background: var(--surface); color: var(--text-sub); border: 1.5px solid var(--border); }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
 
-/* أزرار التصدير الثلاثة */
-.btn-export-general { background: linear-gradient(135deg, #43A047 0%, #2E7D32 100%); color: #fff; box-shadow: 0 4px 14px rgba(67,160,71,.30); }
-.btn-export-general:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(67,160,71,.4); }
+/* أزرار التصدير الرسمية داخل بطاقة الطالب (تصميم مؤسسي هادئ وموحّد) */
+.btn-export-general,
+.btn-export-service,
+.btn-export-postgrad {
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn-export-general {
+  background: var(--primary);
+  border-color: var(--primary-dark);
+  color: #ffffff;
+}
+.btn-export-general:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: none;
+  box-shadow: none;
+}
+.btn-export-service:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--surface-alt);
+  transform: none;
+  box-shadow: none;
+}
+.btn-export-postgrad:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--surface-alt);
+  transform: none;
+  box-shadow: none;
+}
 
-.btn-export-service { background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%); color: #fff; box-shadow: 0 4px 14px rgba(21,101,192,.30); }
-.btn-export-service:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(21,101,192,.4); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 
-.btn-export-postgrad { background: linear-gradient(135deg, #6A1B9A 0%, #4A148C 100%); color: #fff; box-shadow: 0 4px 14px rgba(106,27,154,.30); }
-.btn-export-postgrad:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(106,27,154,.4); }
-
-.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-
-/* ===== قائمة الاقتراحات ===== */
-#suggestions { position: absolute; top: calc(100% + 6px); right: 0; width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); display: none; z-index: 500; overflow: hidden; max-height: 300px; overflow-y: auto; }
-.suggest-item { padding: 11px 16px; cursor: pointer; font-size: 14px; color: var(--text-main); border-bottom: 1px solid var(--border); transition: background .15s; display: flex; align-items: center; gap: 8px; }
-.suggest-item::before { content: '🎓'; font-size: 13px; opacity: .6; }
+/* ===== قائمة الاقتراحات (جدولية نظيفة بدون إيموجي) ===== */
+#suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  display: none;
+  z-index: 500;
+  overflow: hidden;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.suggest-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border);
+  transition: background .12s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .suggest-item:last-child { border-bottom: none; }
 .suggest-item:hover { background: var(--surface-alt); }
-.suggest-item .si-id { color: var(--text-muted); font-size: 12px; margin-right: auto; font-family: monospace; }
-.match { background: #FFE082; padding: 1px 3px; border-radius: 3px; font-weight: 700; }
+.suggest-item .si-name { font-weight: 700; color: var(--text-main); }
+.suggest-item .si-dept { font-size: 12px; color: var(--text-sub); }
+.suggest-item .si-meta {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.suggest-item .si-id {
+  color: var(--text-sub);
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.suggest-item .si-year {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+}
+.match { background: rgba(255, 179, 0, 0.28); color: inherit; padding: 0 2px; border-radius: 2px; font-weight: 800; }
 
 /* ===== تبويبات ===== */
 .tabs-container { background: var(--surface); border-bottom: 2px solid var(--border); padding: 0 24px; overflow-x: auto; scrollbar-width: none; }
@@ -301,288 +445,390 @@ header .spacer { flex: 1; }
 .empty-state .es-title { font-size: 16px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
 .empty-state .es-msg { font-size: 13px; }
 
-/* ===== شبكة بطاقات السنوات (تصميم احترافي) ===== */
-.years-container { padding: 32px 32px 28px; }
-.years-header {
-  display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
-  padding-bottom: 16px; border-bottom: 2px solid var(--border);
-  flex-wrap: wrap;
-}
-.years-header h2 {
-  font-size: 19px; font-weight: 800; color: var(--primary-dark);
-  display: flex; align-items: center; gap: 8px;
-}
-.years-header h2::before {
-  content: ''; width: 4px; height: 22px;
-  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
-  border-radius: 2px;
-}
-.years-subtitle { font-size: 13px; color: var(--text-muted); font-weight: 500; }
-.years-stats {
-  margin-right: auto; display: flex; gap: 18px; align-items: center;
-}
-.years-stat-item {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--surface-alt); padding: 6px 14px;
-  border-radius: 50px; border: 1px solid var(--border);
-  font-size: 12px; font-weight: 700; color: var(--text-sub);
-}
-.years-stat-item strong { color: var(--primary-dark); font-size: 14px; }
-
-.years-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
-}
-
-/* ===== بطاقة السنة (Premium Card) ===== */
-.year-card {
-  position: relative;
-  background: var(--surface);
-  border-radius: 20px;
+/* ===== أرشيف السنوات الدراسية (تصميم مؤسسي هادئ ومرتّب بدون تدرجات مبالغة) ===== */
+.years-container {
   padding: 0;
-  cursor: pointer;
-  overflow: hidden;
-  transition: all .35s cubic-bezier(.34,1.56,.64,1);
-  box-shadow: var(--shadow-sm);
-  border: 1.5px solid var(--border);
 }
-
-.year-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--primary);
-}
-
-/* الشريط العلوي الملوّن (gradient) */
-.yc-banner {
-  position: relative;
-  height: 110px;
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, #00897B 100%);
-  overflow: hidden;
-}
-
-/* تنويع الألوان حسب موقع البطاقة */
-.year-card[data-year-index="0"] .yc-banner { background: linear-gradient(135deg, #00695C 0%, #00897B 60%, #26A69A 100%); }
-.year-card[data-year-index="1"] .yc-banner { background: linear-gradient(135deg, #1565C0 0%, #1976D2 60%, #2196F3 100%); }
-.year-card[data-year-index="2"] .yc-banner { background: linear-gradient(135deg, #6A1B9A 0%, #7B1FA2 60%, #9C27B0 100%); }
-.year-card[data-year-index="3"] .yc-banner { background: linear-gradient(135deg, #BF360C 0%, #D84315 60%, #F4511E 100%); }
-.year-card[data-year-index="4"] .yc-banner { background: linear-gradient(135deg, #2E7D32 0%, #388E3C 60%, #4CAF50 100%); }
-.year-card[data-year-index="5"] .yc-banner { background: linear-gradient(135deg, #4527A0 0%, #512DA8 60%, #673AB7 100%); }
-.year-card[data-year-index="6"] .yc-banner { background: linear-gradient(135deg, #00838F 0%, #0097A7 60%, #00BCD4 100%); }
-
-/* نمط زخرفي على الشريط */
-.yc-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 90% 10%, rgba(255,255,255,.18) 0%, transparent 30%),
-    radial-gradient(circle at 10% 90%, rgba(255,255,255,.12) 0%, transparent 25%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.08) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-/* القلنسوة (graduation cap) كأيقونة كبيرة شفافة في الخلفية */
-.yc-banner::after {
-  content: '🎓';
-  position: absolute;
-  font-size: 110px;
-  bottom: -25px;
-  right: -10px;
-  opacity: .12;
-  transform: rotate(-15deg);
-  filter: grayscale(100%) brightness(2);
-  pointer-events: none;
-}
-
-/* أرقام السنة الكبيرة */
-.yc-year-display {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 22px;
-  color: #fff;
-  z-index: 2;
-}
-.yc-year-label {
-  font-size: 11px;
-  font-weight: 600;
-  opacity: .88;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.yc-year-label::before {
-  content: '';
-  width: 18px; height: 2px;
-  background: rgba(255,255,255,.7);
-  border-radius: 2px;
-}
-.yc-year-numbers {
-  font-family: 'Cairo', monospace;
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  line-height: 1;
-  text-shadow: 0 2px 8px rgba(0,0,0,.18);
-}
-.yc-year-numbers .yc-dash {
-  margin: 0 6px;
-  opacity: .55;
-  font-weight: 400;
-}
-
-/* شارة "الأحدث" */
-.yc-newest-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(255,255,255,.95);
-  color: var(--primary-dark);
-  font-size: 10px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 50px;
-  display: flex; align-items: center; gap: 4px;
-  box-shadow: 0 2px 6px rgba(0,0,0,.15);
-  z-index: 3;
-  letter-spacing: .3px;
-}
-.yc-newest-badge::before {
-  content: '';
-  width: 6px; height: 6px;
-  background: #43A047;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(67,160,71,.25);
-  animation: pulse-dot 1.6s ease-in-out infinite;
-}
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(67,160,71,.25); }
-  50% { box-shadow: 0 0 0 5px rgba(67,160,71,.4); }
-}
-
-/* ===== جسم البطاقة ===== */
-.yc-body {
-  padding: 18px 22px 16px;
-}
-
-.yc-title {
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.yc-title-icon {
-  width: 32px; height: 32px;
-  background: linear-gradient(135deg, var(--surface-alt), #fff);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-  box-shadow: 0 2px 6px rgba(0,77,64,.06);
-}
-
-/* صف الإحصائيات */
-.yc-stats-row {
+.years-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.years-header-right {
+  display: flex;
+  align-items: baseline;
   gap: 12px;
-  padding-top: 14px;
-  border-top: 1.5px dashed var(--border);
+  flex-wrap: wrap;
+}
+.years-header h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: 0;
+  margin: 0;
+}
+.years-subtitle {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.years-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.years-stats {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+.years-stat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.years-stat-item strong {
+  color: var(--text-main);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.years-stat-sep {
+  color: var(--border);
 }
 
-.yc-count-block {
+/* أزرار تبديل عرض الشبكة / القائمة */
+.years-view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.years-view-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  width: 32px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.years-view-btn + .years-view-btn {
+  border-right: 1px solid var(--border);
+}
+.years-view-btn:hover {
+  color: var(--text-main);
+  background: var(--surface-alt);
+}
+.years-view-btn.active {
+  background: var(--surface-alt);
+  color: var(--primary);
+}
+
+/* شبكة بطاقات السنوات */
+.years-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 14px;
+}
+.years-grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* ===== بطاقة السنة المؤسسية (Clean Registrar Card) ===== */
+.year-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 3px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px 14px;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.year-card.is-newest {
+  border-right-color: var(--primary);
+}
+.year-card:hover {
+  border-color: var(--primary);
+  border-right-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+body[data-theme="dark"] .year-card:hover {
+  background: #222F2D;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+.yc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.yc-year-meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.yc-count-num {
-  font-size: 26px;
-  font-weight: 900;
-  color: var(--primary-dark);
-  line-height: 1;
-  font-family: 'Cairo', monospace;
-}
-.yc-count-label {
+.yc-year-caption {
   font-size: 11px;
-  color: var(--text-muted);
   font-weight: 600;
-  display: flex; align-items: center; gap: 4px;
+  color: var(--text-muted);
 }
-.yc-count-label::before {
-  content: '👥';
-  font-size: 11px;
-}
-
-/* زر الفتح */
-.yc-open-btn {
-  display: inline-flex;
+.yc-year-row {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  background: var(--surface-alt);
-  color: var(--primary-dark);
-  border: 1.5px solid var(--border);
-  padding: 8px 14px;
-  border-radius: 50px;
-  font-family: 'Cairo', sans-serif;
-  font-size: 12px;
+  gap: 8px;
+}
+.yc-year-numbers {
+  font-family: 'Tajawal', 'Cairo', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.yc-year-numbers .yc-dash {
+  margin: 0 4px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.yc-newest-tag {
+  font-size: 10.5px;
   font-weight: 700;
-  transition: all .25s;
-  pointer-events: none; /* الضغط على البطاقة كلها */
+  color: var(--primary);
+  background: rgba(0, 105, 92, 0.1);
+  border: 1px solid rgba(0, 105, 92, 0.22);
+  padding: 2px 8px;
+  border-radius: 5px;
+  line-height: 1.4;
 }
-.year-card:hover .yc-open-btn {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-  transform: translateX(-3px);
-}
-.yc-open-btn svg {
-  transition: transform .25s;
-}
-.year-card:hover .yc-open-btn svg {
-  transform: translateX(-2px);
+body[data-theme="dark"] .yc-newest-tag {
+  color: var(--primary-light);
+  background: rgba(38, 166, 154, 0.14);
+  border-color: rgba(38, 166, 154, 0.3);
 }
 
-/* شريط التقدم البصري (نسبة عدد طلبة هذه السنة من أكبر سنة) */
-.yc-progress {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
+.yc-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.yc-metric-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.yc-count-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.yc-count-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+  font-family: 'Tajawal', 'Cairo', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.yc-count-unit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+.yc-share-pct {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.yc-bar-track {
+  width: 100%;
   height: 3px;
-  background: var(--surface-alt);
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
 }
 .yc-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary), #26A69A);
-  border-radius: 0 2px 2px 0;
-  transition: width .8s cubic-bezier(.34,1.56,.64,1);
+  background: var(--primary);
+  border-radius: 2px;
+  transition: width 0.5s ease;
 }
 
-/* بطاقة فارغة (إذا السنة بدون طلبة) */
-.year-card.empty { opacity: .65; }
+.yc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.yc-dept-info {
+  color: var(--text-sub);
+  font-weight: 600;
+}
+.yc-open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 12px;
+  transition: transform .15s ease;
+}
+.year-card:hover .yc-open-link {
+  transform: translateX(-3px);
+}
+
+/* وضع العرض كقائمة مضغوطة (Registry List Mode) */
+.years-grid.list-view .year-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  gap: 18px;
+}
+.years-grid.list-view .yc-top {
+  min-width: 195px;
+  align-items: center;
+}
+.years-grid.list-view .yc-year-caption { display: none; }
+.years-grid.list-view .yc-year-numbers { font-size: 17px; }
+.years-grid.list-view .yc-mid {
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+}
+.years-grid.list-view .yc-metric-line { min-width: 135px; }
+.years-grid.list-view .yc-count-num { font-size: 18px; }
+.years-grid.list-view .yc-bar-track { max-width: 180px; flex: 1; }
+.years-grid.list-view .yc-foot {
+  border-top: none;
+  padding-top: 0;
+  gap: 18px;
+}
+
+.year-card.empty { opacity: .6; }
 .year-card.empty .yc-count-num { color: var(--text-muted); }
 
-/* ===== قسم بيانات الطالب المحدد ===== */
-.selected-student-section { padding: 20px 28px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
-.ss-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1.5px solid var(--border); flex-wrap: wrap; gap: 10px; }
-.ss-title { display: flex; align-items: center; gap: 14px; }
-.ss-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-.ss-name { font-size: 16px; font-weight: 800; color: var(--primary-dark); }
+/* ===== سجل الطالب المحدد (Official Academic Dossier) ===== */
+.selected-student-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.ss-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ss-title { display: flex; align-items: center; gap: 12px; }
+.ss-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ss-name { font-size: 16.5px; font-weight: 800; color: var(--text-main); }
 .ss-meta { font-size: 12px; color: var(--text-sub); margin-top: 2px; font-weight: 600; }
-.ss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-.ss-field { background: var(--surface-alt); padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); }
-.ss-field-label { font-size: 10.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 3px; }
-.ss-field-value { font-size: 13px; color: var(--text-main); font-weight: 600; word-break: break-word; min-height: 18px; }
-.ss-field-value:empty::before { content: '—'; color: var(--text-muted); }
+
+/* شبكة حقول السجل الجدولية النظيفة */
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+.ss-field {
+  background: var(--surface);
+  padding: 12px 16px;
+  border: none;
+  border-radius: 0;
+}
+.ss-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.ss-field-value {
+  font-size: 13.5px;
+  color: var(--text-main);
+  font-weight: 700;
+  word-break: break-word;
+  min-height: 19px;
+}
+.ss-field-value:empty::before { content: '—'; color: var(--text-muted); font-weight: 400; }
+
+/* شريط إصدار الوثائق المدمج أسفل سجل الطالب (غير عائم ولا يحجب الشاشة) */
+.dossier-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+}
+.dossier-actions-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+.dossier-actions-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .search-wrapper { flex-wrap: wrap; }
+  .search-field { width: 100%; flex: 1 1 100%; }
+  .years-grid.list-view .year-card { flex-direction: column; align-items: stretch; gap: 10px; }
+  .years-grid.list-view .yc-mid { flex-direction: column; align-items: stretch; gap: 8px; }
+  .years-grid.list-view .yc-bar-track { max-width: none; }
+}
 
 /* ===== Big Modal (طلبة السنة) ===== */
 .big-modal-overlay {
@@ -1929,13 +2175,13 @@ header .spacer { flex: 1; }
     cursor: default;
   }
 
-  /* تحسين شريط البحث داخل قسم الاستعلام ليتناسق مع التصميم البطاقي */
+  /* ضبط تباعد شريط البحث داخل قسم الاستعلام */
   #mainSection_lookup .search-wrapper {
-    border-radius: 16px;
+    border-radius: 10px;
     border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 22px;
-    padding: 16px 20px;
+    box-shadow: none;
+    margin-bottom: 20px;
+    padding: 12px 16px;
   }
 
   /* تحسين الجداول الإدارية */
@@ -2264,81 +2510,101 @@ header .spacer { flex: 1; }
   <!-- التبويب 1: استعلام الطلاب والسنوات -->
   <div id="mainSection_lookup" class="main-section" style="display:none">
 
-<!-- ===== شريط البحث ===== -->
+<!-- ===== شريط البحث المؤسسي ===== -->
 <div class="search-wrapper">
   <div class="search-field">
     <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
     </svg>
-    <input id="searchBox" placeholder="ابحث برقم الطالب أو الاسم الرباعي..." oninput="suggestNames()" autocomplete="off">
+    <input id="searchBox" placeholder="ابحث بالاسم الرباعي أو الرقم الجامعي أو التسلسل..." oninput="suggestNames()" autocomplete="off">
     <div id="suggestions"></div>
   </div>
-  <button class="btn btn-primary" onclick="searchStudent()">
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+  <button class="lookup-search-btn" onclick="searchStudent()">
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
       <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
     </svg>
     بحث
   </button>
-  <button class="btn btn-ghost" onclick="clearForm()">
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  <button class="lookup-clear-btn" onclick="clearForm()">
     تفريغ
   </button>
 </div>
 
-<!-- ===== شبكة بطاقات السنوات ===== -->
+<!-- ===== بطاقة سجل الخريج المحدد (تظهر مباشرة أسفل البحث مع أدوات الإصدار المدمجة) ===== -->
+<div id="selectedStudentSection" class="selected-student-section" style="display:none">
+  <div class="ss-header">
+    <div class="ss-title">
+      <span class="ss-icon">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </span>
+      <div>
+        <div class="ss-name" id="ssName">—</div>
+        <div class="ss-meta" id="ssMeta">—</div>
+      </div>
+    </div>
+    <button class="lookup-clear-btn" onclick="clearSelectedStudent()">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      إغلاق السجل
+    </button>
+  </div>
+  <div class="ss-grid" id="ssGrid"></div>
+
+  <!-- شريط إصدار التأييدات المدمج داخل سجل الطالب -->
+  <div class="dossier-actions-bar">
+    <span class="dossier-actions-label">إصدار وثيقة تأييد التخرج:</span>
+    <div class="dossier-actions-btns">
+      <button id="exportGeneralBtn" class="btn btn-export-general" onclick="confirmExport('general')" disabled>
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        تأييد تخرج عام
+      </button>
+      <button id="exportServiceBtn" class="btn btn-export-service" onclick="confirmExport('service')" disabled>
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        تأييد مجلس الخدمة
+      </button>
+      <button id="exportPostgradBtn" class="btn btn-export-postgrad" onclick="confirmExport('postgrad')" disabled>
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        تأييد دراسات عليا
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== أرشيف السنوات الدراسية ===== -->
 <div id="yearsContainer" class="years-container">
   <div class="years-header">
-    <h2>📅 السنوات الدراسية</h2>
-    <span class="years-subtitle">اضغط على بطاقة السنة لعرض الطلبة الخريجين</span>
+    <div class="years-header-right">
+      <h2>أرشيف السنوات الدراسية</h2>
+      <span class="years-subtitle">اختر سنة دراسية لاستعراض قوائم الخريجين</span>
+    </div>
+    <div class="years-header-left">
+      <div class="years-stats" id="yearsStatsMount"></div>
+      <div class="years-view-toggle" title="تبديل نمط العرض">
+        <button type="button" class="years-view-btn active" id="yearsViewGridBtn" onclick="setYearsViewMode('grid')" title="عرض كبطاقات">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </button>
+        <button type="button" class="years-view-btn" id="yearsViewListBtn" onclick="setYearsViewMode('list')" title="عرض كقائمة">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
   <div class="years-grid" id="yearsGrid">
     <!-- يتم بناؤها ديناميكياً -->
   </div>
 </div>
 
-<!-- ===== قسم بيانات الطالب المحدد (يظهر بعد اختيار طالب) ===== -->
-<div id="selectedStudentSection" class="selected-student-section" style="display:none">
-  <div class="ss-header">
-    <div class="ss-title">
-      <span class="ss-icon">🎓</span>
-      <div>
-        <div class="ss-name" id="ssName">—</div>
-        <div class="ss-meta" id="ssMeta">—</div>
-      </div>
-    </div>
-    <button class="btn btn-ghost" onclick="clearSelectedStudent()">
-      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      إلغاء التحديد
-    </button>
-  </div>
-  <div class="ss-grid" id="ssGrid"></div>
-</div>
-
 <!-- Empty state عام (يظهر عند عدم وجود سنوات) -->
 <div class="empty-state" id="emptyState" style="display:none">
-  <div class="es-icon">📭</div>
-  <div class="es-title">لا توجد سنوات دراسية مسجلة</div>
-</div>
-
-<!-- ===== شريط الأزرار السفلي ===== -->
-<div class="actions-bar">
-  <!-- زر تصدير تأييد تخرج عام -->
-  <button id="exportGeneralBtn" class="btn btn-export-general" onclick="confirmExport('general')" disabled>
-    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-    تصدير تأييد تخرج عام
-  </button>
-
-  <!-- زر تصدير تأييد تخرج / مجلس الخدمة -->
-  <button id="exportServiceBtn" class="btn btn-export-service" onclick="confirmExport('service')" disabled>
-    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-    تصدير تأييد تخرج / مجلس الخدمة
-  </button>
-
-  <!-- زر تصدير تأييد تخرج / دراسات عليا -->
-  <button id="exportPostgradBtn" class="btn btn-export-postgrad" onclick="confirmExport('postgrad')" disabled>
-    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-    تصدير تأييد تخرج / دراسات عليا
-  </button>
+  <div class="es-title">لا توجد سنوات دراسية مسجلة في الأرشيف</div>
+  <div class="es-msg">يمكن استيراد دفعة خريجين جديدة من زر «استيراد سنة» في الشريط العلوي.</div>
 </div>
 
   </div> <!-- نهاية mainSection_lookup -->
@@ -3290,8 +3556,20 @@ let _currentRowIndex = null;  // رقم صف الطالب في الـ Sheet
 let _currentExportType = null;// نوع التأييد المراد تصديره
 
 // ============================================================
-// 🏗️ بناء بطاقات السنوات (تصميم احترافي)
+// 🏗️ بناء أرشيف السنوات الدراسية (تصميم مؤسسي نظيف مع عرض شبكة/قائمة)
 // ============================================================
+function setYearsViewMode(mode) {
+  const grid = document.getElementById('yearsGrid');
+  const gridBtn = document.getElementById('yearsViewGridBtn');
+  const listBtn = document.getElementById('yearsViewListBtn');
+  if (!grid) return;
+  const isList = (mode === 'list');
+  grid.classList.toggle('list-view', isList);
+  if (gridBtn) gridBtn.classList.toggle('active', !isList);
+  if (listBtn) listBtn.classList.toggle('active', isList);
+  try { localStorage.setItem('yearsViewMode', isList ? 'list' : 'grid'); } catch(e) {}
+}
+
 function buildYearCards(yearSheets) {
   const grid = document.getElementById('yearsGrid');
   const empty = document.getElementById('emptyState');
@@ -3306,101 +3584,97 @@ function buildYearCards(yearSheets) {
   empty.style.display = 'none';
   document.getElementById('yearsContainer').style.display = 'block';
 
-  // حساب أكبر عدد طلبة (لشريط التقدم)
+  try {
+    const savedMode = localStorage.getItem('yearsViewMode') || 'grid';
+    setYearsViewMode(savedMode);
+  } catch(e) {}
+
   const maxCount = Math.max.apply(null, yearSheets.map(function(y) { return y.count || 0; })) || 1;
-  // المجموع الكلي (لإحصائيات الهيدر)
   const totalAll = yearSheets.reduce(function(sum, y) { return sum + (y.count || 0); }, 0);
 
-  // تحديث هيدر السنوات بالإحصائيات
+  // حساب عدد الأقسام الفعلية في كل سنة من بيانات الطلبة
+  const deptsBySheet = {};
+  (_allStudents || []).forEach(function(st) {
+    const sh = st._sheet;
+    if (!sh) return;
+    if (!deptsBySheet[sh]) deptsBySheet[sh] = new Set();
+    const d = String(st['القسم'] || '').trim();
+    if (d) deptsBySheet[sh].add(d);
+  });
+
   updateYearsHeader(yearSheets.length, totalAll);
 
-  // ترتيب: الأحدث أولاً (مرتبة مسبقاً من Backend لكن للتأكد)
   yearSheets.sort(function(a, b) { return b.yearStart - a.yearStart; });
+
+  const role = sessionStorage.getItem('xlRole') || 'editor';
+  const canDelete = (role === 'admin' || role === 'superadmin');
 
   yearSheets.forEach(function(ys, idx) {
     const card = document.createElement('div');
-    card.className = 'year-card' + (ys.count === 0 ? ' empty' : '');
-    card.setAttribute('data-year-index', idx % 7); // لتنويع الألوان
+    const isNewest = idx === 0;
+    card.className = 'year-card' + (isNewest ? ' is-newest' : '') + (ys.count === 0 ? ' empty' : '');
     card.onclick = function() {
       if (ys.count > 0) openYearModal(ys.sheetName);
       else showToast('لا توجد بيانات طلبة لهذه السنة', 'error');
     };
 
-    const isNewest = idx === 0; // الأولى = الأحدث
     const progressPct = maxCount > 0 ? Math.round((ys.count / maxCount) * 100) : 0;
+    const sharePct = totalAll > 0 ? ((ys.count / totalAll) * 100).toFixed(1) : '0.0';
+    const deptCount = deptsBySheet[ys.sheetName] ? deptsBySheet[ys.sheetName].size : 0;
+    const deptLabel = deptCount > 0 ? (deptCount === 1 ? 'قسم علمي واحد' : (deptCount === 2 ? 'قسمان علميان' : deptCount + ' أقسام علمية')) : 'سجل الدفعة';
+
+    const deleteBtnHtml = canDelete
+      ? '<button type="button" class="yc-delete-btn" title="حذف السنة الدراسية وكافة بياناتها" onclick="event.stopPropagation(); promptDeleteYear(\'' + escapeJs(ys.sheetName) + '\', \'' + escapeJs(ys.label) + '\')">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+            '<polyline points="3 6 5 6 21 6"></polyline>' +
+            '<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>' +
+          '</svg>' +
+        '</button>'
+      : '';
 
     card.innerHTML =
-      // زر الحذف الإداري للسنة
-      '<div class="yc-delete-btn" title="حذف السنة الدراسية وكافة بياناتها" onclick="event.stopPropagation(); promptDeleteYear(\'' + escapeJs(ys.sheetName) + '\', \'' + escapeJs(ys.label) + '\')">' +
-        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">' +
-          '<polyline points="3 6 5 6 21 6"></polyline>' +
-          '<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>' +
-          '<line x1="10" y1="11" x2="10" y2="17"></line>' +
-          '<line x1="14" y1="11" x2="14" y2="17"></line>' +
-        '</svg>' +
-      '</div>' +
-      // الشريط العلوي
-      '<div class="yc-banner">' +
-        (isNewest ? '<div class="yc-newest-badge" style="left: 42px">الأحدث</div>' : '') +
-        '<div class="yc-year-display">' +
-          '<div class="yc-year-label">السنة الدراسية</div>' +
-          '<div class="yc-year-numbers">' +
-            ys.yearStart +
-            '<span class="yc-dash">/</span>' +
-            ys.yearEnd +
+      '<div class="yc-top">' +
+        '<div class="yc-year-meta">' +
+          '<span class="yc-year-caption">السنة الدراسية</span>' +
+          '<div class="yc-year-row">' +
+            '<span class="yc-year-numbers">' + ys.yearStart + '<span class="yc-dash">–</span>' + ys.yearEnd + '</span>' +
+            (isNewest ? '<span class="yc-newest-tag">الأحدث</span>' : '') +
           '</div>' +
         '</div>' +
+        deleteBtnHtml +
       '</div>' +
-      // جسم البطاقة
-      '<div class="yc-body">' +
-        '<div class="yc-title">' +
-          '<div class="yc-title-icon">🎓</div>' +
-          '<span>الطلبة الخريجون</span>' +
+      '<div class="yc-mid">' +
+        '<div class="yc-metric-line">' +
+          '<div class="yc-count-inline">' +
+            '<span class="yc-count-num">' + (ys.count || 0).toLocaleString('en-US') + '</span>' +
+            '<span class="yc-count-unit">خريج</span>' +
+          '</div>' +
+          '<span class="yc-share-pct">' + sharePct + '%</span>' +
         '</div>' +
-        '<div class="yc-stats-row">' +
-          '<div class="yc-count-block">' +
-            '<div class="yc-count-num">' + (ys.count || 0) + '</div>' +
-            '<div class="yc-count-label">طالب وطالبة</div>' +
-          '</div>' +
-          '<div class="yc-open-btn">' +
-            'عرض القائمة' +
-            '<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">' +
-              '<path d="M15 19l-7-7 7-7"/>' +
-            '</svg>' +
-          '</div>' +
+        '<div class="yc-bar-track">' +
+          '<div class="yc-progress-bar" style="width:' + progressPct + '%"></div>' +
         '</div>' +
       '</div>' +
-      // شريط التقدم
-      '<div class="yc-progress">' +
-        '<div class="yc-progress-bar" style="width:0%"></div>' +
+      '<div class="yc-foot">' +
+        '<span class="yc-dept-info">' + escapeHtml(deptLabel) + '</span>' +
+        '<span class="yc-open-link">' +
+          'عرض السجل' +
+          '<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M15 19l-7-7 7-7"/></svg>' +
+        '</span>' +
       '</div>';
 
     grid.appendChild(card);
-
-    // أنيميشن شريط التقدم بعد لحظة
-    setTimeout(function() {
-      const bar = card.querySelector('.yc-progress-bar');
-      if (bar) bar.style.width = progressPct + '%';
-    }, 200 + (idx * 80));
   });
 }
 
-// تحديث هيدر السنوات بالإحصائيات
+// تحديث ترويسة الأرشيف بالأرقام المختصرة
 function updateYearsHeader(yearsCount, totalStudents) {
-  const header = document.querySelector('.years-header');
-  if (!header) return;
-
-  // إزالة الإحصائيات القديمة إن وجدت
-  const oldStats = header.querySelector('.years-stats');
-  if (oldStats) oldStats.remove();
-
-  // إضافة إحصائيات جديدة
-  const stats = document.createElement('div');
-  stats.className = 'years-stats';
-  stats.innerHTML =
-    '<div class="years-stat-item">📅 <span>السنوات:</span> <strong>' + yearsCount + '</strong></div>' +
-    '<div class="years-stat-item">🎓 <span>إجمالي الخريجين:</span> <strong>' + totalStudents + '</strong></div>';
-  header.appendChild(stats);
+  const mount = document.getElementById('yearsStatsMount');
+  if (!mount) return;
+  mount.innerHTML =
+    '<span class="years-stat-item"><strong>' + yearsCount + '</strong><span>سنة دراسية</span></span>' +
+    '<span class="years-stat-sep">|</span>' +
+    '<span class="years-stat-item"><strong>' + totalStudents.toLocaleString('en-US') + '</strong><span>خريج</span></span>';
 }
 
 
@@ -4488,11 +4762,15 @@ function suggestNames() {
   box.innerHTML = matches.map(s => {
     const name = highlightMatch(s._name || "—", q);
     const id = s._id || "";
-    const yearLabel = s._yearLabel ? `<span style="color:#9BB5B0;font-size:11px">📅 ${escapeHtml(s._yearLabel)}</span>` : '';
+    const dept = s['القسم'] ? `<span class="si-dept">${escapeHtml(s['القسم'])}</span>` : '';
+    const yearLabel = s._yearLabel ? `<span class="si-year">${escapeHtml(s._yearLabel)}</span>` : '';
     return `<div class="suggest-item" onclick="selectStudentByRef(${s._row}, '${escapeJs(s._sheet)}')">
-              <span>${name}</span>
-              <span class="si-id">${escapeHtml(id)}</span>
-              ${yearLabel}
+              <span class="si-name">${name}</span>
+              ${dept}
+              <span class="si-meta">
+                ${id !== '' ? `<span class="si-id">#${escapeHtml(id)}</span>` : ''}
+                ${yearLabel}
+              </span>
             </div>`;
   }).join('');
   box.style.display = 'block';
