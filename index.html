@@ -185,43 +185,41 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
-/* ===== الهيدر العلوي الهادئ (Dribbble Nusantara Style بألوان j.physplan.com) ===== */
+/* ===== الهيدر العلوي (متطابق مع تدرجات الشريط الجانبي الأيمن الداكن) ===== */
 header {
-  background: var(--surface);
-  color: var(--text-main);
+  background: linear-gradient(110deg, #0E1D32 0%, #0C2640 55%, #0A253D 100%);
+  color: #F8FAFC;
   padding: 0 28px;
   height: 66px;
   display: flex;
   align-items: center;
   gap: 14px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: sticky;
   top: 0;
   z-index: 100;
 }
+body[data-theme="dark"] header {
+  background: linear-gradient(110deg, #091322 0%, #0C1F36 58%, #09182B 100%);
+  border-bottom-color: #1E293B;
+}
 .header-icon {
   width: 40px; height: 40px;
-  background: #0E1D32;
+  background: rgba(255, 255, 255, 0.10);
   color: #FFFFFF;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 19px; flex-shrink: 0;
   overflow: hidden;
 }
-body[data-theme="dark"] .header-icon {
-  background: #172236;
-  border-color: var(--border);
-  color: #38BDF8;
-}
-.header-title { font-size: 16.5px; font-weight: 800; color: var(--text-main); letter-spacing: .1px; line-height: 1.25; }
-.header-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-top: 1px; }
+.header-title { font-size: 16.5px; font-weight: 800; color: #FFFFFF; letter-spacing: .1px; line-height: 1.25; }
+.header-sub { font-size: 11.5px; font-weight: 600; color: #94A3B8; margin-top: 1px; }
 header .spacer { flex: 1; }
-/* شارة العدد الداكنة المدمجة بنمط شارات Dribbble */
 .header-badge {
-  background: #0F172A;
-  color: #FFFFFF;
-  border: 1px solid #0F172A;
+  background: rgba(255, 255, 255, 0.09);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 8px;
   padding: 5px 12px;
   font-size: 12px;
@@ -231,18 +229,13 @@ header .spacer { flex: 1; }
   gap: 6px;
   font-variant-numeric: tabular-nums;
 }
-body[data-theme="dark"] .header-badge {
-  background: #1E293B;
-  border-color: #334155;
-  color: #F1F5F9;
-}
 
 /* أزرار الهيدر */
 .header-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #E2E8F0;
   font-family: 'Cairo', sans-serif;
   font-size: 12px; font-weight: 700;
   padding: 6px 12px;
@@ -252,16 +245,16 @@ body[data-theme="dark"] .header-badge {
   white-space: nowrap;
 }
 .header-btn:hover {
-  background: var(--primary-tint);
-  border-color: var(--primary);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #FFFFFF;
 }
 #themeToggleBtn {
   width: 36px; height: 36px; padding: 0; border-radius: 50%;
-  background: var(--surface-alt); border: 1px solid var(--border); color: var(--text-main);
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #E2E8F0;
 }
 #themeToggleBtn:hover {
-  background: var(--primary-tint); border-color: var(--primary); color: var(--primary);
+  background: rgba(255, 255, 255, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #FFFFFF;
 }
 #themeToggleIcon { display: inline-flex; align-items: center; justify-content: center; color: inherit; }
 
@@ -1118,16 +1111,15 @@ body[data-theme="dark"] .yc-share-pct {
   .yc-year-numbers { font-size: 24px; }
 }
 
-/* ===== شارة المستخدم وزر الخروج في الهيدر الهادئ ===== */
-#userBadge { display: none; align-items: center; gap: 9px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9999px; padding: 4px 12px 4px 5px; }
+/* ===== شارة المستخدم وزر الخروج على الهيدر الداكن ===== */
+#userBadge { display: none; align-items: center; gap: 9px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 9999px; padding: 4px 12px 4px 5px; }
 #userBadge.show { display: flex; }
-#userBadge .ub-avatar { width: 30px; height: 30px; background: #0E1D32; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
-body[data-theme="dark"] #userBadge .ub-avatar { background: #1E293B; color: #38BDF8; }
+#userBadge .ub-avatar { width: 30px; height: 30px; background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
 #userBadge .ub-info { display: flex; flex-direction: column; line-height: 1.2; text-align: right; }
-#userBadge .ub-name { font-size: 12px; font-weight: 800; color: var(--text-main); }
-#userBadge .ub-role { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+#userBadge .ub-name { font-size: 12px; font-weight: 800; color: #FFFFFF; }
+#userBadge .ub-role { font-size: 10px; font-weight: 600; color: #94A3B8; }
 
-#logoutBtn { display: none; align-items: center; gap: 5px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 7px 13px; color: var(--text-sub); font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+#logoutBtn { display: none; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 7px 13px; color: #E2E8F0; font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
 #logoutBtn.show { display: inline-flex; }
 #logoutBtn:hover { background: var(--danger); border-color: var(--danger); color: #FFFFFF; }
 
@@ -2183,18 +2175,18 @@ body[data-theme="dark"] #userBadge .ub-avatar { background: #1E293B; color: #38B
     width: 36px;
     height: 36px;
     border-radius: 8px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #F8FAFC;
     font-size: 18px;
     cursor: pointer;
     flex-shrink: 0;
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .sidebar-mobile-toggle:hover {
-    background: var(--primary-tint);
-    border-color: var(--primary);
-    color: var(--primary);
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #FFFFFF;
   }
 
   .sidebar-backdrop {
