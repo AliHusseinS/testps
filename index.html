@@ -4323,6 +4323,15 @@ function cleanDeptName(s) {
   return norm.trim();
 }
 
+// تسمية عرض واضحة لبعض الأعمدة دون تعديل مفاتيح قاعدة البيانات أو القوالب
+function getColumnDisplayLabel(colName) {
+  const raw = String(colName || '').trim();
+  const norm = normalizeTextJS(raw).replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  if (norm === 'العدد الكلي') return 'عدد الطلبة الكلي';
+  if (norm === 'معدل الاول') return 'معدل الطالب الأول';
+  return raw;
+}
+
 
 // إيجاد العمود الفعلي في بيانات الطالب الذي يطابق اسماً مفترضاً
 function findActualKey(student, wantedName) {
@@ -4474,7 +4483,7 @@ function renderYearStudents(list) {
   theadHtml += '<th class="col-seq">ت</th>';
   resolvedColumns.forEach(function(col) {
     const isName = col.wantedName.indexOf('الاسم') >= 0;
-    theadHtml += '<th class="' + (isName ? 'col-name' : '') + '">' + escapeHtml(col.wantedName) + '</th>';
+    theadHtml += '<th class="' + (isName ? 'col-name' : '') + '">' + escapeHtml(getColumnDisplayLabel(col.wantedName)) + '</th>';
   });
   theadHtml += '<th class="col-actions">إجراءات</th>';
   theadHtml += '</tr>';
@@ -4544,8 +4553,8 @@ function exportYearStudentsCSV() {
     return;
   }
 
-  // الأعمدة = أعمدة هذه السنة بالضبط
-  const headers = ['ت'].concat(_currentYearColumns);
+  // الأعمدة = أعمدة هذه السنة بالضبط (بعناوين عرض واضحة)
+  const headers = ['ت'].concat(_currentYearColumns.map(getColumnDisplayLabel));
 
   let csv = '\uFEFF'; // BOM لدعم العربية في Excel
   csv += headers.map(csvEscape).join(',') + '\n';
@@ -5516,7 +5525,7 @@ function showSelectedStudent(student) {
     }
     
     div.innerHTML =
-      '<div class="ss-field-label">' + escapeHtml(col) + '</div>' +
+      '<div class="ss-field-label">' + escapeHtml(getColumnDisplayLabel(col)) + '</div>' +
       '<div class="ss-field-value">' + escapeHtml(val) + '</div>';
     grid.appendChild(div);
   });
