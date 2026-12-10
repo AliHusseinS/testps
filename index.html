@@ -2381,41 +2381,6 @@ body[data-theme="dark"] .yc-newest-tag {
     <span id="themeToggleIcon" style="font-size: 14px;">🌙</span>
   </button>
 
-  <!-- زر قاعدة بيانات الطلاب -->
-  <button id="dbBtn" class="header-action-btn header-btn-database" onclick="openDatabaseModal()" title="قاعدة بيانات الطلاب الكاملة" style="display:none">
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-      <ellipse cx="12" cy="5" rx="9" ry="3"/>
-      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-    </svg>
-    <span>قاعدة بيانات الطلاب</span>
-  </button>
-
-  <!-- زر استيراد سنة دراسية (admin & superadmin only) -->
-  <button id="importYearBtn" class="header-action-btn" onclick="openImportModal()" title="استيراد سنة دراسية جديدة" style="display:none">
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-      <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-    </svg>
-    <span>استيراد سنة</span>
-  </button>
-
-  <!-- زر سجل العمليات (admin & superadmin only) -->
-  <button id="logsBtn" class="header-action-btn header-btn-logs" onclick="openLogsModal()" title="سجل العمليات" style="display:none">
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-      <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-    </svg>
-    <span>سجل العمليات</span>
-  </button>
-
-  <!-- زر الإعدادات ولوحة التحكم (admin & superadmin only) -->
-  <button id="settingsBtn" class="header-action-btn" onclick="openSettingsModal()" title="إعدادات المنظومة" style="display:none">
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-      <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-      <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-    </svg>
-    <span>الإعدادات</span>
-  </button>
-
   <!-- شارة المستخدم -->
   <div id="userBadge">
     <div class="ub-info">
@@ -2480,6 +2445,43 @@ body[data-theme="dark"] .yc-newest-tag {
       <button onclick="switchMainTab('provision')" id="mainTabBtn_provision" style="display:none" title="تجهيز الكليات">
         <span class="nav-icon">🚀</span>
         <span class="nav-label">تجهيز الكليات</span>
+      </button>
+
+      <div class="sidebar-section-label" id="navGroupToolsLabel" style="display:none">الأدوات والعمليات</div>
+      <button id="dbBtn" onclick="closeMobileSidebar(); openDatabaseModal()" title="قاعدة بيانات الطلاب" style="display:none">
+        <span class="nav-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+        </span>
+        <span class="nav-label">قاعدة بيانات الطلاب</span>
+      </button>
+      <button id="importYearBtn" onclick="closeMobileSidebar(); openImportModal()" title="استيراد سنة دراسية جديدة" style="display:none">
+        <span class="nav-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+        </span>
+        <span class="nav-label">استيراد سنة</span>
+      </button>
+      <button id="logsBtn" onclick="closeMobileSidebar(); openLogsModal()" title="سجل العمليات" style="display:none">
+        <span class="nav-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </span>
+        <span class="nav-label">سجل العمليات</span>
+      </button>
+      <button id="settingsBtn" onclick="closeMobileSidebar(); openSettingsModal()" title="الإعدادات" style="display:none">
+        <span class="nav-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </span>
+        <span class="nav-label">الإعدادات</span>
       </button>
     </div>
 
@@ -4125,16 +4127,18 @@ function showUserBadge(username, role) {
   badge.classList.add('show');
   logoutBtn.classList.add('show');
 
-  // إظهار الأزرار حسب الصلاحية
-  document.getElementById('dbBtn').style.display = 'inline-flex';
+  // إظهار أزرار الأدوات في الشريط الجانبي حسب الصلاحية
+  const toolsLabel = document.getElementById('navGroupToolsLabel');
+  if (toolsLabel) toolsLabel.style.display = 'block';
+  document.getElementById('dbBtn').style.display = 'flex';
   
   if (role === 'admin' || role === 'superadmin') {
-    document.getElementById('logsBtn').style.display = 'inline-flex';
-    document.getElementById('settingsBtn').style.display = 'inline-flex';
+    document.getElementById('logsBtn').style.display = 'flex';
+    document.getElementById('settingsBtn').style.display = 'flex';
     if (role === 'superadmin') {
       document.getElementById('importYearBtn').style.display = 'none';
     } else {
-      document.getElementById('importYearBtn').style.display = 'inline-flex';
+      document.getElementById('importYearBtn').style.display = 'flex';
     }
   } else {
     document.getElementById('logsBtn').style.display = 'none';
@@ -6042,10 +6046,12 @@ function initMainNavigation(role) {
       switchMainTab(currentActive || 'lookup');
     }
   } else {
-    if (appShell) appShell.classList.add('no-sidebar');
-    if (sidebar) sidebar.style.display = 'none';
+    if (appShell) appShell.classList.remove('no-sidebar');
+    if (sidebar) sidebar.style.display = 'flex';
     if (adminLabel) adminLabel.style.display = 'none';
-    if (mobileBtn) mobileBtn.style.display = 'none';
+    if (mobileBtn) mobileBtn.style.display = '';
+    const lookupBtn = document.getElementById('mainTabBtn_lookup');
+    if (lookupBtn) lookupBtn.style.display = 'flex';
     switchMainTab('lookup');
   }
 }
