@@ -3030,8 +3030,7 @@ body[data-theme="dark"] .yc-share-pct {
 <div id="yearsContainer" class="years-container">
   <div class="years-header">
     <div class="years-header-right">
-      <h2>أرشيف السنوات الدراسية</h2>
-      <span class="years-subtitle">اختر سنة دراسية لاستعراض قوائم الخريجين</span>
+      <h2>بيانات الخريجين</h2>
     </div>
     <div class="years-header-left">
       <div class="years-stats" id="yearsStatsMount"></div>
@@ -4237,8 +4236,6 @@ function updateYearsHeader(yearsCount, totalStudents) {
   const mount = document.getElementById('yearsStatsMount');
   if (!mount) return;
   mount.innerHTML =
-    '<span class="years-stat-item"><strong>' + yearsCount + '</strong><span>سنة دراسية</span></span>' +
-    '<span class="years-stat-sep">|</span>' +
     '<span class="years-stat-item"><strong>' + totalStudents.toLocaleString('en-US') + '</strong><span>خريج</span></span>';
 }
 
