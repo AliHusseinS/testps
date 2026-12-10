@@ -1171,6 +1171,18 @@ async function handleSetupNewTenant(request, env, payload, token) {
  * 7. الإحصائيات العامة ولوحة التحكم (Global Analytics — Real-Time SQL)
  * ============================================================================ */
 
+function parseGpaNumeric(val) {
+  if (val === null || val === undefined) return null;
+  let str = String(val).trim();
+  if (!str) return null;
+  str = str.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+           .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+           .replace(/[٫,]/g, '.')
+           .replace(/[%٪\s]/g, '');
+  const n = parseFloat(str);
+  return (!isNaN(n) && n > 0 && n <= 100) ? n : null;
+}
+
 async function handleGetGlobalAnalytics(env, token) {
   const userData = await verifySessionToken(env, token);
   if (!userData || (userData.role !== 'superadmin' && userData.role !== 'admin')) {
@@ -1188,8 +1200,8 @@ async function handleGetGlobalAnalytics(env, token) {
     : env.DB.prepare('SELECT COUNT(*) AS cnt FROM users WHERE tenant_id = ?').bind(userData.tenantId);
 
   const studentsQuery = isSuper
-    ? env.DB.prepare('SELECT tenant_id, year_label, department, gender, attempt, gpa FROM students')
-    : env.DB.prepare('SELECT tenant_id, year_label, department, gender, attempt, gpa FROM students WHERE tenant_id = ?').bind(userData.tenantId);
+    ? env.DB.prepare('SELECT id, tenant_id, year_label, sheet_name, seq, full_name, department, gender, attempt, gpa, uni_order_num, uni_order_date FROM students')
+    : env.DB.prepare('SELECT id, tenant_id, year_label, sheet_name, seq, full_name, department, gender, attempt, gpa, uni_order_num, uni_order_date FROM students WHERE tenant_id = ?').bind(userData.tenantId);
 
   const countersQuery = isSuper
     ? env.DB.prepare('SELECT tenant_id, general, service, postgrad FROM export_counters')
@@ -1222,6 +1234,7 @@ async function handleGetGlobalAnalytics(env, token) {
   const yearsSet = new Set();
   const deptsSet = new Set();
   const groupMap = new Map();
+  const cohortMap = new Map(); // tid||year||dept -> { collegeName, tenantId, year, dept, count, sumGpa, gpaCount, list: [] }
 
   let totalStudents = 0;
   let totalMale = 0;
@@ -1271,15 +1284,47 @@ async function handleGetGlobalAnalytics(env, token) {
       totalSecondAttempt++;
     }
 
-    let gpaVal = null;
-    if (s.gpa !== null && s.gpa !== undefined && String(s.gpa).trim() !== '') {
-      const parsed = parseFloat(s.gpa);
-      if (!isNaN(parsed) && parsed > 0) {
-        gpaVal = parsed;
-        clg.sumGpa += parsed;
-        clg.gpaCount++;
-        sumGpa += parsed;
-        gpaCount++;
+    const gpaVal = parseGpaNumeric(s.gpa);
+    if (gpaVal !== null) {
+      clg.sumGpa += gpaVal;
+      clg.gpaCount++;
+      sumGpa += gpaVal;
+      gpaCount++;
+    }
+
+    // تجميع قائمة الطلبة لكل (كلية + سنة + قسم) لاستخراج الأوائل الثلاثة بدقة
+    const cohortKey = tid + '||' + yearLabel + '||' + dept;
+    let cohort = cohortMap.get(cohortKey);
+    if (!cohort) {
+      cohort = {
+        collegeName: clg.collegeName,
+        tenantId: tid,
+        year: yearLabel,
+        dept,
+        count: 0,
+        sumGpa: 0,
+        gpaCount: 0,
+        list: []
+      };
+      cohortMap.set(cohortKey, cohort);
+    }
+    cohort.count++;
+    if (gpaVal !== null) {
+      cohort.sumGpa += gpaVal;
+      cohort.gpaCount++;
+      const fullName = String(s.full_name || '').trim();
+      if (fullName) {
+        cohort.list.push({
+          id: s.id,
+          fullName,
+          sheetName: String(s.sheet_name || '').trim(),
+          seq: String(s.seq || '').trim(),
+          gpa: Number(gpaVal.toFixed(3)),
+          attempt,
+          gender,
+          uniOrderNum: String(s.uni_order_num || '').trim(),
+          uniOrderDate: String(s.uni_order_date || '').trim()
+        });
       }
     }
 
@@ -1305,6 +1350,67 @@ async function handleGetGlobalAnalytics(env, token) {
       grp.gpaCount++;
     }
   }
+
+  // استخراج الأوائل الثلاثة لكل (كلية + سنة + قسم) في نمطي: جميع الأدوار + الدور الأول فقط
+  const topGraduates = [];
+  const cmpStudent = (a, b) => {
+    if (b.gpa !== a.gpa) return b.gpa - a.gpa;
+    const aFirst = a.attempt === 'الأول' ? 1 : 0;
+    const bFirst = b.attempt === 'الأول' ? 1 : 0;
+    if (bFirst !== aFirst) return bFirst - aFirst;
+    return a.fullName.localeCompare(b.fullName, 'ar');
+  };
+
+  for (const cohort of cohortMap.values()) {
+    if (!cohort.list.length) continue;
+    const cohortAvgGpa = cohort.gpaCount > 0 ? parseFloat((cohort.sumGpa / cohort.gpaCount).toFixed(2)) : 0;
+    const sortedAll = cohort.list.slice().sort(cmpStudent);
+    const sortedFirst = sortedAll.filter(x => x.attempt === 'الأول');
+
+    const pickedMap = new Map();
+    sortedAll.slice(0, 3).forEach((st, idx) => {
+      pickedMap.set(st.id, {
+        ...st,
+        collegeName: cohort.collegeName,
+        tenantId: cohort.tenantId,
+        year: cohort.year,
+        dept: cohort.dept,
+        cohortSize: cohort.count,
+        cohortAvgGpa,
+        rankAll: idx + 1,
+        rankFirst: null
+      });
+    });
+
+    sortedFirst.slice(0, 3).forEach((st, idx) => {
+      if (pickedMap.has(st.id)) {
+        pickedMap.get(st.id).rankFirst = idx + 1;
+      } else {
+        pickedMap.set(st.id, {
+          ...st,
+          collegeName: cohort.collegeName,
+          tenantId: cohort.tenantId,
+          year: cohort.year,
+          dept: cohort.dept,
+          cohortSize: cohort.count,
+          cohortAvgGpa,
+          rankAll: null,
+          rankFirst: idx + 1
+        });
+      }
+    });
+
+    for (const item of pickedMap.values()) {
+      topGraduates.push(item);
+    }
+  }
+
+  topGraduates.sort((a, b) => {
+    if (a.year !== b.year) return b.year.localeCompare(a.year);
+    if (a.collegeName !== b.collegeName) return a.collegeName.localeCompare(b.collegeName, 'ar');
+    if (a.dept !== b.dept) return a.dept.localeCompare(b.dept, 'ar');
+    return (a.rankAll || 99) - (b.rankAll || 99);
+  });
 
   const rawAggregated = Array.from(groupMap.values()).map(g => ({
     collegeName: g.collegeName,
@@ -1361,6 +1467,7 @@ async function handleGetGlobalAnalytics(env, token) {
       second: totalSecondAttempt
     },
     rawAggregated,
+    topGraduates,
     exportCounters
   };
 }

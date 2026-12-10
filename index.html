@@ -1943,6 +1943,216 @@ body[data-theme="dark"] #userBadge .ub-avatar { background: #1E293B; color: #38B
   body[data-theme="dark"] .eu-gpa-dot.mid  { background: #38BDF8; }
   body[data-theme="dark"] .eu-gpa-dot.low  { background: #F59E0B; }
 
+  /* ===== لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة) ===== */
+  .honor-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .honor-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .honor-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .honor-summary-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: var(--primary-tint);
+    border: 1px solid var(--primary-border);
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  .honor-summary-strip strong {
+    color: var(--text-main);
+    font-weight: 800;
+  }
+  .honor-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .honor-cohort-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease;
+  }
+  .honor-cohort-card:hover {
+    border-color: var(--primary-border);
+  }
+  .honor-cohort-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .honor-cohort-dept {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+  .honor-cohort-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .honor-year-badge {
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: 'Tajawal', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  body[data-theme="dark"] .honor-year-badge {
+    background: #1E293B;
+    color: #E2E8F0;
+    border: 1px solid #334155;
+  }
+  .honor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .honor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .honor-row:hover {
+    border-color: var(--primary-border);
+  }
+  .honor-row-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .honor-rank-badge {
+    min-width: 44px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .honor-rank-badge.r1 {
+    background: var(--accent-light);
+    color: var(--warning-text);
+    border: 1px solid var(--warning-border);
+  }
+  .honor-rank-badge.r2 {
+    background: var(--primary-tint);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .honor-rank-badge.r3 {
+    background: var(--surface);
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+  .honor-student-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .honor-student-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  .honor-student-name.is-clickable {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    text-align: right;
+    max-width: 100%;
+    transition: color 0.15s ease;
+  }
+  .honor-student-name.is-clickable:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .honor-student-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .honor-gpa-box {
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .honor-gpa-num {
+    display: block;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+  .honor-gpa-delta {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--success);
+    font-variant-numeric: tabular-nums;
+  }
+  .honor-more-wrap {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 980px) {
+    .honor-cards-grid { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 1180px) {
     .eu-kpi-band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .eu-kpi-cell:nth-child(3) { border-left: none; }
@@ -2577,6 +2787,7 @@ body[data-theme="dark"] #userBadge .ub-avatar { background: #1E293B; color: #38B
   <symbol id="ic-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
   <symbol id="ic-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4a1 1 0 0 1 1 1z"/></symbol>
   <symbol id="ic-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="m15 18l-6-6l6-6"/></symbol>
+  <symbol id="ic-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="m15.477 12.89l1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></g></symbol>
 </defs></svg>
 
 <!-- ===== شاشة تسجيل الدخول ===== -->
@@ -3471,7 +3682,83 @@ body[data-theme="dark"] #userBadge .ub-avatar { background: #1E293B; color: #38B
           </article>
         </div>
 
-        <!-- 5. الجداول الإحصائية التفصيلية (Booktabs Institutional Ledger) -->
+        <!-- 5. لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة) -->
+        <section class="eu-panel" id="honorRollSection" style="margin-bottom: 18px;">
+          <div class="eu-panel-head" style="margin-bottom: 12px;">
+            <div>
+              <span class="eu-figure-eyebrow">الشكل 05 · لوحة الشرف الأكاديمية وقانون الأوائل</span>
+              <h3 class="eu-panel-title" style="display:flex; align-items:center; gap:7px">
+                <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><use href="#ic-award"></use></svg>
+                لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة)
+              </h3>
+              <span class="eu-panel-sub" id="honorRollSubtitle">ترتيب الأوائل الثلاثة حسب المعدل التراكمي الدقيق لكل قسم وسنة دراسية</span>
+            </div>
+            <div class="honor-toolbar-left">
+              <div class="eu-underline-tabs" id="honorModeSwitch">
+                <button type="button" class="eu-utab active" id="honorMode_first" onclick="setHonorMode('first')">الدور الأول فقط</button>
+                <button type="button" class="eu-utab" id="honorMode_all" onclick="setHonorMode('all')">جميع الأدوار</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="honor-toolbar">
+            <div class="honor-toolbar-right">
+              <div class="eu-underline-tabs" id="honorViewSwitch">
+                <button type="button" class="eu-utab active" id="honorView_cards" onclick="setHonorView('cards')">بطاقات الأقسام والدفعات</button>
+                <button type="button" class="eu-utab" id="honorView_table" onclick="setHonorView('table')">جدول الأوائل الموحّد</button>
+              </div>
+              <div class="eu-table-search">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
+                <input type="text" id="honorSearchInput" placeholder="بحث باسم الطالب أو القسم أو السنة..." oninput="renderHonorRoll()">
+              </div>
+            </div>
+            <div class="honor-toolbar-left">
+              <button type="button" class="eu-btn" style="height:34px; font-size:12px" onclick="exportHonorRollCSV()" title="تصدير قائمة الأوائل إلى Excel">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-spreadsheet"></use></svg>
+                تصدير Excel
+              </button>
+              <button type="button" class="eu-btn eu-btn-primary" style="height:34px; font-size:12px" onclick="printHonorRollReport()" title="طباعة قائمة الأوائل الرسمية">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-printer"></use></svg>
+                طباعة قائمة الأوائل
+              </button>
+            </div>
+          </div>
+
+          <div class="honor-summary-strip" id="honorSummaryStrip">
+            <span>جارِ استخراج قائمة الأوائل الثلاثة...</span>
+          </div>
+
+          <!-- العرض 1: بطاقات الأوائل لكل قسم وسنة -->
+          <div id="honorCardsWrap">
+            <div class="honor-cards-grid" id="honorCardsGrid"></div>
+            <div class="honor-more-wrap" id="honorMoreWrap" style="display:none">
+              <button type="button" class="eu-btn" id="honorMoreBtn" onclick="toggleHonorShowAll()">عرض جميع الدفعات</button>
+            </div>
+          </div>
+
+          <!-- العرض 2: جدول الأوائل الموحّد -->
+          <div id="honorTableWrap" style="display:none; overflow-x:auto">
+            <table class="eu-stat-table">
+              <thead>
+                <tr>
+                  <th>الترتيب</th>
+                  <th>السنة الدراسية</th>
+                  <th class="col-right" id="honorThCollege" style="display:none">الكلية</th>
+                  <th class="col-right">القسم / الفرع</th>
+                  <th class="col-right">الاسم الرباعي</th>
+                  <th>المعدل التراكمي</th>
+                  <th>التقدير</th>
+                  <th>الدور</th>
+                  <th>الجنس</th>
+                  <th id="honorThAction">الملف</th>
+                </tr>
+              </thead>
+              <tbody id="honorTableTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. الجداول الإحصائية التفصيلية (Booktabs Institutional Ledger) -->
         <section class="eu-panel">
           <div class="eu-table-toolbar">
             <div>
@@ -7285,12 +7572,13 @@ function applyDashboardFilters() {
   if (expS) expS.textContent = exportCounts.service.toLocaleString('en-US');
   if (expP) expP.textContent = exportCounts.postgrad.toLocaleString('en-US');
 
-  // رسم المخططات والألواح الإحصائية
+  // رسم المخططات والألواح الإحصائية ولوحة الأوائل
   renderMainChart(filtered, collegeVal);
   renderGenderChart(totalMale, totalFemale);
   renderAttemptChart(totalFirst, totalSecond);
   renderGpaTrendChart(filtered, avgGpaValue);
   renderDeptRankingPanel(filtered, exportCounts);
+  renderHonorRoll();
   renderDashboardTables(filtered);
 }
 
@@ -7762,6 +8050,412 @@ function renderDeptRankingPanel(filtered, exportCounts) {
       `;
     }).join('');
   }
+}
+
+// ============================================================
+// لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة دراسية)
+// ============================================================
+let _honorMode = 'first';   // 'first' (الدور الأول فقط) | 'all' (جميع الأدوار)
+let _honorView = 'cards';   // 'cards' | 'table'
+let _honorShowAll = false;
+let _lastHonorRows = [];
+
+function getArabicGradeLabel(gpa) {
+  const v = Number(gpa) || 0;
+  if (v >= 90) return 'امتياز';
+  if (v >= 80) return 'جيد جداً';
+  if (v >= 70) return 'جيد';
+  if (v >= 60) return 'متوسط';
+  if (v >= 50) return 'مقبول';
+  return '—';
+}
+
+function getArabicRankLabel(rank) {
+  if (rank === 1) return 'الأول';
+  if (rank === 2) return 'الثاني';
+  if (rank === 3) return 'الثالث';
+  return String(rank || '—');
+}
+
+function formatExactGpa(val) {
+  const n = Number(val);
+  if (isNaN(n) || n <= 0) return '—';
+  // يحافظ على دقة المعدل حتى 3 مراتب عشرية بدون أصفار زائدة
+  return parseFloat(n.toFixed(3)).toString() + '%';
+}
+
+function setHonorMode(mode) {
+  _honorMode = mode;
+  ['first', 'all'].forEach(m => {
+    const btn = document.getElementById('honorMode_' + m);
+    if (btn) btn.classList.toggle('active', m === mode);
+  });
+  renderHonorRoll();
+}
+
+function setHonorView(view) {
+  _honorView = view;
+  ['cards', 'table'].forEach(v => {
+    const btn = document.getElementById('honorView_' + v);
+    if (btn) btn.classList.toggle('active', v === view);
+  });
+  const cardsWrap = document.getElementById('honorCardsWrap');
+  const tableWrap = document.getElementById('honorTableWrap');
+  if (cardsWrap) cardsWrap.style.display = (view === 'cards') ? 'block' : 'none';
+  if (tableWrap) tableWrap.style.display = (view === 'table') ? 'block' : 'none';
+  renderHonorRoll();
+}
+
+function toggleHonorShowAll() {
+  _honorShowAll = !_honorShowAll;
+  renderHonorRoll();
+}
+
+function getFilteredHonorRows() {
+  if (!_dashboardData || !Array.isArray(_dashboardData.topGraduates)) return [];
+  const collegeVal = (document.getElementById('dbFilterCollege') || {}).value || 'ALL';
+  const yearVal = (document.getElementById('dbFilterYear') || {}).value || 'ALL';
+  const deptVal = (document.getElementById('dbFilterDept') || {}).value || 'ALL';
+  const q = ((document.getElementById('honorSearchInput') || {}).value || '').trim().toLowerCase();
+
+  const rows = [];
+  _dashboardData.topGraduates.forEach(item => {
+    const rank = (_honorMode === 'first') ? item.rankFirst : item.rankAll;
+    if (!rank || rank < 1 || rank > 3) return;
+    if (collegeVal !== 'ALL' && item.collegeName !== collegeVal) return;
+    if (yearVal !== 'ALL' && item.year !== yearVal) return;
+    if (deptVal !== 'ALL' && item.dept !== deptVal) return;
+
+    if (q) {
+      const hay = `${item.fullName} ${item.dept} ${item.year} ${item.collegeName} ${item.gpa}`.toLowerCase();
+      if (hay.indexOf(q) < 0) return;
+    }
+
+    rows.push({ ...item, displayRank: rank });
+  });
+
+  rows.sort((a, b) => {
+    if (a.year !== b.year) return b.year.localeCompare(a.year);
+    if (a.collegeName !== b.collegeName) return a.collegeName.localeCompare(b.collegeName, 'ar');
+    if (a.dept !== b.dept) return a.dept.localeCompare(b.dept, 'ar');
+    return a.displayRank - b.displayRank;
+  });
+
+  return rows;
+}
+
+function openHonorStudentProfile(fullName, sheetName) {
+  if (!_allStudents || !_allStudents.length) {
+    showToast('ملف الطالب الفردي متاح ضمن حساب الكلية المعنية', 'info');
+    return;
+  }
+  const target = _allStudents.find(s =>
+    String(s._name || '').trim() === String(fullName || '').trim() &&
+    (!sheetName || s._sheet === sheetName)
+  ) || _allStudents.find(s => String(s._name || '').trim() === String(fullName || '').trim());
+
+  if (!target) {
+    showToast('تعذّر تحديد سجل الطالب في القائمة المحلية', 'error');
+    return;
+  }
+  switchMainTab('lookup');
+  selectStudent(target);
+  const sec = document.getElementById('selectedStudentSection');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderHonorRoll() {
+  const gridEl = document.getElementById('honorCardsGrid');
+  const tbodyEl = document.getElementById('honorTableTbody');
+  const summaryEl = document.getElementById('honorSummaryStrip');
+  const subEl = document.getElementById('honorRollSubtitle');
+  const moreWrap = document.getElementById('honorMoreWrap');
+  const moreBtn = document.getElementById('honorMoreBtn');
+  const thCollege = document.getElementById('honorThCollege');
+  const thAction = document.getElementById('honorThAction');
+  if (!gridEl || !tbodyEl) return;
+
+  const role = sessionStorage.getItem('xlRole') || 'editor';
+  const showCollegeCol = (role === 'superadmin');
+  const canOpenProfile = Array.isArray(_allStudents) && _allStudents.length > 0;
+
+  if (thCollege) thCollege.style.display = showCollegeCol ? '' : 'none';
+  if (thAction) thAction.style.display = canOpenProfile ? '' : 'none';
+
+  const rows = getFilteredHonorRows();
+  _lastHonorRows = rows;
+
+  // تجميع الصفوف حسب (الكلية + السنة + القسم)
+  const cohortMap = new Map();
+  rows.forEach(r => {
+    const k = `${r.collegeName}||${r.year}||${r.dept}`;
+    if (!cohortMap.has(k)) {
+      cohortMap.set(k, {
+        collegeName: r.collegeName,
+        year: r.year,
+        dept: r.dept,
+        cohortSize: r.cohortSize || 0,
+        cohortAvgGpa: r.cohortAvgGpa || 0,
+        students: []
+      });
+    }
+    cohortMap.get(k).students.push(r);
+  });
+  const cohorts = Array.from(cohortMap.values());
+
+  // تحديث الشريط التلخيصي
+  const modeTxt = _honorMode === 'first' ? 'خريجو الدور الأول فقط (قانون الأوائل)' : 'جميع الأدوار (الأول والثاني)';
+  if (subEl) {
+    subEl.textContent = `${modeTxt} — ${rows.length.toLocaleString('en-US')} خريجاً ضمن ${cohorts.length.toLocaleString('en-US')} دفعة وقسم`;
+  }
+
+  if (summaryEl) {
+    if (rows.length === 0) {
+      summaryEl.innerHTML = '<span>لا توجد سجلات أوائل مطابقة لخيارات التصفية الحالية.</span>';
+    } else {
+      const topOverall = rows.reduce((best, cur) => (cur.gpa > best.gpa ? cur : best), rows[0]);
+      const excellentCount = rows.filter(r => r.gpa >= 80).length;
+      summaryEl.innerHTML = `
+        <span>أعلى معدل ضمن النطاق المحدد: <strong>${escapeHtml(topOverall.fullName)}</strong> (${formatExactGpa(topOverall.gpa)} · ${escapeHtml(topOverall.dept)} · ${escapeHtml(topOverall.year)})</span>
+        <span>بتقدير جيد جداً فأعلى (≥ 80%): <strong>${excellentCount.toLocaleString('en-US')}</strong> من أصل <strong>${rows.length.toLocaleString('en-US')}</strong></span>
+      `;
+    }
+  }
+
+  // 1. بناء بطاقات الأقسام والدفعات
+  if (cohorts.length === 0) {
+    gridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--text-muted); font-size:13px">لا توجد بيانات أوائل متاحة لخيارات التصفية المحددة</div>';
+    if (moreWrap) moreWrap.style.display = 'none';
+  } else {
+    const yearVal = (document.getElementById('dbFilterYear') || {}).value || 'ALL';
+    const q = ((document.getElementById('honorSearchInput') || {}).value || '').trim();
+    const limit = (_honorShowAll || yearVal !== 'ALL' || q !== '') ? cohorts.length : 6;
+    const visibleCohorts = cohorts.slice(0, limit);
+
+    gridEl.innerHTML = visibleCohorts.map(c => {
+      const cohortMeta = `${showCollegeCol ? escapeHtml(c.collegeName) + ' · ' : ''}عدد الدفعة: ${c.cohortSize.toLocaleString('en-US')} · متوسط القسم: ${c.cohortAvgGpa ? c.cohortAvgGpa.toFixed(2) + '%' : '—'}`;
+      const studentsHtml = c.students.map(st => {
+        const rankCls = st.displayRank === 1 ? 'r1' : (st.displayRank === 2 ? 'r2' : 'r3');
+        const gradeLbl = getArabicGradeLabel(st.gpa);
+        const diff = c.cohortAvgGpa > 0 ? (st.gpa - c.cohortAvgGpa) : 0;
+        const deltaHtml = diff > 0 ? `<span class="honor-gpa-delta">+${diff.toFixed(1)}% عن المتوسط</span>` : '';
+        const nameEl = canOpenProfile
+          ? `<button type="button" class="honor-student-name is-clickable" title="عرض ملف الطالب وإصدار التأييد" onclick="openHonorStudentProfile('${escapeJs(st.fullName)}', '${escapeJs(st.sheetName || '')}')">${escapeHtml(st.fullName)}</button>`
+          : `<span class="honor-student-name" title="${escapeHtml(st.fullName)}">${escapeHtml(st.fullName)}</span>`;
+        const metaParts = [st.attempt && st.attempt !== 'غير محدد' ? ('الدور ' + st.attempt) : '', st.gender && st.gender !== 'غير محدد' ? st.gender : '', 'تقدير: ' + gradeLbl].filter(Boolean);
+        return `
+          <div class="honor-row">
+            <div class="honor-row-right">
+              <span class="honor-rank-badge ${rankCls}">${getArabicRankLabel(st.displayRank)}</span>
+              <div class="honor-student-info">
+                ${nameEl}
+                <div class="honor-student-sub">${escapeHtml(metaParts.join(' · '))}</div>
+              </div>
+            </div>
+            <div class="honor-gpa-box">
+              <span class="honor-gpa-num">${formatExactGpa(st.gpa)}</span>
+              ${deltaHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="honor-cohort-card">
+          <div class="honor-cohort-head">
+            <div>
+              <div class="honor-cohort-dept">${escapeHtml(c.dept)}</div>
+              <div class="honor-cohort-meta">${cohortMeta}</div>
+            </div>
+            <span class="honor-year-badge">${escapeHtml(c.year)}</span>
+          </div>
+          <div class="honor-list">${studentsHtml}</div>
+        </div>
+      `;
+    }).join('');
+
+    if (moreWrap && moreBtn) {
+      if (cohorts.length > 6 && yearVal === 'ALL' && q === '') {
+        moreWrap.style.display = 'flex';
+        moreBtn.textContent = _honorShowAll
+          ? 'طيّ القائمة والاكتفاء بأحدث الدفعات'
+          : `عرض جميع الدفعات والأقسام (${cohorts.length} مجموعة)`;
+      } else {
+        moreWrap.style.display = 'none';
+      }
+    }
+  }
+
+  // 2. بناء جدول الأوائل الموحّد
+  if (rows.length === 0) {
+    const cols = 8 + (showCollegeCol ? 1 : 0) + (canOpenProfile ? 1 : 0);
+    tbodyEl.innerHTML = `<tr><td colspan="${cols}" style="text-align:center; padding:24px; color:var(--text-muted)">لا توجد بيانات أوائل مطابقة لخيارات التصفية</td></tr>`;
+  } else {
+    tbodyEl.innerHTML = rows.map(st => {
+      const rankCls = st.displayRank === 1 ? 'r1' : (st.displayRank === 2 ? 'r2' : 'r3');
+      const gradeLbl = getArabicGradeLabel(st.gpa);
+      const clgTd = showCollegeCol ? `<td class="col-right" style="font-weight:700">${escapeHtml(st.collegeName)}</td>` : '';
+      const actTd = canOpenProfile
+        ? `<td><button type="button" class="ysm-view-btn" onclick="openHonorStudentProfile('${escapeJs(st.fullName)}', '${escapeJs(st.sheetName || '')}')">${ic('eye', 12)} الملف</button></td>`
+        : '';
+      return `
+        <tr>
+          <td><span class="honor-rank-badge ${rankCls}">${getArabicRankLabel(st.displayRank)}</span></td>
+          <td><span class="eu-year-code">${escapeHtml(st.year)}</span></td>
+          ${clgTd}
+          <td class="col-right">${escapeHtml(st.dept)}</td>
+          <td class="col-right" style="font-weight:700; color:var(--text-main)">${escapeHtml(st.fullName)}</td>
+          <td class="eu-num eu-num-strong">${formatExactGpa(st.gpa)}</td>
+          <td>${escapeHtml(gradeLbl)}</td>
+          <td>${escapeHtml(st.attempt || '—')}</td>
+          <td>${escapeHtml(st.gender || '—')}</td>
+          ${actTd}
+        </tr>
+      `;
+    }).join('');
+  }
+}
+
+function exportHonorRollCSV() {
+  if (!_lastHonorRows || _lastHonorRows.length === 0) {
+    showToast('لا توجد بيانات أوائل للتصدير', 'error');
+    return;
+  }
+  const headers = ['الكلية', 'السنة الدراسية', 'القسم العلمي', 'الترتيب', 'الاسم الرباعي', 'المعدل التراكمي', 'التقدير', 'الدور', 'الجنس', 'رقم الأمر الجامعي', 'تاريخ الأمر الجامعي', 'عدد طلبة القسم'];
+  const lines = [headers.map(csvEscape).join(',')];
+  _lastHonorRows.forEach(r => {
+    lines.push([
+      r.collegeName,
+      r.year,
+      r.dept,
+      getArabicRankLabel(r.displayRank),
+      r.fullName,
+      formatExactGpa(r.gpa),
+      getArabicGradeLabel(r.gpa),
+      r.attempt || '',
+      r.gender || '',
+      r.uniOrderNum || '',
+      r.uniOrderDate || '',
+      r.cohortSize || ''
+    ].map(csvEscape).join(','));
+  });
+  downloadCSV('\uFEFF' + lines.join('\r\n'), 'top_3_graduates_honor_roll.csv');
+  showToast('تم تصدير قائمة الأوائل الثلاثة بنجاح', 'success');
+}
+
+function printHonorRollReport() {
+  if (!_lastHonorRows || _lastHonorRows.length === 0) {
+    showToast('لا توجد بيانات أوائل للطباعة', 'error');
+    return;
+  }
+  const role = sessionStorage.getItem('xlRole') || 'editor';
+  const collegeFilter = (document.getElementById('dbFilterCollege') || {}).value || 'ALL';
+  const yearFilter = (document.getElementById('dbFilterYear') || {}).value || 'ALL';
+  const deptFilter = (document.getElementById('dbFilterDept') || {}).value || 'ALL';
+  const collegeTitle = (role === 'admin')
+    ? (sessionStorage.getItem('xlCollegeName') || 'الكلية')
+    : (collegeFilter === 'ALL' ? 'جميع الكليات والمؤسسات' : collegeFilter);
+  const modeLabel = _honorMode === 'first' ? 'خريجو الدور الأول فقط (قانون الأوائل)' : 'جميع الأدوار (الأول والثاني)';
+
+  const printWin = window.open('', '_blank', 'width=980,height=860');
+  if (!printWin) {
+    showToast('تم حظر فتح نافذة الطباعة. يرجى السماح بالنوافذ المنبثقة', 'error');
+    return;
+  }
+
+  const rowsHtml = _lastHonorRows.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><strong>${escapeHtml(getArabicRankLabel(r.displayRank))}</strong></td>
+      <td>${escapeHtml(r.year)}</td>
+      ${role === 'superadmin' ? `<td class="col-right">${escapeHtml(r.collegeName)}</td>` : ''}
+      <td class="col-right">${escapeHtml(r.dept)}</td>
+      <td class="col-right"><strong>${escapeHtml(r.fullName)}</strong></td>
+      <td class="num"><strong>${formatExactGpa(r.gpa)}</strong></td>
+      <td>${escapeHtml(getArabicGradeLabel(r.gpa))}</td>
+      <td>${escapeHtml(r.attempt || '—')}</td>
+      <td>${escapeHtml(r.uniOrderNum || '—')}</td>
+    </tr>
+  `).join('');
+
+  printWin.document.write(`
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <title>قائمة الطلبة الأوائل الثلاثة — جامعة الكوفة</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+      <style>
+        body { font-family: 'Cairo', sans-serif; color: #0F172A; margin: 32px 38px; direction: rtl; font-variant-numeric: tabular-nums; }
+        .masthead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0F172A; padding-bottom: 12px; margin-bottom: 16px; }
+        .eyebrow { font-size: 11px; font-weight: 700; color: #0284C7; }
+        h1 { font-size: 19px; font-weight: 800; margin: 2px 0; color: #0F172A; }
+        .sub { font-size: 12px; color: #475569; }
+        .meta { display: flex; flex-wrap: wrap; gap: 16px; padding: 9px 14px; background: #EFF8FF; border: 1px solid #BAE6FD; border-radius: 6px; font-size: 11.5px; color: #334155; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+        thead th { background: #0F172A; color: #F8FAFC; padding: 8px 9px; font-weight: 700; text-align: center; }
+        tbody td { padding: 7px 9px; border-bottom: 1px solid #E2E8F0; text-align: center; }
+        tbody tr:nth-child(even) { background: #F8FAFC; }
+        .col-right { text-align: right !important; }
+        .num { font-family: 'Tajawal', sans-serif; }
+        .signatures { display: flex; justify-content: space-between; margin-top: 46px; padding: 0 24px; font-size: 12.5px; font-weight: 700; color: #0F172A; }
+        .sig-block { text-align: center; min-width: 190px; }
+        .sig-line { margin-top: 34px; border-top: 1px solid #94A3B8; padding-top: 6px; font-size: 11px; color: #475569; font-weight: 600; }
+        .btn-print { padding: 8px 18px; font-family: 'Cairo', sans-serif; font-weight: 700; background: #0F172A; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+        @media print { body { margin: 16px 20px; } .no-print { display: none !important; } }
+      </style>
+    </head>
+    <body>
+      <div class="no-print" style="margin-bottom:14px; display:flex; justify-content:flex-end;">
+        <button class="btn-print" onclick="window.print()">طباعة القائمة الرسمية</button>
+      </div>
+      <div class="masthead">
+        <div>
+          <div class="eyebrow">وزارة التعليم العالي والبحث العلمي — جامعة الكوفة</div>
+          <h1>قائمة الطلبة الأوائل الثلاثة على الأقسام العلمية</h1>
+          <div class="sub">${escapeHtml(collegeTitle)}</div>
+        </div>
+        <div style="text-align:left; font-size:11px; color:#475569;">
+          <div>تاريخ الإصدار: ${new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+          <div>إجمالي السجلات: ${_lastHonorRows.length.toLocaleString('en-US')} خريجاً</div>
+        </div>
+      </div>
+      <div class="meta">
+        <span><strong>نطاق الترتيب:</strong> ${escapeHtml(modeLabel)}</span>
+        <span><strong>السنة الدراسية:</strong> ${yearFilter === 'ALL' ? 'جميع السنوات' : escapeHtml(yearFilter)}</span>
+        <span><strong>القسم العلمي:</strong> ${deptFilter === 'ALL' ? 'جميع الأقسام' : escapeHtml(deptFilter)}</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ت</th>
+            <th>الترتيب</th>
+            <th>السنة</th>
+            ${role === 'superadmin' ? '<th class="col-right">الكلية</th>' : ''}
+            <th class="col-right">القسم العلمي</th>
+            <th class="col-right">الاسم الرباعي</th>
+            <th>المعدل</th>
+            <th>التقدير</th>
+            <th>الدور</th>
+            <th>رقم الأمر الجامعي</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="signatures">
+        <div class="sig-block">
+          <div>مدير شعبة التسجيل وشؤون الطلبة</div>
+          <div class="sig-line">التوقيع والختم</div>
+        </div>
+        <div class="sig-block">
+          <div>عميد الكلية</div>
+          <div class="sig-line">التوقيع والختم</div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `);
+  printWin.document.close();
 }
 
 function renderDashboardTables(filtered) {
