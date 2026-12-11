@@ -1402,8 +1402,8 @@ body[data-theme="dark"] .yc-share-pct {
     border-left: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 10px;
     min-width: 0;
   }
   .eu-kpi-cell:last-child {
@@ -1451,6 +1451,45 @@ body[data-theme="dark"] .yc-share-pct {
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
+  }
+  .eu-kpi-dual {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.15;
+  }
+  .eu-kpi-dual-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .eu-kpi-dual-val {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.3px;
+  }
+  .eu-kpi-dual-val.is-second {
+    color: var(--text-sub);
+  }
+  body[data-theme="dark"] .eu-kpi-dual-val {
+    color: #7DD3FC;
+  }
+  body[data-theme="dark"] .eu-kpi-dual-val.is-second {
+    color: #CBD5E1;
+  }
+  .eu-kpi-dual-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .eu-kpi-dual-sep {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+    flex-shrink: 0;
   }
   .eu-kpi-inline-btn {
     background: transparent;
@@ -3519,21 +3558,21 @@ body[data-theme="dark"] .yc-share-pct {
                 <span class="eu-kpi-index">01</span>
               </div>
               <div class="eu-kpi-num" id="dbKpiStudents">—</div>
-              <div class="eu-kpi-sub" id="dbKpiStudentsDetail">سجل خريج موثّق</div>
+              <div class="eu-kpi-sub" id="dbKpiStudentsDetail" style="display:none"></div>
             </div>
 
             <div class="eu-kpi-cell">
               <div class="eu-kpi-cell-head">
-                <span class="eu-kpi-label">متوسط المعدل العام</span>
+                <span class="eu-kpi-label">أعلى معدل تخرج</span>
                 <span class="eu-kpi-index">02</span>
               </div>
               <div class="eu-kpi-num" id="anxHeroAvgGpa">—</div>
-              <div class="eu-kpi-sub" id="anxAvgGpaSub">متوسط مرجّح للدفعات المحددة</div>
+              <div class="eu-kpi-sub" id="anxAvgGpaSub">—</div>
             </div>
 
             <div class="eu-kpi-cell">
               <div class="eu-kpi-cell-head">
-                <span class="eu-kpi-label">نسبة النجاح بالدور الأول</span>
+                <span class="eu-kpi-label">نسبة نجاح الدور الأول والثاني</span>
                 <span class="eu-kpi-index">03</span>
               </div>
               <div class="eu-kpi-num" id="anxHeroFirstRate">—</div>
@@ -3542,7 +3581,7 @@ body[data-theme="dark"] .yc-share-pct {
 
             <div class="eu-kpi-cell">
               <div class="eu-kpi-cell-head">
-                <span class="eu-kpi-label">سنوات التخرج المؤرشفة</span>
+                <span class="eu-kpi-label">عدد سنوات / الدفعات</span>
                 <span class="eu-kpi-index">04</span>
               </div>
               <div class="eu-kpi-num" id="dbKpiYears">—</div>
@@ -3551,13 +3590,13 @@ body[data-theme="dark"] .yc-share-pct {
 
             <div class="eu-kpi-cell">
               <div class="eu-kpi-cell-head">
-                <span class="eu-kpi-label">وثائق وتأييدات التخرج</span>
+                <span class="eu-kpi-label">إحصائية النظام الخاصة بالكلية</span>
                 <button type="button" onclick="loadGlobalAnalytics(true)" title="تحديث عداد الوثائق" class="eu-kpi-inline-btn no-print" id="dbKpiExportRefreshBtn">
                   <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-refresh-cw"></use></svg>
                 </button>
               </div>
               <div class="eu-kpi-num" id="dbKpiExportCount">—</div>
-              <div class="eu-kpi-sub" id="dbKpiExportDetail">عام: 0 · خدمة: 0 · دراسات: 0</div>
+              <div class="eu-kpi-sub" id="dbKpiExportDetail">عدد التأييدات المصدرة من قبل النظام</div>
             </div>
           </div>
 
@@ -7497,26 +7536,75 @@ function applyDashboardFilters() {
 
   // المؤشر 01: إجمالي الخريجين
   document.getElementById('dbKpiStudents').textContent = totalStudents.toLocaleString('en-US');
-  document.getElementById('dbKpiStudentsDetail').textContent = totalStudents > 0
-    ? (yearVal !== 'ALL' ? `خريج ضمن دفعة ${yearVal}` : 'سجل خريج موثّق في الأرشيف')
-    : 'لا توجد سجلات مطابقة';
+  const studDetailEl = document.getElementById('dbKpiStudentsDetail');
+  if (studDetailEl) {
+    if (totalStudents > 0) {
+      studDetailEl.textContent = '';
+      studDetailEl.style.display = 'none';
+    } else {
+      studDetailEl.textContent = 'لا توجد سجلات مطابقة';
+      studDetailEl.style.display = '';
+    }
+  }
 
-  // المؤشر 02: متوسط المعدل العام
+  // المؤشر 02: أعلى معدل تخرج ضمن النطاق المحدد وسنته
+  let bestTop = null;
+  if (Array.isArray(_dashboardData.topGraduates)) {
+    _dashboardData.topGraduates.forEach(item => {
+      if (collegeVal !== 'ALL' && item.collegeName !== collegeVal) return;
+      if (yearVal !== 'ALL' && item.year !== yearVal) return;
+      if (deptVal !== 'ALL' && item.dept !== deptVal) return;
+      if (typeof item.gpa !== 'number' || !(item.gpa > 0)) return;
+      if (
+        !bestTop ||
+        item.gpa > bestTop.gpa ||
+        (item.gpa === bestTop.gpa && String(item.year || '') > String(bestTop.year || ''))
+      ) {
+        bestTop = item;
+      }
+    });
+  }
   const heroAvgEl = document.getElementById('anxHeroAvgGpa');
   const avgSubEl = document.getElementById('anxAvgGpaSub');
-  if (heroAvgEl) heroAvgEl.textContent = avgGpaValue > 0 ? avgGpaValue.toFixed(2) + '%' : '—';
-  if (avgSubEl) avgSubEl.textContent = gpaCount > 0
-    ? `محتسب من ${gpaCount.toLocaleString('en-US')} سجل معدل`
-    : 'لا تتوفر بيانات معدل';
+  if (heroAvgEl) heroAvgEl.textContent = bestTop ? Number(bestTop.gpa).toFixed(3) + '%' : '—';
+  if (avgSubEl) {
+    if (bestTop) {
+      avgSubEl.textContent = `سنة ${bestTop.year}${bestTop.fullName ? ' · ' + bestTop.fullName : ''}`;
+      avgSubEl.title = `${bestTop.fullName || ''} — ${bestTop.dept || ''} (${bestTop.year || ''})`;
+    } else {
+      avgSubEl.textContent = 'لا تتوفر بيانات معدل';
+      avgSubEl.title = '';
+    }
+  }
 
-  // المؤشر 03: نسبة الدور الأول
+  // المؤشر 03: نسبة نجاح الدور الأول ونسبة نجاح الدور الثاني
   const attemptTotal = totalFirst + totalSecond;
   const firstPctStr = attemptTotal > 0 ? ((totalFirst / attemptTotal) * 100).toFixed(1) : '0.0';
+  const secondPctStr = attemptTotal > 0 ? ((totalSecond / attemptTotal) * 100).toFixed(1) : '0.0';
   const heroFirstEl = document.getElementById('anxHeroFirstRate');
   const firstSubEl = document.getElementById('anxFirstCountSub');
-  if (heroFirstEl) heroFirstEl.textContent = attemptTotal > 0 ? firstPctStr + '%' : '—';
+  if (heroFirstEl) {
+    if (attemptTotal > 0) {
+      heroFirstEl.innerHTML =
+        `<div class="eu-kpi-dual">` +
+          `<div class="eu-kpi-dual-item">` +
+            `<span class="eu-kpi-dual-val">${firstPctStr}%</span>` +
+            `<span class="eu-kpi-dual-lbl">الدور الأول</span>` +
+          `</div>` +
+          `<span class="eu-kpi-dual-sep" aria-hidden="true"></span>` +
+          `<div class="eu-kpi-dual-item">` +
+            `<span class="eu-kpi-dual-val is-second">${secondPctStr}%</span>` +
+            `<span class="eu-kpi-dual-lbl">الدور الثاني</span>` +
+          `</div>` +
+        `</div>`;
+      heroFirstEl.setAttribute('data-print-val', `الأول ${firstPctStr}% · الثاني ${secondPctStr}%`);
+    } else {
+      heroFirstEl.textContent = '—';
+      heroFirstEl.setAttribute('data-print-val', '—');
+    }
+  }
   if (firstSubEl) firstSubEl.textContent = attemptTotal > 0
-    ? `${totalFirst.toLocaleString('en-US')} من أصل ${attemptTotal.toLocaleString('en-US')} خريجاً`
+    ? `دور أول: ${totalFirst.toLocaleString('en-US')} · دور ثاني: ${totalSecond.toLocaleString('en-US')}`
     : 'غير محدد';
 
   // التوازن الديموغرافي في شريط النطاق
@@ -7620,7 +7708,7 @@ function applyDashboardFilters() {
   }
 
   document.getElementById('dbKpiExportCount').textContent = exportCounts.total.toLocaleString('en-US');
-  document.getElementById('dbKpiExportDetail').textContent = `عام ${exportCounts.general} · خدمة ${exportCounts.service} · دراسات ${exportCounts.postgrad}`;
+  document.getElementById('dbKpiExportDetail').textContent = 'عدد التأييدات المصدرة من قبل النظام';
   const expG = document.getElementById('anxExpGeneral');
   const expS = document.getElementById('anxExpService');
   const expP = document.getElementById('anxExpPostgrad');
@@ -8770,7 +8858,10 @@ function exportDashboardReport() {
 
   const kpiStudents = document.getElementById('dbKpiStudents').textContent;
   const kpiAvgGpa = document.getElementById('anxHeroAvgGpa').textContent;
-  const kpiFirstRate = document.getElementById('anxHeroFirstRate').textContent;
+  const kpiAvgGpaSub = document.getElementById('anxAvgGpaSub').textContent;
+  const firstRateEl = document.getElementById('anxHeroFirstRate');
+  const kpiFirstRate = firstRateEl.getAttribute('data-print-val') || firstRateEl.textContent;
+  const kpiFirstSub = document.getElementById('anxFirstCountSub').textContent;
   const kpiYears = document.getElementById('dbKpiYears').textContent;
   const kpiYearsDetail = document.getElementById('dbKpiYearsDetail').textContent;
   const kpiDepts = document.getElementById('dbKpiDepts').textContent;
@@ -8983,27 +9074,26 @@ function exportDashboardReport() {
 
       <div class="kpi-strip">
         <div class="kpi-cell">
-          <div class="k-lbl">إجمالي الخريجين</div>
+          <div class="k-lbl">إجمالي الطلبة الخريجين</div>
           <div class="k-val">${escapeHtml(kpiStudents)}</div>
-          <div class="k-sub">سجل موثّق</div>
         </div>
         <div class="kpi-cell">
-          <div class="k-lbl">متوسط المعدل العام</div>
+          <div class="k-lbl">أعلى معدل تخرج</div>
           <div class="k-val">${escapeHtml(kpiAvgGpa)}</div>
-          <div class="k-sub">متوسط مرجّح</div>
+          <div class="k-sub">${escapeHtml(kpiAvgGpaSub)}</div>
         </div>
         <div class="kpi-cell">
-          <div class="k-lbl">نسبة الدور الأول</div>
-          <div class="k-val">${escapeHtml(kpiFirstRate)}</div>
-          <div class="k-sub">معدل النجاح الأول</div>
+          <div class="k-lbl">نسبة نجاح الدور الأول والثاني</div>
+          <div class="k-val" style="font-size:14px">${escapeHtml(kpiFirstRate)}</div>
+          <div class="k-sub">${escapeHtml(kpiFirstSub)}</div>
         </div>
         <div class="kpi-cell">
-          <div class="k-lbl">سنوات التخرج</div>
+          <div class="k-lbl">عدد سنوات / الدفعات</div>
           <div class="k-val">${escapeHtml(kpiYears)}</div>
           <div class="k-sub">${escapeHtml(kpiYearsDetail)}</div>
         </div>
         <div class="kpi-cell">
-          <div class="k-lbl">الوثائق الصادرة</div>
+          <div class="k-lbl">إحصائية النظام الخاصة بالكلية</div>
           <div class="k-val">${escapeHtml(kpiExportCount)}</div>
           <div class="k-sub">${escapeHtml(kpiExportDetail)}</div>
         </div>
