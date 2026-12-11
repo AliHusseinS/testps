@@ -3586,13 +3586,13 @@ body[data-theme="dark"] .yc-share-pct {
 
             <div class="eu-kpi-cell">
               <div class="eu-kpi-cell-head">
-                <span class="eu-kpi-label">إحصائية النظام الخاصة بالكلية</span>
+                <span class="eu-kpi-label">أعداد التأييدات الصادرة من قبل النظام</span>
                 <button type="button" onclick="loadGlobalAnalytics(true)" title="تحديث عداد الوثائق" class="eu-kpi-inline-btn no-print" id="dbKpiExportRefreshBtn">
                   <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-refresh-cw"></use></svg>
                 </button>
               </div>
               <div class="eu-kpi-num" id="dbKpiExportCount">—</div>
-              <div class="eu-kpi-sub" id="dbKpiExportDetail">عدد التأييدات المصدرة من قبل النظام</div>
+              <div class="eu-kpi-sub" id="dbKpiExportDetail" style="display:none"></div>
             </div>
           </div>
 
@@ -7704,7 +7704,11 @@ function applyDashboardFilters() {
   }
 
   document.getElementById('dbKpiExportCount').textContent = exportCounts.total.toLocaleString('en-US');
-  document.getElementById('dbKpiExportDetail').textContent = 'عدد التأييدات المصدرة من قبل النظام';
+  const exportDetailEl = document.getElementById('dbKpiExportDetail');
+  if (exportDetailEl) {
+    exportDetailEl.textContent = '';
+    exportDetailEl.style.display = 'none';
+  }
   const expG = document.getElementById('anxExpGeneral');
   const expS = document.getElementById('anxExpService');
   const expP = document.getElementById('anxExpPostgrad');
@@ -9088,9 +9092,8 @@ function exportDashboardReport() {
           <div class="k-sub">${escapeHtml(kpiYearsDetail)}</div>
         </div>
         <div class="kpi-cell">
-          <div class="k-lbl">إحصائية النظام الخاصة بالكلية</div>
+          <div class="k-lbl">أعداد التأييدات الصادرة من قبل النظام</div>
           <div class="k-val">${escapeHtml(kpiExportCount)}</div>
-          <div class="k-sub">${escapeHtml(kpiExportDetail)}</div>
         </div>
       </div>
 
