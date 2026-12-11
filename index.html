@@ -3535,11 +3535,7 @@ body[data-theme="dark"] .yc-share-pct {
                 <span class="eu-scope-val" id="dbKpiCollegesDetail">—</span>
                 <span class="eu-scope-label" id="euCollegeCountWrap">(<span id="dbKpiColleges">—</span>)</span>
               </span>
-              <span class="eu-scope-divider"></span>
-              <span class="eu-scope-item">
-                <span class="eu-scope-label">التوازن الديموغرافي:</span>
-                <span class="eu-scope-val" id="anxHeroGenderSplit">—</span>
-              </span>
+              <span id="anxHeroGenderSplit" style="display:none">—</span>
             </div>
             <div class="eu-scope-right">
               <span class="eu-scope-item" id="dbKpiUsersCard">
@@ -3554,7 +3550,7 @@ body[data-theme="dark"] .yc-share-pct {
           <div class="eu-kpi-band">
             <div class="eu-kpi-cell is-primary">
               <div class="eu-kpi-cell-head">
-                <span class="eu-kpi-label">إجمالي الطلبة الخريجين</span>
+                <span class="eu-kpi-label">الطلبة الخريجين</span>
                 <span class="eu-kpi-index">01</span>
               </div>
               <div class="eu-kpi-num" id="dbKpiStudents">—</div>
@@ -3603,7 +3599,7 @@ body[data-theme="dark"] .yc-share-pct {
           <!-- حاشية الأقسام العلمية وتفصيل الإصدارات -->
           <div class="eu-kpi-footnote">
             <div class="eu-units-inline">
-              <span class="eu-scope-label">الأقسام العلمية (<span id="dbKpiDepts">—</span>):</span>
+              <span class="eu-scope-label">عدد الأقسام (<span id="dbKpiDepts">—</span>):</span>
               <span id="dbKpiDeptsDetail" style="display:none">قسم / فرع</span>
               <span id="dbKpiDeptsList" class="eu-units-inline"></span>
             </div>
@@ -9069,12 +9065,11 @@ function exportDashboardReport() {
         <span><strong>الكلية:</strong> ${escapeHtml(collegeTitle)}</span>
         <span><strong>السنة الدراسية:</strong> ${yearFilter === 'ALL' ? 'جميع السنوات' : escapeHtml(yearFilter)}</span>
         <span><strong>القسم العلمي:</strong> ${deptFilter === 'ALL' ? 'جميع الأقسام' : escapeHtml(deptFilter)}</span>
-        <span><strong>التوازن الديموغرافي:</strong> ${escapeHtml(genderSplit)}</span>
       </div>
 
       <div class="kpi-strip">
         <div class="kpi-cell">
-          <div class="k-lbl">إجمالي الطلبة الخريجين</div>
+          <div class="k-lbl">الطلبة الخريجين</div>
           <div class="k-val">${escapeHtml(kpiStudents)}</div>
         </div>
         <div class="kpi-cell">
