@@ -4335,6 +4335,7 @@ const DEFAULT_TABLE_COLUMNS = [
   'تاريخ الامر الجامعي',
   'سنة التخرج',
   'الجنس',
+  'نوع الدراسة',
   'العدد_الكلي',
   'معدل_الاول'
 ];
@@ -4364,7 +4365,18 @@ function getColumnDisplayLabel(colName) {
   const norm = normalizeTextJS(raw).replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
   if (norm === 'العدد الكلي') return 'عدد الطلبة الكلي';
   if (norm === 'معدل الاول') return 'معدل الطالب الأول';
+  if (norm === 'نوع الدراسه') return 'نوع الدراسة';
   return raw;
+}
+
+// توحيد قيمة نوع الدراسة (صباحي / مسائي)
+function normalizeStudyTypeJS(val) {
+  const s = String(val || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  const lower = s.toLowerCase();
+  if (s.indexOf('مسائ') >= 0 || s.indexOf('مساي') >= 0 || lower === 'evening' || lower === 'e') return 'مسائي';
+  if (s.indexOf('صباح') >= 0 || lower === 'morning' || lower === 'm') return 'صباحي';
+  return s;
 }
 
 
@@ -4406,6 +4418,12 @@ function formatCellByColumn(colName, value) {
   if (norm === 'الجنس') {
     const cls = (v.indexOf('ذكر') >= 0 || v === 'M' || v === 'ذ') ? 'info' : 'purple';
     return '<span class="cell-pill ' + cls + '">' + escapeHtml(v) + '</span>';
+  }
+  // نوع الدراسة (صباحي / مسائي)
+  if (norm === 'نوع الدراسه' || norm.indexOf('نوع الدراس') >= 0) {
+    const stNorm = normalizeStudyTypeJS(v);
+    const cls = stNorm === 'مسائي' ? 'purple' : (stNorm === 'صباحي' ? 'success' : 'info');
+    return '<span class="cell-pill ' + cls + '">' + escapeHtml(stNorm) + '</span>';
   }
   // القسم
   if (norm === 'القسم' || norm.indexOf('القسم') === 0) {
@@ -4867,7 +4885,7 @@ function renderDatabase(list) {
   empty.style.display = 'none';
 
   // أعمدة قاعدة البيانات (مختصرة لأن الطلبة من سنوات مختلفة بأعمدة مختلفة)
-  const dbCols = ['الاسم الرباعي', 'القسم', 'الدور', 'المعدل', 'الجنس', 'سنة التخرج'];
+  const dbCols = ['الاسم الرباعي', 'القسم', 'الدور', 'المعدل', 'الجنس', 'نوع الدراسة', 'سنة التخرج'];
 
   // ===== رؤوس الجدول =====
   let theadHtml = '<tr>';
@@ -4878,6 +4896,7 @@ function renderDatabase(list) {
   theadHtml += '<th>الدور</th>';
   theadHtml += '<th>المعدل</th>';
   theadHtml += '<th>الجنس</th>';
+  theadHtml += '<th>نوع الدراسة</th>';
   theadHtml += '<th>سنة التخرج</th>';
   theadHtml += '<th class="col-actions">إجراءات</th>';
   theadHtml += '</tr>';
@@ -4891,6 +4910,7 @@ function renderDatabase(list) {
     const roundKey = findActualKey(s, 'الدور');
     const gradeKey = findActualKey(s, 'المعدل');
     const genderKey = findActualKey(s, 'الجنس');
+    const studyTypeKey = findActualKey(s, 'نوع الدراسة');
     const gradYearKey = findActualKey(s, 'سنة التخرج');
 
     bodyHtml += '<tr>' +
@@ -4901,6 +4921,7 @@ function renderDatabase(list) {
       '<td>' + formatCellByColumn('الدور', roundKey ? s[roundKey] : '') + '</td>' +
       '<td>' + formatCellByColumn('المعدل', gradeKey ? s[gradeKey] : '') + '</td>' +
       '<td>' + formatCellByColumn('الجنس', genderKey ? s[genderKey] : '') + '</td>' +
+      '<td>' + formatCellByColumn('نوع الدراسة', studyTypeKey ? s[studyTypeKey] : '') + '</td>' +
       '<td>' + formatCellByColumn('سنة التخرج', gradYearKey ? s[gradYearKey] : '') + '</td>' +
       '<td class="col-actions">' +
         '<button class="ysm-view-btn" onclick="selectStudentFromDB(' + s._row + ', \'' + escapeJs(s._sheet) + '\')">' +
@@ -4963,7 +4984,7 @@ function exportDatabaseCSV() {
     return;
   }
 
-  const headers = ['ت', 'الاسم الرباعي', 'السنة', 'القسم', 'الدور', 'المعدل', 'الجنس', 'سنة التخرج', 'رقم الطالب'];
+  const headers = ['ت', 'الاسم الرباعي', 'السنة', 'القسم', 'الدور', 'المعدل', 'الجنس', 'نوع الدراسة', 'سنة التخرج', 'رقم الطالب'];
   let csv = '\uFEFF';
   csv += headers.map(csvEscape).join(',') + '\n';
 
@@ -4973,6 +4994,7 @@ function exportDatabaseCSV() {
     const roundKey = findActualKey(s, 'الدور');
     const gradeKey = findActualKey(s, 'المعدل');
     const genderKey = findActualKey(s, 'الجنس');
+    const studyTypeKey = findActualKey(s, 'نوع الدراسة');
     const gradYearKey = findActualKey(s, 'سنة التخرج');
 
     const row = [
@@ -4983,6 +5005,7 @@ function exportDatabaseCSV() {
       csvEscape(roundKey ? s[roundKey] : ''),
       csvEscape(gradeKey ? s[gradeKey] : ''),
       csvEscape(genderKey ? s[genderKey] : ''),
+      csvEscape(studyTypeKey ? normalizeStudyTypeJS(s[studyTypeKey]) : ''),
       csvEscape(gradYearKey ? s[gradYearKey] : ''),
       csvEscape(s._id || '')
     ];
@@ -5538,14 +5561,22 @@ function showSelectedStudent(student) {
     'تسلسل الطالب: ' + (student._id || '—') +
     ' • السنة: ' + (student._yearLabel || '—');
 
-  // أعمدة هذا الطالب (حسب sheet السنة)
-  const cols = (_sheetColumns && _sheetColumns[student._sheet]) ? _sheetColumns[student._sheet] : [];
+  // أعمدة هذا الطالب (حسب sheet السنة) مع ضمان إظهار مربع "نوع الدراسة" دائماً
+  const cols = ((_sheetColumns && _sheetColumns[student._sheet]) ? _sheetColumns[student._sheet] : DEFAULT_TABLE_COLUMNS).slice();
+  if (!cols.some(function(c) { return normalizeTextJS(c) === 'نوع الدراسه'; })) {
+    const genderIdx = cols.findIndex(function(c) { return normalizeTextJS(c) === 'الجنس'; });
+    if (genderIdx >= 0) cols.splice(genderIdx + 1, 0, 'نوع الدراسة');
+    else cols.push('نوع الدراسة');
+  }
 
   grid.innerHTML = '';
   cols.forEach(function(col) {
     const div = document.createElement('div');
     div.className = 'ss-field';
     let val = student[col] != null ? student[col] : '';
+    if (normalizeTextJS(col) === 'نوع الدراسه') {
+      val = normalizeStudyTypeJS(val || student['نوع الدراسة'] || student['نوع الدراسه'] || '');
+    }
     
     // تنسيق التواريخ بشكل مرن ونموذجي
     if (col.includes('تاريخ') || col.includes('Date')) {
@@ -5751,7 +5782,8 @@ const TARGET_COLUMNS = [
   'الامر الجامعي',
   'تاريخ الامر الجامعي',
   'سنة التخرج',
-  'الجنس'
+  'الجنس',
+  'نوع الدراسة'
 ];
 
 function openImportModal() {
@@ -6199,10 +6231,27 @@ function findBestHeaderMatch(target, excelHeaders) {
   const normTarget = normalizeTextJS(target);
   for (let i = 0; i < excelHeaders.length; i++) {
     const normExcel = normalizeTextJS(excelHeaders[i]);
+    if (!normExcel) continue;
     if (normExcel === normTarget) return i;
+  }
+  // تطابق مخصص وآمن لعمود نوع الدراسة (صباحي / مسائي) دون التداخل مع السنة الدراسية أو القسم
+  if (target === 'نوع الدراسة') {
+    const studyFallbacks = ['نوع الدراسه', 'نوع الدراس', 'الدراسه', 'دراسه', 'صباحي', 'مسائي', 'study type', 'study_type'];
+    for (let i = 0; i < excelHeaders.length; i++) {
+      const rawLower = String(excelHeaders[i] || '').trim().toLowerCase();
+      const normExcel = normalizeTextJS(excelHeaders[i]);
+      if (!normExcel) continue;
+      if (normExcel.includes('سنه') || normExcel.includes('قسم') || normExcel.includes('تاريخ') || normExcel.includes('معدل')) continue;
+      for (const fb of studyFallbacks) {
+        const normFb = normalizeTextJS(fb);
+        if (normExcel === normFb || normExcel.includes(normFb) || rawLower.includes(fb)) return i;
+      }
+    }
+    return -1;
   }
   for (let i = 0; i < excelHeaders.length; i++) {
     const normExcel = normalizeTextJS(excelHeaders[i]);
+    if (!normExcel) continue;
     if (normExcel.includes(normTarget) || normTarget.includes(normExcel)) return i;
   }
   // تطابق إضافي مرن للقسم
@@ -6210,6 +6259,7 @@ function findBestHeaderMatch(target, excelHeaders) {
     const fallbacks = ['قسم', 'الفرع', 'تخصص', 'التخصص', 'القسم الدراسي', 'الفرع الدراسي'];
     for (let i = 0; i < excelHeaders.length; i++) {
       const normExcel = normalizeTextJS(excelHeaders[i]);
+      if (!normExcel) continue;
       for (const fb of fallbacks) {
         const normFb = normalizeTextJS(fb);
         if (normExcel.includes(normFb) || normFb.includes(normExcel)) return i;
@@ -6507,6 +6557,18 @@ function submitImportData() {
             deptVal = sheet.sheetName; // بديل احتياطي لاسم القسم
           }
           return deptVal;
+        }
+
+        if (col === 'نوع الدراسة') {
+          let stIdx = mapping[col];
+          if (sheet.headers && Array.isArray(sheet.headers)) {
+            const perSheetIdx = findBestHeaderMatch('نوع الدراسة', sheet.headers);
+            if (perSheetIdx >= 0) stIdx = perSheetIdx;
+          }
+          if (stIdx !== null && stIdx !== undefined && row[stIdx] !== undefined) {
+            return normalizeStudyTypeJS(row[stIdx]);
+          }
+          return '';
         }
         
         const idx = mapping[col];

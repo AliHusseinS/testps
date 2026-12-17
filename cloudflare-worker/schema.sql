@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS students (
   uni_order_date TEXT NOT NULL DEFAULT '',
   grad_year TEXT NOT NULL DEFAULT '',
   gender TEXT NOT NULL DEFAULT '',
+  study_type TEXT NOT NULL DEFAULT '',
   total_count TEXT NOT NULL DEFAULT '',
   first_gpa TEXT NOT NULL DEFAULT '',
   extra_json TEXT NOT NULL DEFAULT '{}',

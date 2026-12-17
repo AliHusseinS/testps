@@ -18,6 +18,7 @@ const YEAR_TABLE_COLUMNS = [
   'تاريخ الامر الجامعي',
   'سنة التخرج',
   'الجنس',
+  'نوع الدراسة',
   'العدد_الكلي',
   'معدل_الاول'
 ];
@@ -356,7 +357,7 @@ async function handleGetAllStudents(env, token) {
   const res = await env.DB.prepare(
     `SELECT id, year_label, sheet_name, seq, full_name, attempt, gpa, department,
             admin_order_date, uni_order_num, uni_order_date, grad_year, gender,
-            total_count, first_gpa, extra_json
+            study_type, total_count, first_gpa, extra_json
      FROM students
      WHERE tenant_id = ?
      ORDER BY year_label DESC, id ASC`
@@ -376,6 +377,9 @@ async function handleGetAllStudents(env, token) {
     }
 
     const extra = safeJsonParse(r.extra_json, {});
+    const resolvedStudyType = normalizeStudyType(
+      r.study_type || extra['نوع الدراسة'] || extra['نوع الدراسه'] || ''
+    );
     const studentObj = {
       'التسلسل': r.seq,
       'الاسم الرباعي': r.full_name,
@@ -387,13 +391,14 @@ async function handleGetAllStudents(env, token) {
       'تاريخ الامر الجامعي': r.uni_order_date,
       'سنة التخرج': r.grad_year,
       'الجنس': r.gender,
+      'نوع الدراسة': resolvedStudyType,
       'العدد_الكلي': r.total_count,
       'معدل_الاول': r.first_gpa
     };
 
     if (extra && typeof extra === 'object') {
       for (const [k, v] of Object.entries(extra)) {
-        if (k && !(k in studentObj)) {
+        if (k && k !== 'نوع الدراسه' && !(k in studentObj)) {
           studentObj[k] = v;
           if (!sheetColumns[sheetName].includes(k)) {
             sheetColumns[sheetName].push(k);
@@ -555,12 +560,22 @@ async function handleImportYearData(request, env, payload, token) {
     const uniDate = normalizeDateValue(getCell(row, 'تاريخ الامر الجامعي') || getCell(row, 'تاريخ الأمر الجامعي'));
     const gradYear = getCell(row, 'سنة التخرج') || yearLabel;
     const gender = getCell(row, 'الجنس');
+    const studyType = normalizeStudyType(
+      getCell(row, 'نوع الدراسة') || getCell(row, 'نوع الدراسه') || getCell(row, 'الدراسة') || getCell(row, 'الدراسه')
+    );
     const totalCount = getCell(row, 'العدد_الكلي') || getCell(row, 'مجموع التسلسل');
     const firstGpa = getCell(row, 'معدل_الاول') || getCell(row, 'معدل الاول');
 
     const extraObj = {};
     headers.forEach((h, idx) => {
-      if (h && !canonicalSet.has(h) && row[idx] !== undefined && row[idx] !== null && String(row[idx]).trim() !== '') {
+      if (
+        h &&
+        !canonicalSet.has(h) &&
+        h !== 'نوع الدراسه' &&
+        row[idx] !== undefined &&
+        row[idx] !== null &&
+        String(row[idx]).trim() !== ''
+      ) {
         extraObj[h] = String(row[idx]).trim();
       }
     });
@@ -569,12 +584,12 @@ async function handleImportYearData(request, env, payload, token) {
       env.DB.prepare(
         `INSERT INTO students (
           tenant_id, year_label, sheet_name, seq, full_name, attempt, gpa, department,
-          admin_order_date, uni_order_num, uni_order_date, grad_year, gender,
+          admin_order_date, uni_order_num, uni_order_date, grad_year, gender, study_type,
           total_count, first_gpa, extra_json, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       ).bind(
         tenantId, yearLabel, sheetName, seq, fullName, attempt, gpa, department,
-        adminDate, uniOrderNum, uniDate, gradYear, gender,
+        adminDate, uniOrderNum, uniDate, gradYear, gender, studyType,
         totalCount, firstGpa, JSON.stringify(extraObj), nowStr
       )
     );
@@ -1617,6 +1632,15 @@ function detectGender(studentData) {
     return 'female';
   }
   return 'male';
+}
+
+function normalizeStudyType(val) {
+  const s = String(val || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  const lower = s.toLowerCase();
+  if (s.includes('مسائ') || s.includes('مساي') || lower === 'evening' || lower === 'e') return 'مسائي';
+  if (s.includes('صباح') || lower === 'morning' || lower === 'm') return 'صباحي';
+  return s;
 }
 
 function normalizeDateValue(val) {
