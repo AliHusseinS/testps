@@ -1554,14 +1554,16 @@ body[data-theme="dark"] .yc-share-pct {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 14px;
-    font-size: 11.5px;
+    gap: 4px 7px;
+    font-size: 11px;
+    line-height: 1.5;
     color: var(--text-sub);
   }
   .eu-export-inline strong {
     color: var(--text-main);
     font-weight: 800;
-    margin-right: 3px;
+    margin-right: 2px;
+    font-variant-numeric: tabular-nums;
   }
 
   /* ===== الألواح التحليلية والأشكال البيانية (Academic Figure Panels) ===== */
@@ -3670,23 +3672,23 @@ body[data-theme="dark"] .yc-share-pct {
                 </button>
               </div>
               <div class="eu-kpi-num" id="dbKpiExportCount">—</div>
+              <div class="eu-export-inline">
+                <span>تأييد عام <strong id="anxExpGeneral">0</strong></span>
+                <span class="eu-unit-sep">·</span>
+                <span>مجلس الخدمة <strong id="anxExpService">0</strong></span>
+                <span class="eu-unit-sep">·</span>
+                <span>دراسات عليا <strong id="anxExpPostgrad">0</strong></span>
+              </div>
               <div class="eu-kpi-sub" id="dbKpiExportDetail" style="display:none"></div>
             </div>
           </div>
 
-          <!-- حاشية الأقسام العلمية وتفصيل الإصدارات -->
+          <!-- حاشية الأقسام العلمية -->
           <div class="eu-kpi-footnote">
             <div class="eu-units-inline">
               <span class="eu-scope-label">عدد الأقسام (<span id="dbKpiDepts">—</span>):</span>
               <span id="dbKpiDeptsDetail" style="display:none">قسم / فرع</span>
               <span id="dbKpiDeptsList" class="eu-units-inline"></span>
-            </div>
-            <div class="eu-export-inline">
-              <span>تأييد عام <strong id="anxExpGeneral">0</strong></span>
-              <span class="eu-unit-sep">·</span>
-              <span>مجلس الخدمة <strong id="anxExpService">0</strong></span>
-              <span class="eu-unit-sep">·</span>
-              <span>دراسات عليا <strong id="anxExpPostgrad">0</strong></span>
             </div>
           </div>
         </section>
