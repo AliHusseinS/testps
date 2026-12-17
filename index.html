@@ -1398,11 +1398,14 @@ body[data-theme="dark"] .yc-share-pct {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .eu-kpi-cell {
-    padding: 18px 20px 16px;
+    position: relative;
+    padding: 20px 16px 18px;
     border-left: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     gap: 10px;
     min-width: 0;
   }
@@ -1412,23 +1415,32 @@ body[data-theme="dark"] .yc-share-pct {
   .eu-kpi-cell-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    gap: 6px;
   }
   .eu-kpi-label {
     font-size: 11.5px;
     font-weight: 700;
     color: var(--text-sub);
     line-height: 1.4;
+    padding: 0 18px;
+    text-align: center;
   }
   .eu-kpi-index {
+    position: absolute;
+    top: 10px;
+    left: 12px;
     font-size: 10px;
     font-weight: 700;
     color: var(--text-muted);
+    opacity: 0.65;
     font-family: 'Tajawal', monospace;
     letter-spacing: 0.4px;
   }
   .eu-kpi-num {
+    width: 100%;
+    text-align: center;
     font-size: 30px;
     font-weight: 800;
     line-height: 1.08;
@@ -1449,18 +1461,24 @@ body[data-theme="dark"] .yc-share-pct {
     line-height: 1.45;
     display: flex;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     flex-wrap: wrap;
     gap: 6px;
   }
   .eu-kpi-dual {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 14px;
     line-height: 1.15;
+    width: 100%;
   }
   .eu-kpi-dual-item {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 2px;
   }
   .eu-kpi-dual-val {
@@ -1492,6 +1510,9 @@ body[data-theme="dark"] .yc-share-pct {
     flex-shrink: 0;
   }
   .eu-kpi-inline-btn {
+    position: absolute;
+    top: 8px;
+    left: 10px;
     background: transparent;
     border: 1px solid transparent;
     color: var(--text-muted);
@@ -1511,13 +1532,14 @@ body[data-theme="dark"] .yc-share-pct {
     background: var(--surface-alt);
   }
 
-  /* الشريط السفلي للوحدات الأكاديمية وتفصيل الوثائق */
+  /* الشريط السفلي للوحدات الأكاديمية */
   .eu-kpi-footnote {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     padding: 11px 18px;
     border-top: 1px solid var(--border);
     background: var(--surface);
@@ -1526,6 +1548,7 @@ body[data-theme="dark"] .yc-share-pct {
   .eu-units-inline {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 6px;
     color: var(--text-sub);
@@ -1553,6 +1576,8 @@ body[data-theme="dark"] .yc-share-pct {
   .eu-export-inline {
     display: flex;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     flex-wrap: wrap;
     gap: 4px 7px;
     font-size: 11px;
