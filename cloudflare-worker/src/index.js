@@ -668,7 +668,8 @@ async function handleExportPDF(request, env, payload, token) {
     logoUrl: userData.logoUrl || '',
     outputFolderId: '',
     deanName: '',
-    registrarName: ''
+    registrarName: '',
+    hasEveningStudy: false
   };
 
   const tenantTemplates = await getTenantTemplates(env, userData.tenantId);
@@ -854,7 +855,7 @@ async function getCollegeInfo(env, tenantId) {
 
   const row = await env.DB.prepare(
     `SELECT tenant_id, college_name, university_name, spreadsheet_id,
-            logo_url, output_folder_id, dean_name, registrar_name
+            logo_url, output_folder_id, dean_name, registrar_name, has_evening_study
      FROM colleges WHERE tenant_id = ?`
   ).bind(tid).first();
 
@@ -867,7 +868,8 @@ async function getCollegeInfo(env, tenantId) {
     logoUrl: row.logo_url || '',
     outputFolderId: row.output_folder_id || '',
     deanName: row.dean_name || '',
-    registrarName: row.registrar_name || ''
+    registrarName: row.registrar_name || '',
+    hasEveningStudy: Boolean(Number(row.has_evening_study || 0))
   };
 }
 
@@ -914,6 +916,12 @@ async function handleSaveSettings(request, env, payload, token) {
 
   const existing = await getCollegeInfo(env, tenantId);
   if (existing) {
+    let hasEveningVal = existing.hasEveningStudy ? 1 : 0;
+    if (payload && payload.hasEveningStudy !== undefined && payload.hasEveningStudy !== null) {
+      const raw = payload.hasEveningStudy;
+      hasEveningVal = (raw === true || raw === 1 || raw === '1' || String(raw).trim().toLowerCase() === 'yes' || String(raw).trim() === 'نعم') ? 1 : 0;
+    }
+
     await env.DB.prepare(
       `UPDATE colleges SET
          college_name = ?,
@@ -922,6 +930,7 @@ async function handleSaveSettings(request, env, payload, token) {
          output_folder_id = ?,
          dean_name = ?,
          registrar_name = ?,
+         has_evening_study = ?,
          updated_at = ?
        WHERE tenant_id = ?`
     ).bind(
@@ -931,6 +940,7 @@ async function handleSaveSettings(request, env, payload, token) {
       String((payload && payload.outputFolderId) || '').trim(),
       String((payload && payload.deanName) || '').trim(),
       String((payload && payload.registrarName) || '').trim(),
+      hasEveningVal,
       nowStr,
       tenantId
     ).run();
