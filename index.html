@@ -3317,7 +3317,7 @@ body[data-theme="dark"] .yc-share-pct {
         <div class="wph-icon" id="wphIcon"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bar-chart-3"></use></svg></div>
         <div>
           <div class="wph-title" id="wphTitle">الإحصائيات العامة</div>
-          <div class="wph-desc" id="wphDesc">التقرير الإحصائي الدوري لأعداد الخريجين، التوزيع الديموغرافي، ومؤشرات التحصيل العلمي</div>
+          <div class="wph-desc" id="wphDesc" style="display:none"></div>
         </div>
       </div>
       <div class="wph-status-pill" id="wphStatusPill">
@@ -3765,7 +3765,7 @@ body[data-theme="dark"] .yc-share-pct {
             </div>
             <div>
               <div class="wph-title" id="anxHeaderTitle">إحصائيات الكلية</div>
-              <div class="wph-desc" id="anxHeaderDesc">التقرير الإحصائي الدوري لأعداد الخريجين، التوزيع الديموغرافي، ومؤشرات التحصيل العلمي</div>
+              <div class="wph-desc" id="anxHeaderDesc" style="display:none"></div>
             </div>
           </div>
           <div class="anx-toolbar-filters">
@@ -6882,7 +6882,7 @@ const WORKSPACE_TAB_META = {
     iconName: 'bar-chart-3',
     title: 'الإحصائيات العامة',
     adminTitle: 'إحصائيات الكلية',
-    desc: 'التقرير الإحصائي الدوري لأعداد الخريجين، التوزيع الديموغرافي، ومؤشرات التحصيل العلمي'
+    desc: ''
   },
   lookup: {
     iconName: '',
@@ -7048,7 +7048,10 @@ function switchMainTab(tabName) {
       const anxTitle = document.getElementById('anxHeaderTitle');
       const anxDesc = document.getElementById('anxHeaderDesc');
       if (anxTitle) anxTitle.textContent = resolvedTitle;
-      if (anxDesc) anxDesc.textContent = meta.desc || '';
+      if (anxDesc) {
+        anxDesc.textContent = meta.desc || '';
+        anxDesc.style.display = meta.desc ? '' : 'none';
+      }
     }
   }
 
