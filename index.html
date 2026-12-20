@@ -1763,6 +1763,54 @@ body[data-theme="dark"] .yc-share-pct {
     color: var(--primary-light);
     box-shadow: none;
   }
+  .eu-collapsible-panel {
+    padding: 0 !important;
+    overflow: hidden;
+  }
+  .eu-collapsible-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s ease;
+  }
+  .eu-collapsible-head:hover {
+    background: var(--surface-alt);
+  }
+  .eu-collapsible-panel.is-open .eu-collapsible-head {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .eu-collapsible-head-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .eu-collapse-chevron {
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    transition: transform .2s ease, color .15s ease;
+  }
+  .eu-collapsible-panel.is-open .eu-collapse-chevron {
+    transform: rotate(-90deg);
+    color: var(--primary);
+  }
+  .eu-collapsible-body {
+    display: none;
+    padding: 16px 20px 20px;
+  }
+  .eu-collapsible-panel.is-open .eu-collapsible-body {
+    display: block;
+  }
 
   .dashboard-chart-container {
     position: relative;
@@ -3884,74 +3932,72 @@ body[data-theme="dark"] .yc-share-pct {
           </article>
         </div>
 
-        <!-- 4. الجداول الإحصائية التفصيلية (Booktabs Institutional Ledger) -->
-        <section class="eu-panel">
-          <div class="eu-table-toolbar">
-            <div>
-              <span class="eu-figure-eyebrow">الجدول الإحصائي التفصيلي</span>
-              <div class="eu-underline-tabs" style="margin-top:4px">
-                <button type="button" class="eu-utab active" id="dbTabTriggerDepts" onclick="switchDbTableTab('depts')">إحصائيات الأقسام والدفعات</button>
-                <button type="button" class="eu-utab" id="dbTabTriggerYears" onclick="switchDbTableTab('years')">ملخص السنوات الأكاديمية</button>
+        <!-- 4. تفاصيل الأقسام / الفروع (مطوي افتراضياً ويُفتح عند النقر) -->
+        <section class="eu-panel eu-collapsible-panel" id="anxTablesPanel">
+          <div class="eu-collapsible-head" onclick="toggleAnalyticsTablesPanel()" role="button" tabindex="0" aria-expanded="false" id="anxTablesToggleHead">
+            <h3 class="eu-panel-title" style="margin:0">تفاصيل الأقسام / الفروع</h3>
+            <div class="eu-collapsible-head-left">
+              <div class="eu-arrow-switch" onclick="event.stopPropagation()">
+                <button type="button" class="eu-arrow-btn active" id="dbTabTriggerDepts" onclick="switchDbTableTab('depts', true)" title="إحصائيات الأقسام والدفعات" aria-label="إحصائيات الأقسام والدفعات">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow-right"></use></svg>
+                </button>
+                <button type="button" class="eu-arrow-btn" id="dbTabTriggerYears" onclick="switchDbTableTab('years', true)" title="ملخص السنوات الأكاديمية" aria-label="ملخص السنوات الأكاديمية">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow-left"></use></svg>
+                </button>
               </div>
-            </div>
-            <div class="eu-table-tools">
-              <div class="eu-table-search">
-                <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
-                <input type="text" id="dbTableDeptsSearch" placeholder="تصفية سريعة في الجدول..." oninput="filterDashboardTables()">
-              </div>
-              <button type="button" class="eu-btn" style="height:34px; font-size:12px" onclick="exportAnalyticsTableCSV()" title="تصدير الجدول الحالي بصيغة CSV">
-                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-download"></use></svg>
-                تصدير CSV
-              </button>
+              <span class="eu-collapse-chevron" aria-hidden="true">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24"><use href="#ic-chevron-left"></use></svg>
+              </span>
             </div>
           </div>
+          <input type="hidden" id="dbTableDeptsSearch" value="">
 
-          <!-- جدول الأقسام -->
-          <div id="dbTableSection_depts">
-            <div style="overflow-x:auto">
-              <table class="eu-stat-table">
-                <thead>
-                  <tr>
-                    <th class="col-right">الكلية</th>
-                    <th>السنة الدراسية</th>
-                    <th class="col-right">القسم / الفرع</th>
-                    <th>إجمالي الخريجين</th>
-                    <th>الذكور</th>
-                    <th>الإناث</th>
-                    <th>الدور الأول</th>
-                    <th>الدور الثاني</th>
-                    <th>متوسط المعدل</th>
-                  </tr>
-                </thead>
-                <tbody id="dbTableDeptsTbody">
-                  <tr><td colspan="9" style="text-align:center; padding:24px; color:var(--text-muted)">جارِ تحميل البيانات الإحصائية...</td></tr>
-                </tbody>
-                <tfoot id="dbTableDeptsTfoot"></tfoot>
-              </table>
+          <div class="eu-collapsible-body">
+            <!-- جدول الأقسام -->
+            <div id="dbTableSection_depts">
+              <div style="overflow-x:auto">
+                <table class="eu-stat-table">
+                  <thead>
+                    <tr>
+                      <th class="col-right">الكلية</th>
+                      <th>السنة الدراسية</th>
+                      <th class="col-right">القسم / الفرع</th>
+                      <th>إجمالي الخريجين</th>
+                      <th>الذكور</th>
+                      <th>الإناث</th>
+                      <th>الدور الأول</th>
+                      <th>الدور الثاني</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dbTableDeptsTbody">
+                    <tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted)">جارِ تحميل البيانات الإحصائية...</td></tr>
+                  </tbody>
+                  <tfoot id="dbTableDeptsTfoot"></tfoot>
+                </table>
+              </div>
             </div>
-          </div>
 
-          <!-- جدول السنوات -->
-          <div id="dbTableSection_years" style="display:none">
-            <div style="overflow-x:auto">
-              <table class="eu-stat-table">
-                <thead>
-                  <tr>
-                    <th>السنة الدراسية</th>
-                    <th class="col-right">الكليات المشاركة</th>
-                    <th>إجمالي الخريجين</th>
-                    <th>الذكور</th>
-                    <th>الإناث</th>
-                    <th>الدور الأول</th>
-                    <th>الدور الثاني</th>
-                    <th>متوسط معدل الدفعة</th>
-                  </tr>
-                </thead>
-                <tbody id="dbTableYearsTbody">
-                  <tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted)">جارِ تحميل البيانات الإحصائية...</td></tr>
-                </tbody>
-                <tfoot id="dbTableYearsTfoot"></tfoot>
-              </table>
+            <!-- جدول السنوات -->
+            <div id="dbTableSection_years" style="display:none">
+              <div style="overflow-x:auto">
+                <table class="eu-stat-table">
+                  <thead>
+                    <tr>
+                      <th>السنة الدراسية</th>
+                      <th class="col-right">الكليات المشاركة</th>
+                      <th>إجمالي الخريجين</th>
+                      <th>الذكور</th>
+                      <th>الإناث</th>
+                      <th>الدور الأول</th>
+                      <th>الدور الثاني</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dbTableYearsTbody">
+                    <tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted)">جارِ تحميل البيانات الإحصائية...</td></tr>
+                  </tbody>
+                  <tfoot id="dbTableYearsTfoot"></tfoot>
+                </table>
+              </div>
             </div>
           </div>
         </section>
@@ -9052,7 +9098,7 @@ function renderDashboardTables(filtered) {
   _lastDeptTableRows = deptRows;
 
   if (deptRows.length === 0) {
-    deptsTbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--text-muted)">لا توجد بيانات مطابقة لخيارات التصفية المحددة</td></tr>';
+    deptsTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted)">لا توجد بيانات مطابقة لخيارات التصفية المحددة</td></tr>';
   } else {
     deptRows.sort((a, b) => {
       if (a.year !== b.year) return b.year.localeCompare(a.year);
@@ -9060,11 +9106,11 @@ function renderDashboardTables(filtered) {
       return a.dept.localeCompare(b.dept);
     });
 
-    let sumTot = 0, sumM = 0, sumF = 0, sum1 = 0, sum2 = 0, sumG = 0, sumGC = 0;
+    let sumTot = 0, sumM = 0, sumF = 0, sum1 = 0, sum2 = 0;
 
     deptRows.forEach(r => {
       sumTot += r.total; sumM += r.males; sumF += r.females;
-      sum1 += r.first; sum2 += r.second; sumG += r.sumGpa; sumGC += r.gpaCount;
+      sum1 += r.first; sum2 += r.second;
 
       const tr = document.createElement('tr');
       tr.setAttribute('data-search', (r.collegeName + ' ' + r.year + ' ' + r.dept).toLowerCase());
@@ -9077,7 +9123,6 @@ function renderDashboardTables(filtered) {
         <td class="eu-num">${r.females.toLocaleString('en-US')}</td>
         <td class="eu-num">${r.first.toLocaleString('en-US')}</td>
         <td class="eu-num eu-num-muted">${r.second.toLocaleString('en-US')}</td>
-        <td>${formatGpaCell(r.sumGpa, r.gpaCount)}</td>
       `;
       deptsTbody.appendChild(tr);
     });
@@ -9091,7 +9136,6 @@ function renderDashboardTables(filtered) {
           <td class="eu-num">${sumF.toLocaleString('en-US')}</td>
           <td class="eu-num">${sum1.toLocaleString('en-US')}</td>
           <td class="eu-num">${sum2.toLocaleString('en-US')}</td>
-          <td>${formatGpaCell(sumG, sumGC)}</td>
         </tr>
       `;
     }
@@ -9139,14 +9183,14 @@ function renderDashboardTables(filtered) {
   _lastYearTableRows = yearRows;
 
   if (yearRows.length === 0) {
-    yearsTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted)">لا توجد بيانات مطابقة لخيارات التصفية المحددة</td></tr>';
+    yearsTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted)">لا توجد بيانات مطابقة لخيارات التصفية المحددة</td></tr>';
   } else {
     yearRows.sort((a, b) => b.year.localeCompare(a.year));
-    let sumTot = 0, sumM = 0, sumF = 0, sum1 = 0, sum2 = 0, sumG = 0, sumGC = 0;
+    let sumTot = 0, sumM = 0, sumF = 0, sum1 = 0, sum2 = 0;
 
     yearRows.forEach(r => {
       sumTot += r.total; sumM += r.males; sumF += r.females;
-      sum1 += r.first; sum2 += r.second; sumG += r.sumGpa; sumGC += r.gpaCount;
+      sum1 += r.first; sum2 += r.second;
 
       const tr = document.createElement('tr');
       tr.setAttribute('data-search', (r.year + ' ' + Array.from(r.colleges).join(' ')).toLowerCase());
@@ -9158,7 +9202,6 @@ function renderDashboardTables(filtered) {
         <td class="eu-num">${r.females.toLocaleString('en-US')}</td>
         <td class="eu-num">${r.first.toLocaleString('en-US')}</td>
         <td class="eu-num eu-num-muted">${r.second.toLocaleString('en-US')}</td>
-        <td>${formatGpaCell(r.sumGpa, r.gpaCount)}</td>
       `;
       yearsTbody.appendChild(tr);
     });
@@ -9172,7 +9215,6 @@ function renderDashboardTables(filtered) {
           <td class="eu-num">${sumF.toLocaleString('en-US')}</td>
           <td class="eu-num">${sum1.toLocaleString('en-US')}</td>
           <td class="eu-num">${sum2.toLocaleString('en-US')}</td>
-          <td>${formatGpaCell(sumG, sumGC)}</td>
         </tr>
       `;
     }
@@ -9208,7 +9250,15 @@ function exportAnalyticsTableCSV() {
   }
 }
 
-function switchDbTableTab(tabName) {
+function toggleAnalyticsTablesPanel(forceOpen) {
+  const panel = document.getElementById('anxTablesPanel');
+  const head = document.getElementById('anxTablesToggleHead');
+  if (!panel) return;
+  const opened = (forceOpen === true) ? (panel.classList.add('is-open'), true) : panel.classList.toggle('is-open');
+  if (head) head.setAttribute('aria-expanded', opened ? 'true' : 'false');
+}
+
+function switchDbTableTab(tabName, openPanel) {
   _currentDbTableTab = tabName;
 
   const triggers = ['depts', 'years'];
@@ -9224,6 +9274,10 @@ function switchDbTableTab(tabName) {
       if (sec) sec.style.display = 'none';
     }
   });
+
+  if (openPanel) {
+    toggleAnalyticsTablesPanel(true);
+  }
 
   filterDashboardTables();
 }
