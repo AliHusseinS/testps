@@ -1725,6 +1725,43 @@ body[data-theme="dark"] .yc-share-pct {
     color: #E5EBEA;
     border-bottom-color: var(--primary);
   }
+  .eu-arrow-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    background: var(--surface-alt);
+  }
+  .eu-arrow-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .eu-arrow-btn:hover {
+    color: var(--text-main);
+    background: var(--surface);
+  }
+  .eu-arrow-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  }
+  body[data-theme="dark"] .eu-arrow-btn.active {
+    background: var(--surface);
+    color: var(--primary-light);
+    box-shadow: none;
+  }
 
   .dashboard-chart-container {
     position: relative;
@@ -3005,6 +3042,8 @@ body[data-theme="dark"] .yc-share-pct {
   <symbol id="ic-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
   <symbol id="ic-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4a1 1 0 0 1 1 1z"/></symbol>
   <symbol id="ic-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="m15 18l-6-6l6-6"/></symbol>
+  <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+  <symbol id="ic-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="m12 19l-7-7l7-7m7 7H5"/></symbol>
   <symbol id="ic-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="m15.477 12.89l1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></g></symbol>
 </defs></svg>
 
@@ -3755,26 +3794,29 @@ body[data-theme="dark"] .yc-share-pct {
 
         <!-- 3. الأشكال التحليلية (الشكل 01 + الشكل 02) -->
         <div class="eu-figures-grid">
-          <!-- الشكل 01: توزيع الخريجين عبر السنوات / الأقسام / الكليات -->
+          <!-- إحصائية الطلبة الخريجين -->
           <article class="eu-panel">
             <div class="eu-panel-head">
               <div>
-                <span class="eu-figure-eyebrow">الشكل 01 · التوزيع الكمي والزمني</span>
-                <h3 class="eu-panel-title">توزيع الخريجين وتطور الدفعات</h3>
-                <span class="eu-panel-sub" id="chart1TitleDetail">تطور أعداد الخريجين عبر السنوات الدراسية</span>
+                <h3 class="eu-panel-title">إحصائية الطلبة الخريجين</h3>
+                <span class="eu-panel-sub" id="chart1TitleDetail" style="display:none"></span>
               </div>
-              <div class="eu-underline-tabs" id="mainChartModeSwitch">
-                <button type="button" class="eu-utab active" id="chartMode_years" onclick="setMainChartMode('years')">السنوات</button>
-                <button type="button" class="eu-utab" id="chartMode_depts" onclick="setMainChartMode('depts')">الأقسام</button>
-                <button type="button" class="eu-utab" id="chartMode_colleges" onclick="setMainChartMode('colleges')">الكليات</button>
+              <div class="eu-arrow-switch" id="mainChartModeSwitch">
+                <button type="button" class="eu-arrow-btn active" id="chartMode_years" onclick="setMainChartMode('years')" title="عرض حسب السنوات" aria-label="السنوات">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow-right"></use></svg>
+                </button>
+                <button type="button" class="eu-arrow-btn" id="chartMode_depts" onclick="setMainChartMode('depts')" title="عرض حسب الأقسام" aria-label="الأقسام">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow-left"></use></svg>
+                </button>
+                <button type="button" class="eu-arrow-btn" id="chartMode_colleges" onclick="setMainChartMode('colleges')" title="عرض حسب الكليات" aria-label="الكليات" style="display:none">
+                  <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-building-2"></use></svg>
+                </button>
               </div>
             </div>
             <div class="dashboard-chart-container">
               <canvas id="dbChartMain"></canvas>
             </div>
-            <div class="eu-panel-foot" id="anxMainChartFoot">
-              <span>جارِ حساب ملخص الدفعات...</span>
-            </div>
+            <div class="eu-panel-foot" id="anxMainChartFoot" style="display:none"></div>
           </article>
 
           <!-- الشكل 02: مسار المعدلات عبر السنوات -->
@@ -7925,39 +7967,29 @@ function renderMainChart(filtered, collegeFilter) {
       groups[k] = (groups[k] || 0) + row.studentCount;
     });
     Object.keys(groups).sort().forEach(k => { labels.push(k); counts.push(groups[k]); });
-    if (titleDetail) titleDetail.textContent = 'تطور أعداد الخريجين عبر السنوات الأكاديمية';
   } else if (_mainChartMode === 'depts') {
     filtered.forEach(row => {
       const k = row.dept || 'غير محدد';
       groups[k] = (groups[k] || 0) + row.studentCount;
     });
     Object.keys(groups).sort((a, b) => groups[b] - groups[a]).forEach(k => { labels.push(k); counts.push(groups[k]); });
-    if (titleDetail) titleDetail.textContent = 'مقارنة أعداد الخريجين حسب الأقسام العلمية';
   } else {
     filtered.forEach(row => {
       const k = row.collegeName || 'غير محدد';
       groups[k] = (groups[k] || 0) + row.studentCount;
     });
     Object.keys(groups).sort((a, b) => groups[b] - groups[a]).forEach(k => { labels.push(k); counts.push(groups[k]); });
-    if (titleDetail) titleDetail.textContent = 'مقارنة أعداد الخريجين حسب الكليات';
+  }
+
+  if (titleDetail) {
+    titleDetail.textContent = '';
+    titleDetail.style.display = 'none';
   }
 
   const totalAll = counts.reduce((a, b) => a + b, 0);
   if (footEl) {
-    if (counts.length > 0) {
-      const avgVal = (totalAll / counts.length).toFixed(1);
-      const maxVal = Math.max(...counts);
-      const minVal = Math.min(...counts);
-      const maxLbl = labels[counts.indexOf(maxVal)];
-      const minLbl = labels[counts.indexOf(minVal)];
-      const unitLbl = _mainChartMode === 'years' ? 'للدفعة' : (_mainChartMode === 'depts' ? 'للقسم' : 'للكلية');
-      footEl.innerHTML = `
-        <span>المتوسط ${unitLbl}: <strong style="color:var(--text-main)">${avgVal}</strong> خريجاً</span>
-        <span>الأعلى: <strong style="color:var(--text-main)">${escapeHtml(maxLbl)}</strong> (${maxVal.toLocaleString('en-US')}) · الأدنى: <strong style="color:var(--text-main)">${escapeHtml(minLbl)}</strong> (${minVal.toLocaleString('en-US')})</span>
-      `;
-    } else {
-      footEl.textContent = 'لا توجد بيانات كافية للعرض';
-    }
+    footEl.innerHTML = '';
+    footEl.style.display = 'none';
   }
 
   if (labels.length === 0) return;
