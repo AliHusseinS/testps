@@ -1256,20 +1256,33 @@ body[data-theme="dark"] .yc-share-pct {
     align-items: center;
     gap: 12px;
     min-width: 0;
+    flex: 1 1 300px;
   }
   .anx-toolbar-filters {
     margin-right: auto;
     display: flex;
+    flex-direction: row;
     align-items: flex-end;
     gap: 12px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
   }
   .dashboard-filter-group {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    min-width: 165px;
-    flex: 0 1 200px;
+    width: 185px;
+    flex: 0 0 185px;
+  }
+  @media (max-width: 640px) {
+    .anx-toolbar-filters {
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .dashboard-filter-group {
+      width: auto;
+      flex: 1 1 140px;
+    }
   }
   .dashboard-filter-group label {
     font-size: 11px;
