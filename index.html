@@ -2164,29 +2164,67 @@ body[data-theme="dark"] .yc-share-pct {
   }
   .honor-cards-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+    align-items: start;
   }
   .honor-cohort-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 14px 16px;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    transition: border-color 0.15s ease;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .honor-cohort-card:hover {
     border-color: var(--primary-border);
   }
+  .honor-cohort-card.is-open {
+    border-color: var(--primary-border);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  body[data-theme="dark"] .honor-cohort-card.is-open {
+    box-shadow: none;
+  }
   .honor-cohort-head {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'Cairo', sans-serif;
+    text-align: right;
+    cursor: pointer;
+    padding: 13px 15px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-bottom: 10px;
+    transition: background 0.15s ease;
+  }
+  .honor-cohort-head:hover {
+    background: var(--surface-alt);
+  }
+  .honor-cohort-card.is-open .honor-cohort-head {
     border-bottom: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .honor-cohort-head-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .honor-chevron {
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, color 0.15s ease;
+  }
+  .honor-cohort-card.is-open .honor-chevron {
+    transform: rotate(-90deg);
+    color: var(--primary);
   }
   .honor-cohort-dept {
     font-size: 13.5px;
@@ -2217,9 +2255,13 @@ body[data-theme="dark"] .yc-share-pct {
     border: 1px solid #334155;
   }
   .honor-list {
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 8px;
+    padding: 12px 14px 14px;
+  }
+  .honor-cohort-card.is-open .honor-list {
+    display: flex;
   }
   .honor-row {
     display: flex;
@@ -3951,9 +3993,13 @@ body[data-theme="dark"] .yc-share-pct {
         <section class="eu-panel" id="honorRollSection" style="margin-bottom: 18px;">
           <div class="honor-toolbar">
             <div class="honor-toolbar-right">
-              <div class="eu-underline-tabs" id="honorViewSwitch">
-                <button type="button" class="eu-utab active" id="honorView_cards" onclick="setHonorView('cards')">بطاقات الأقسام والدفعات</button>
-                <button type="button" class="eu-utab" id="honorView_table" onclick="setHonorView('table')">جدول الأوائل الموحّد</button>
+              <div class="eu-arrow-switch" id="honorViewSwitch">
+                <button type="button" class="eu-arrow-btn active" id="honorView_cards" onclick="setHonorView('cards')" title="بطاقات الأقسام والدفعات" aria-label="بطاقات الأقسام والدفعات">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow-right"></use></svg>
+                </button>
+                <button type="button" class="eu-arrow-btn" id="honorView_table" onclick="setHonorView('table')" title="جدول الأوائل الموحّد" aria-label="جدول الأوائل الموحّد">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow-left"></use></svg>
+                </button>
               </div>
               <div class="eu-table-search">
                 <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
@@ -3961,13 +4007,13 @@ body[data-theme="dark"] .yc-share-pct {
               </div>
             </div>
             <div class="honor-toolbar-left">
-              <button type="button" class="eu-btn" style="height:34px; font-size:12px" onclick="exportHonorRollCSV()" title="تصدير قائمة الأوائل إلى Excel">
+              <button type="button" class="eu-btn" style="height:34px; font-size:12px" onclick="exportHonorRollCSV()" title="تصدير إلى Excel">
                 <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-spreadsheet"></use></svg>
-                تصدير Excel
+                تصدير
               </button>
-              <button type="button" class="eu-btn eu-btn-primary" style="height:34px; font-size:12px" onclick="printHonorRollReport()" title="طباعة قائمة الأوائل الرسمية">
+              <button type="button" class="eu-btn eu-btn-primary" style="height:34px; font-size:12px" onclick="printHonorRollReport()" title="طباعة القائمة">
                 <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-printer"></use></svg>
-                طباعة قائمة الأوائل
+                طباعة
               </button>
             </div>
           </div>
@@ -3994,7 +4040,6 @@ body[data-theme="dark"] .yc-share-pct {
                   <th>التقدير</th>
                   <th>الدور</th>
                   <th>الجنس</th>
-                  <th id="honorThAction">الملف</th>
                 </tr>
               </thead>
               <tbody id="honorTableTbody"></tbody>
@@ -8692,13 +8737,18 @@ function openHonorStudentProfile(fullName, sheetName) {
   if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function toggleHonorCohortCard(btnEl) {
+  const card = btnEl && btnEl.closest('.honor-cohort-card');
+  if (!card) return;
+  const opened = card.classList.toggle('is-open');
+  btnEl.setAttribute('aria-expanded', opened ? 'true' : 'false');
+}
+
 function renderHonorRoll() {
   const gridEl = document.getElementById('honorCardsGrid');
   const tbodyEl = document.getElementById('honorTableTbody');
   const moreWrap = document.getElementById('honorMoreWrap');
-  const moreBtn = document.getElementById('honorMoreBtn');
   const thCollege = document.getElementById('honorThCollege');
-  const thAction = document.getElementById('honorThAction');
   if (!gridEl || !tbodyEl) return;
 
   const role = sessionStorage.getItem('xlRole') || 'editor';
@@ -8706,7 +8756,6 @@ function renderHonorRoll() {
   const canOpenProfile = Array.isArray(_allStudents) && _allStudents.length > 0;
 
   if (thCollege) thCollege.style.display = showCollegeCol ? '' : 'none';
-  if (thAction) thAction.style.display = canOpenProfile ? '' : 'none';
 
   const rows = getFilteredHonorRows();
   _lastHonorRows = rows;
@@ -8729,17 +8778,15 @@ function renderHonorRoll() {
   });
   const cohorts = Array.from(cohortMap.values());
 
-  // 1. بناء بطاقات الأقسام والدفعات
+  // 1. بناء بطاقات الأقسام والدفعات (مغلقة افتراضياً وتُفتح عند النقر لتوفير المساحة)
   if (cohorts.length === 0) {
     gridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--text-muted); font-size:13px">لا توجد بيانات أوائل متاحة لخيارات التصفية المحددة</div>';
     if (moreWrap) moreWrap.style.display = 'none';
   } else {
-    const yearVal = (document.getElementById('honorFilterYear') || {}).value || 'ALL';
     const q = ((document.getElementById('honorSearchInput') || {}).value || '').trim();
-    const limit = (_honorShowAll || yearVal !== 'ALL' || q !== '') ? cohorts.length : 6;
-    const visibleCohorts = cohorts.slice(0, limit);
+    const autoOpen = q !== '';
 
-    gridEl.innerHTML = visibleCohorts.map(c => {
+    gridEl.innerHTML = cohorts.map(c => {
       const cohortMeta = `${showCollegeCol ? escapeHtml(c.collegeName) + ' · ' : ''}عدد الدفعة: ${c.cohortSize.toLocaleString('en-US')} · متوسط القسم: ${c.cohortAvgGpa ? c.cohortAvgGpa.toFixed(2) + '%' : '—'}`;
       const studentsHtml = c.students.map(st => {
         const rankCls = st.displayRank === 1 ? 'r1' : (st.displayRank === 2 ? 'r2' : 'r3');
@@ -8768,43 +8815,34 @@ function renderHonorRoll() {
       }).join('');
 
       return `
-        <div class="honor-cohort-card">
-          <div class="honor-cohort-head">
+        <div class="honor-cohort-card${autoOpen ? ' is-open' : ''}">
+          <button type="button" class="honor-cohort-head" onclick="toggleHonorCohortCard(this)" aria-expanded="${autoOpen ? 'true' : 'false'}">
             <div>
               <div class="honor-cohort-dept">${escapeHtml(c.dept)}</div>
               <div class="honor-cohort-meta">${cohortMeta}</div>
             </div>
-            <span class="honor-year-badge">${escapeHtml(c.year)}</span>
-          </div>
+            <span class="honor-cohort-head-left">
+              <span class="honor-year-badge">${escapeHtml(c.year)}</span>
+              <span class="honor-chevron">${ic('chevron-left', 15)}</span>
+            </span>
+          </button>
           <div class="honor-list">${studentsHtml}</div>
         </div>
       `;
     }).join('');
 
-    if (moreWrap && moreBtn) {
-      if (cohorts.length > 6 && yearVal === 'ALL' && q === '') {
-        moreWrap.style.display = 'flex';
-        moreBtn.textContent = _honorShowAll
-          ? 'طيّ القائمة والاكتفاء بأحدث الدفعات'
-          : `عرض جميع الدفعات والأقسام (${cohorts.length} مجموعة)`;
-      } else {
-        moreWrap.style.display = 'none';
-      }
-    }
+    if (moreWrap) moreWrap.style.display = 'none';
   }
 
   // 2. بناء جدول الأوائل الموحّد
   if (rows.length === 0) {
-    const cols = 8 + (showCollegeCol ? 1 : 0) + (canOpenProfile ? 1 : 0);
+    const cols = 8 + (showCollegeCol ? 1 : 0);
     tbodyEl.innerHTML = `<tr><td colspan="${cols}" style="text-align:center; padding:24px; color:var(--text-muted)">لا توجد بيانات أوائل مطابقة لخيارات التصفية</td></tr>`;
   } else {
     tbodyEl.innerHTML = rows.map(st => {
       const rankCls = st.displayRank === 1 ? 'r1' : (st.displayRank === 2 ? 'r2' : 'r3');
       const gradeLbl = getArabicGradeLabel(st.gpa);
       const clgTd = showCollegeCol ? `<td class="col-right" style="font-weight:700">${escapeHtml(st.collegeName)}</td>` : '';
-      const actTd = canOpenProfile
-        ? `<td><button type="button" class="ysm-view-btn" onclick="openHonorStudentProfile('${escapeJs(st.fullName)}', '${escapeJs(st.sheetName || '')}')">${ic('eye', 12)} الملف</button></td>`
-        : '';
       return `
         <tr>
           <td><span class="honor-rank-badge ${rankCls}">${getArabicRankLabel(st.displayRank)}</span></td>
@@ -8816,7 +8854,6 @@ function renderHonorRoll() {
           <td>${escapeHtml(gradeLbl)}</td>
           <td>${escapeHtml(st.attempt || '—')}</td>
           <td>${escapeHtml(st.gender || '—')}</td>
-          ${actTd}
         </tr>
       `;
     }).join('');
