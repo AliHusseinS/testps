@@ -1236,12 +1236,13 @@ body[data-theme="dark"] .yc-share-pct {
     font-variant-numeric: tabular-nums;
   }
 
-  /* شريط الفلاتر والتحكم المؤسسي (بطاقة ناعمة بنمط Dribbble) */
+  /* شريط العنوان والفلاتر المؤسسي الموحّد */
   .anx-toolbar {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: space-between;
     background: var(--surface);
     padding: 16px 20px;
     border-radius: 14px;
@@ -1250,12 +1251,25 @@ body[data-theme="dark"] .yc-share-pct {
     margin-bottom: 18px;
   }
   body[data-theme="dark"] .anx-toolbar { box-shadow: none; }
+  .anx-toolbar-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .anx-toolbar-filters {
+    margin-right: auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
   .dashboard-filter-group {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    min-width: 170px;
-    flex: 0 1 215px;
+    min-width: 165px;
+    flex: 0 1 200px;
   }
   .dashboard-filter-group label {
     font-size: 11px;
@@ -3596,32 +3610,41 @@ body[data-theme="dark"] .yc-share-pct {
       <!-- القسم 0: لوحة الإحصائيات الأكاديمية (European University Institutional Style) -->
       <div id="mainSection_analytics" class="main-section" style="display:none">
 
-        <!-- 1. شريط التصفية والتحكم المؤسسي -->
+        <!-- 1. شريط العنوان والتصفية المؤسسي الموحّد -->
         <div class="anx-toolbar">
-          <div class="dashboard-filter-group" id="dbFilterCollegeGroup">
-            <label for="dbFilterCollege">الكلية</label>
-            <select id="dbFilterCollege" onchange="updateDeptFilterOptions(); applyDashboardFilters()">
-              <option value="ALL">جميع الكليات والمؤسسات</option>
-            </select>
+          <div class="anx-toolbar-head">
+            <div class="wph-icon" id="anxHeaderIcon">
+              <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bar-chart-3"></use></svg>
+            </div>
+            <div>
+              <div class="wph-title" id="anxHeaderTitle">إحصائيات الكلية</div>
+              <div class="wph-desc" id="anxHeaderDesc">التقرير الإحصائي الدوري لأعداد الخريجين، التوزيع الديموغرافي، ومؤشرات التحصيل العلمي</div>
+            </div>
           </div>
-          <div class="dashboard-filter-group">
-            <label for="dbFilterYear">السنة الدراسية</label>
-            <select id="dbFilterYear" onchange="applyDashboardFilters()">
-              <option value="ALL">جميع السنوات الدراسية</option>
-            </select>
-          </div>
-          <div class="dashboard-filter-group">
-            <label for="dbFilterDept">القسم العلمي / الفرع</label>
-            <select id="dbFilterDept" onchange="applyDashboardFilters()">
-              <option value="ALL">جميع الأقسام</option>
-            </select>
-          </div>
-          <div class="anx-toolbar-actions">
+          <div class="anx-toolbar-filters">
+            <div class="dashboard-filter-group" id="dbFilterCollegeGroup">
+              <label for="dbFilterCollege">الكلية</label>
+              <select id="dbFilterCollege" onchange="updateDeptFilterOptions(); applyDashboardFilters()">
+                <option value="ALL">جميع الكليات والمؤسسات</option>
+              </select>
+            </div>
+            <div class="dashboard-filter-group">
+              <label for="dbFilterYear">السنة الدراسية</label>
+              <select id="dbFilterYear" onchange="applyDashboardFilters()">
+                <option value="ALL">جميع السنوات الدراسية</option>
+              </select>
+            </div>
+            <div class="dashboard-filter-group">
+              <label for="dbFilterDept">القسم العلمي / الفرع</label>
+              <select id="dbFilterDept" onchange="applyDashboardFilters()">
+                <option value="ALL">جميع الأقسام</option>
+              </select>
+            </div>
             <button type="button" class="eu-btn eu-btn-subtle anx-reset-btn" id="dbResetFiltersBtn" onclick="resetDashboardFilters()">
               <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"></use></svg>
               إعادة الضبط
             </button>
-            <button type="button" class="eu-btn" onclick="loadGlobalAnalytics(true)" id="dbRefreshBtn">
+            <button type="button" class="eu-btn" onclick="loadGlobalAnalytics(true)" id="dbRefreshBtn" style="display:none" aria-hidden="true" tabindex="-1">
               <span id="dbRefreshSpinner" style="display:none; align-items:center;">
                 <svg class="ic ic-spin" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-loader-2"></use></svg>
               </span>
@@ -3629,10 +3652,6 @@ body[data-theme="dark"] .yc-share-pct {
                 <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-refresh-cw"></use></svg>
               </span>
               تحديث البيانات
-            </button>
-            <button type="button" class="eu-btn eu-btn-primary" onclick="exportDashboardReport()">
-              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-printer"></use></svg>
-              طباعة التقرير الرسمي
             </button>
           </div>
         </div>
@@ -4952,6 +4971,7 @@ function closeLogoutModal() {
 }
 
 function confirmLogout() {
+  stopAnalyticsAutoRefresh();
   closeLogoutModal();
   // إخبار السيرفر بتسجيل الخروج (لتسجيل العملية في الـ Logs)
   callServer('logout').catch(function(){}); // لا تنتظر النتيجة
@@ -6917,10 +6937,16 @@ function switchMainTab(tabName) {
     activeSec.style.display = 'block';
   }
 
-  // تحديث ترويسة الصفحة النشطة
+  // تحديث ترويسة الصفحة النشطة (مخفية في تبويب الإحصائيات لأنها مدمجة داخل شريط الفلاتر العلوي)
+  const workspaceHeader = document.getElementById('workspacePageHeader');
+  if (workspaceHeader) {
+    workspaceHeader.style.display = (tabName === 'analytics') ? 'none' : 'flex';
+  }
+
   const meta = WORKSPACE_TAB_META[tabName];
   if (meta) {
     const role = sessionStorage.getItem('xlRole') || 'editor';
+    const resolvedTitle = (tabName === 'analytics' && role === 'admin' && meta.adminTitle) ? meta.adminTitle : meta.title;
     const wphIcon = document.getElementById('wphIcon');
     const wphTitle = document.getElementById('wphTitle');
     const wphDesc = document.getElementById('wphDesc');
@@ -6928,10 +6954,16 @@ function switchMainTab(tabName) {
       wphIcon.innerHTML = meta.iconName ? ic(meta.iconName, 18) : '';
       wphIcon.style.display = meta.iconName ? '' : 'none';
     }
-    if (wphTitle) wphTitle.textContent = (tabName === 'analytics' && role === 'admin' && meta.adminTitle) ? meta.adminTitle : meta.title;
+    if (wphTitle) wphTitle.textContent = resolvedTitle;
     if (wphDesc) {
       wphDesc.textContent = meta.desc || '';
       wphDesc.style.display = meta.desc ? '' : 'none';
+    }
+    if (tabName === 'analytics') {
+      const anxTitle = document.getElementById('anxHeaderTitle');
+      const anxDesc = document.getElementById('anxHeaderDesc');
+      if (anxTitle) anxTitle.textContent = resolvedTitle;
+      if (anxDesc) anxDesc.textContent = meta.desc || '';
     }
   }
 
@@ -6944,17 +6976,21 @@ function switchMainTab(tabName) {
 
   if (tabName === 'analytics') {
     loadGlobalAnalytics();
-  } else if (tabName === 'lookup') {
-    const foot = document.getElementById('settingsFoot');
-    if (foot) foot.textContent = '';
-  } else if (tabName === 'college') {
-    loadCollegeSettings();
-  } else if (tabName === 'colleges_list') {
-    loadCollegesList();
-  } else if (tabName === 'users_list') {
-    loadUsersList();
-  } else if (tabName === 'provision') {
-    document.getElementById('settingsFoot').textContent = 'جاهز لتجهيز منظومة متكاملة';
+    startAnalyticsAutoRefresh();
+  } else {
+    stopAnalyticsAutoRefresh();
+    if (tabName === 'lookup') {
+      const foot = document.getElementById('settingsFoot');
+      if (foot) foot.textContent = '';
+    } else if (tabName === 'college') {
+      loadCollegeSettings();
+    } else if (tabName === 'colleges_list') {
+      loadCollegesList();
+    } else if (tabName === 'users_list') {
+      loadUsersList();
+    } else if (tabName === 'provision') {
+      document.getElementById('settingsFoot').textContent = 'جاهز لتجهيز منظومة متكاملة';
+    }
   }
 }
 
@@ -7506,7 +7542,32 @@ function getEuChartPalette() {
   };
 }
 
-function loadGlobalAnalytics(refresh) {
+let _analyticsAutoRefreshTimer = null;
+let _analyticsInFlight = false;
+
+function startAnalyticsAutoRefresh() {
+  stopAnalyticsAutoRefresh();
+  _analyticsAutoRefreshTimer = setInterval(() => {
+    if (document.hidden) return;
+    if (!getToken()) { stopAnalyticsAutoRefresh(); return; }
+    const sec = document.getElementById('mainSection_analytics');
+    if (!sec || sec.style.display === 'none') return;
+    if (_analyticsInFlight) return;
+    loadGlobalAnalytics(true, true);
+  }, 60000);
+}
+
+function stopAnalyticsAutoRefresh() {
+  if (_analyticsAutoRefreshTimer) {
+    clearInterval(_analyticsAutoRefreshTimer);
+    _analyticsAutoRefreshTimer = null;
+  }
+}
+
+function loadGlobalAnalytics(refresh, silent) {
+  if (_analyticsInFlight) return;
+  _analyticsInFlight = true;
+
   const refreshBtn = document.getElementById('dbRefreshBtn');
   const spinner = document.getElementById('dbRefreshSpinner');
   const icon = document.getElementById('dbRefreshIcon');
@@ -7515,12 +7576,14 @@ function loadGlobalAnalytics(refresh) {
   if (spinner) spinner.style.display = 'inline-flex';
   if (icon) icon.style.display = 'none';
 
-  document.getElementById('settingsFoot').textContent = 'جارِ تحميل وتحديث البيانات الإحصائية...';
+  if (!silent) {
+    document.getElementById('settingsFoot').textContent = 'جارِ تحميل وتحديث البيانات الإحصائية...';
+  }
 
   callServer('getGlobalAnalytics', { refresh: !!refresh })
     .then(res => {
       if (res.error) {
-        showToast('تعذّر تحميل الإحصائيات: ' + res.error, 'error');
+        if (!silent) showToast('تعذّر تحميل الإحصائيات: ' + res.error, 'error');
         document.getElementById('settingsFoot').textContent = 'تعذّر تحميل الإحصائيات';
         return;
       }
@@ -7530,15 +7593,16 @@ function loadGlobalAnalytics(refresh) {
       applyDashboardFilters();
 
       document.getElementById('settingsFoot').textContent = 'الإحصائيات محدثة';
-      if (refresh) {
+      if (refresh && !silent) {
         showToast('الإحصائيات محدثة', 'success');
       }
     })
     .catch(err => {
-      showToast('خطأ في الاتصال بالخادم: ' + (err.message || err), 'error');
+      if (!silent) showToast('خطأ في الاتصال بالخادم: ' + (err.message || err), 'error');
       document.getElementById('settingsFoot').textContent = 'خطأ في الاتصال';
     })
     .finally(() => {
+      _analyticsInFlight = false;
       if (refreshBtn) refreshBtn.disabled = false;
       if (spinner) spinner.style.display = 'none';
       if (icon) icon.style.display = 'inline-flex';
