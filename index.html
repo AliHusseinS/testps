@@ -3235,11 +3235,7 @@ body[data-theme="dark"] .yc-share-pct {
   <aside class="app-sidebar" id="mainTabsContainer" style="display:none">
     <div class="sidebar-head">
       <div class="sidebar-brand-text">
-        <span class="sidebar-brand-title">لوحة التنقل الرئيسية</span>
-        <span class="sidebar-cloud-pill">
-          <span class="sidebar-cloud-dot"></span>
-          Cloudflare D1 متصل
-        </span>
+        <span class="sidebar-brand-title">الرئيسية</span>
       </div>
       <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" title="طي / توسيع القائمة الجانبية"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-panel-right-close"></use></svg></button>
     </div>
@@ -3251,9 +3247,9 @@ body[data-theme="dark"] .yc-share-pct {
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bar-chart-3"></use></svg></span>
         <span class="nav-label">الإحصائيات العامة</span>
       </button>
-      <button onclick="switchMainTab('lookup')" id="mainTabBtn_lookup" style="display:none" title="استعلام الطلاب والسنوات">
+      <button onclick="switchMainTab('lookup')" id="mainTabBtn_lookup" style="display:none" title="إصدار تأييد تخرج">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-graduation-cap"></use></svg></span>
-        <span class="nav-label">استعلام الطلاب والسنوات</span>
+        <span class="nav-label">إصدار تأييد تخرج</span>
       </button>
       <button onclick="switchMainTab('honor_roll')" id="mainTabBtn_honor_roll" style="display:none" title="الطلبة الأوائل على الأقسام / الفروع">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-award"></use></svg></span>
@@ -3263,16 +3259,13 @@ body[data-theme="dark"] .yc-share-pct {
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-database"></use></svg></span>
         <span class="nav-label">قاعدة بيانات الطلاب</span>
       </button>
-
-      <!-- المجموعة 2: العمليات والأرشفة -->
-      <div class="sidebar-section-label" id="navGroupToolsLabel" style="display:none">العمليات والأرشفة</div>
-      <button id="importYearBtn" onclick="closeMobileSidebar(); openImportModal()" title="استيراد سنة دراسية جديدة" style="display:none">
+      <button id="importYearBtn" onclick="closeMobileSidebar(); openImportModal()" title="رفع سنة دراسية جديدة" style="display:none">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg></span>
-        <span class="nav-label">استيراد سنة</span>
+        <span class="nav-label">رفع سنة دراسية جديدة</span>
       </button>
-      <button id="logsBtn" onclick="closeMobileSidebar(); openLogsModal()" title="سجل العمليات" style="display:none">
+      <button id="logsBtn" onclick="closeMobileSidebar(); openLogsModal()" title="السجل" style="display:none">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-clipboard-list"></use></svg></span>
-        <span class="nav-label">سجل العمليات</span>
+        <span class="nav-label">السجل</span>
       </button>
 
       <!-- المجموعة 3: الإدارة والإعدادات -->
