@@ -1232,7 +1232,8 @@ body[data-theme="dark"] .yc-share-pct {
    * تصميم لوحة الإحصائيات الأكاديمية (European Institutional Factbook Style)
    * هادئ، معماري، خالٍ من التوهجات والألوان الصارخة، مستوحى من بوابات الجامعات الأوروبية
    * ============================================================ */
-  #mainSection_analytics {
+  #mainSection_analytics,
+  #mainSection_honor_roll {
     font-variant-numeric: tabular-nums;
   }
 
@@ -3164,6 +3165,10 @@ body[data-theme="dark"] .yc-share-pct {
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-graduation-cap"></use></svg></span>
         <span class="nav-label">استعلام الطلاب والسنوات</span>
       </button>
+      <button onclick="switchMainTab('honor_roll')" id="mainTabBtn_honor_roll" style="display:none" title="الطلبة الأوائل على الأقسام / الفروع">
+        <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-award"></use></svg></span>
+        <span class="nav-label">الطلبة الأوائل</span>
+      </button>
       <button id="dbBtn" onclick="closeMobileSidebar(); openDatabaseModal()" title="قاعدة بيانات الطلاب" style="display:none">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-database"></use></svg></span>
         <span class="nav-label">قاعدة بيانات الطلاب</span>
@@ -3837,71 +3842,7 @@ body[data-theme="dark"] .yc-share-pct {
           </article>
         </div>
 
-        <!-- 4. الطلبة الأوائل على الأقسام / الفروع -->
-        <section class="eu-panel" id="honorRollSection" style="margin-bottom: 18px;">
-          <div class="eu-panel-head" style="margin-bottom: 12px;">
-            <div>
-              <h3 class="eu-panel-title" style="display:flex; align-items:center; gap:7px">
-                <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><use href="#ic-award"></use></svg>
-                الطلبة الأوائل على الأقسام / الفروع
-              </h3>
-            </div>
-          </div>
-
-          <div class="honor-toolbar">
-            <div class="honor-toolbar-right">
-              <div class="eu-underline-tabs" id="honorViewSwitch">
-                <button type="button" class="eu-utab active" id="honorView_cards" onclick="setHonorView('cards')">بطاقات الأقسام والدفعات</button>
-                <button type="button" class="eu-utab" id="honorView_table" onclick="setHonorView('table')">جدول الأوائل الموحّد</button>
-              </div>
-              <div class="eu-table-search">
-                <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
-                <input type="text" id="honorSearchInput" placeholder="بحث باسم الطالب أو القسم أو السنة..." oninput="renderHonorRoll()">
-              </div>
-            </div>
-            <div class="honor-toolbar-left">
-              <button type="button" class="eu-btn" style="height:34px; font-size:12px" onclick="exportHonorRollCSV()" title="تصدير قائمة الأوائل إلى Excel">
-                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-spreadsheet"></use></svg>
-                تصدير Excel
-              </button>
-              <button type="button" class="eu-btn eu-btn-primary" style="height:34px; font-size:12px" onclick="printHonorRollReport()" title="طباعة قائمة الأوائل الرسمية">
-                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-printer"></use></svg>
-                طباعة قائمة الأوائل
-              </button>
-            </div>
-          </div>
-
-          <!-- العرض 1: بطاقات الأوائل لكل قسم وسنة -->
-          <div id="honorCardsWrap">
-            <div class="honor-cards-grid" id="honorCardsGrid"></div>
-            <div class="honor-more-wrap" id="honorMoreWrap" style="display:none">
-              <button type="button" class="eu-btn" id="honorMoreBtn" onclick="toggleHonorShowAll()">عرض جميع الدفعات</button>
-            </div>
-          </div>
-
-          <!-- العرض 2: جدول الأوائل الموحّد -->
-          <div id="honorTableWrap" style="display:none; overflow-x:auto">
-            <table class="eu-stat-table">
-              <thead>
-                <tr>
-                  <th>الترتيب</th>
-                  <th>السنة الدراسية</th>
-                  <th class="col-right" id="honorThCollege" style="display:none">الكلية</th>
-                  <th class="col-right">القسم / الفرع</th>
-                  <th class="col-right">الاسم الرباعي</th>
-                  <th>المعدل التراكمي</th>
-                  <th>التقدير</th>
-                  <th>الدور</th>
-                  <th>الجنس</th>
-                  <th id="honorThAction">الملف</th>
-                </tr>
-              </thead>
-              <tbody id="honorTableTbody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 6. الجداول الإحصائية التفصيلية (Booktabs Institutional Ledger) -->
+        <!-- 4. الجداول الإحصائية التفصيلية (Booktabs Institutional Ledger) -->
         <section class="eu-panel">
           <div class="eu-table-toolbar">
             <div>
@@ -3970,6 +3911,94 @@ body[data-theme="dark"] .yc-share-pct {
                 <tfoot id="dbTableYearsTfoot"></tfoot>
               </table>
             </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- صفحة مستقلة: الطلبة الأوائل على الأقسام / الفروع -->
+      <div id="mainSection_honor_roll" class="main-section" style="display:none">
+        <div class="anx-toolbar">
+          <div class="anx-toolbar-head">
+            <div class="wph-icon">
+              <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-award"></use></svg>
+            </div>
+            <div>
+              <div class="wph-title">الطلبة الأوائل على الأقسام / الفروع</div>
+            </div>
+          </div>
+          <div class="anx-toolbar-filters">
+            <div class="dashboard-filter-group" id="honorFilterCollegeGroup" style="display:none">
+              <label for="honorFilterCollege">الكلية</label>
+              <select id="honorFilterCollege" onchange="updateHonorDeptOptions(); renderHonorRoll()">
+                <option value="ALL">جميع الكليات والمؤسسات</option>
+              </select>
+            </div>
+            <div class="dashboard-filter-group">
+              <label for="honorFilterYear">السنة الدراسية</label>
+              <select id="honorFilterYear" onchange="renderHonorRoll()">
+                <option value="ALL">جميع السنوات الدراسية</option>
+              </select>
+            </div>
+            <div class="dashboard-filter-group">
+              <label for="honorFilterDept">القسم العلمي / الفرع</label>
+              <select id="honorFilterDept" onchange="renderHonorRoll()">
+                <option value="ALL">جميع الأقسام</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <section class="eu-panel" id="honorRollSection" style="margin-bottom: 18px;">
+          <div class="honor-toolbar">
+            <div class="honor-toolbar-right">
+              <div class="eu-underline-tabs" id="honorViewSwitch">
+                <button type="button" class="eu-utab active" id="honorView_cards" onclick="setHonorView('cards')">بطاقات الأقسام والدفعات</button>
+                <button type="button" class="eu-utab" id="honorView_table" onclick="setHonorView('table')">جدول الأوائل الموحّد</button>
+              </div>
+              <div class="eu-table-search">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
+                <input type="text" id="honorSearchInput" placeholder="بحث باسم الطالب أو القسم أو السنة..." oninput="renderHonorRoll()">
+              </div>
+            </div>
+            <div class="honor-toolbar-left">
+              <button type="button" class="eu-btn" style="height:34px; font-size:12px" onclick="exportHonorRollCSV()" title="تصدير قائمة الأوائل إلى Excel">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-spreadsheet"></use></svg>
+                تصدير Excel
+              </button>
+              <button type="button" class="eu-btn eu-btn-primary" style="height:34px; font-size:12px" onclick="printHonorRollReport()" title="طباعة قائمة الأوائل الرسمية">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-printer"></use></svg>
+                طباعة قائمة الأوائل
+              </button>
+            </div>
+          </div>
+
+          <!-- العرض 1: بطاقات الأوائل لكل قسم وسنة -->
+          <div id="honorCardsWrap">
+            <div class="honor-cards-grid" id="honorCardsGrid"></div>
+            <div class="honor-more-wrap" id="honorMoreWrap" style="display:none">
+              <button type="button" class="eu-btn" id="honorMoreBtn" onclick="toggleHonorShowAll()">عرض جميع الدفعات</button>
+            </div>
+          </div>
+
+          <!-- العرض 2: جدول الأوائل الموحّد -->
+          <div id="honorTableWrap" style="display:none; overflow-x:auto">
+            <table class="eu-stat-table">
+              <thead>
+                <tr>
+                  <th>الترتيب</th>
+                  <th>السنة الدراسية</th>
+                  <th class="col-right" id="honorThCollege" style="display:none">الكلية</th>
+                  <th class="col-right">القسم / الفرع</th>
+                  <th class="col-right">الاسم الرباعي</th>
+                  <th>المعدل التراكمي</th>
+                  <th>التقدير</th>
+                  <th>الدور</th>
+                  <th>الجنس</th>
+                  <th id="honorThAction">الملف</th>
+                </tr>
+              </thead>
+              <tbody id="honorTableTbody"></tbody>
+            </table>
           </div>
         </section>
       </div>
@@ -6769,6 +6798,11 @@ const WORKSPACE_TAB_META = {
     title: 'إصدار تأييد تخرج',
     desc: ''
   },
+  honor_roll: {
+    iconName: 'award',
+    title: 'الطلبة الأوائل على الأقسام / الفروع',
+    desc: ''
+  },
   college: {
     iconName: 'building-2',
     title: 'إعدادات الكلية',
@@ -6792,7 +6826,7 @@ const WORKSPACE_TAB_META = {
 };
 
 function initMainNavigation(role) {
-  const tabIds = ['analytics', 'lookup', 'college', 'colleges_list', 'users_list', 'provision'];
+  const tabIds = ['analytics', 'lookup', 'honor_roll', 'college', 'colleges_list', 'users_list', 'provision'];
   tabIds.forEach(id => {
     const btn = document.getElementById('mainTabBtn_' + id);
     if (btn) btn.style.display = 'none';
@@ -6852,8 +6886,10 @@ function initMainNavigation(role) {
       setTabLabel(tabAnalyticsBtn, 'إحصائيات الكلية');
     }
     const lookupBtn = document.getElementById('mainTabBtn_lookup');
+    const honorBtn = document.getElementById('mainTabBtn_honor_roll');
     const collegeBtn = document.getElementById('mainTabBtn_college');
     if (lookupBtn) lookupBtn.style.display = 'flex';
+    if (honorBtn) honorBtn.style.display = 'flex';
     if (collegeBtn) collegeBtn.style.display = 'flex';
     if (!workspaceVisible) {
       switchMainTab('lookup');
@@ -6870,13 +6906,15 @@ function initMainNavigation(role) {
     if (adminLabel) adminLabel.style.display = 'none';
     if (mobileBtn) mobileBtn.style.display = '';
     const lookupBtn = document.getElementById('mainTabBtn_lookup');
+    const honorBtn = document.getElementById('mainTabBtn_honor_roll');
     if (lookupBtn) lookupBtn.style.display = 'flex';
+    if (honorBtn) honorBtn.style.display = 'flex';
     switchMainTab('lookup');
   }
 }
 
 function switchMainTab(tabName) {
-  const tabIds = ['analytics', 'lookup', 'college', 'colleges_list', 'users_list', 'provision'];
+  const tabIds = ['analytics', 'lookup', 'honor_roll', 'college', 'colleges_list', 'users_list', 'provision'];
   tabIds.forEach(id => {
     const btn = document.getElementById('mainTabBtn_' + id);
     if (btn) btn.classList.remove('active');
@@ -6893,10 +6931,10 @@ function switchMainTab(tabName) {
     activeSec.style.display = 'block';
   }
 
-  // تحديث ترويسة الصفحة النشطة (مخفية في تبويب الإحصائيات لأنها مدمجة داخل شريط الفلاتر العلوي)
+  // تحديث ترويسة الصفحة النشطة (مخفية في الإحصائيات والطلبة الأوائل لأنها مدمجة داخل شريط الفلاتر العلوي)
   const workspaceHeader = document.getElementById('workspacePageHeader');
   if (workspaceHeader) {
-    workspaceHeader.style.display = (tabName === 'analytics') ? 'none' : 'flex';
+    workspaceHeader.style.display = (tabName === 'analytics' || tabName === 'honor_roll') ? 'none' : 'flex';
   }
 
   const meta = WORKSPACE_TAB_META[tabName];
@@ -6938,6 +6976,8 @@ function switchMainTab(tabName) {
     if (tabName === 'lookup') {
       const foot = document.getElementById('settingsFoot');
       if (foot) foot.textContent = '';
+    } else if (tabName === 'honor_roll') {
+      openHonorRollPage();
     } else if (tabName === 'college') {
       loadCollegeSettings();
     } else if (tabName === 'colleges_list') {
@@ -7546,6 +7586,7 @@ function loadGlobalAnalytics(refresh, silent) {
 
       _dashboardData = res;
       populateDashboardFilters(res);
+      populateHonorFilters();
       applyDashboardFilters();
 
       document.getElementById('settingsFoot').textContent = 'الإحصائيات محدثة';
@@ -8460,15 +8501,153 @@ function toggleHonorShowAll() {
   renderHonorRoll();
 }
 
+function buildLocalTopGraduates() {
+  if (!Array.isArray(_allStudents) || _allStudents.length === 0) return [];
+  const collegeName = sessionStorage.getItem('xlCollegeName') || 'الكلية';
+  const cohorts = new Map();
+  _allStudents.forEach(s => {
+    const year = String(s._yearLabel || s['سنة التخرج'] || '').trim() || 'غير محدد';
+    const dept = String(s['القسم'] || '').trim() || 'غير محدد';
+    const fullName = String(s._name || s['الاسم الرباعي'] || '').trim();
+    const rawGpa = String(s['المعدل'] || '').replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/[%٪\s]/g, '').replace(',', '.');
+    const gpa = parseFloat(rawGpa);
+    const key = year + '||' + dept;
+    if (!cohorts.has(key)) cohorts.set(key, { year, dept, count: 0, sumGpa: 0, gpaCount: 0, list: [] });
+    const c = cohorts.get(key);
+    c.count++;
+    if (!isNaN(gpa) && gpa > 0 && gpa <= 100) {
+      c.sumGpa += gpa;
+      c.gpaCount++;
+      if (fullName) {
+        c.list.push({
+          fullName,
+          sheetName: s._sheet || '',
+          gpa: Number(gpa.toFixed(3)),
+          attempt: String(s['الدور'] || '').trim() || 'غير محدد',
+          gender: String(s['الجنس'] || '').trim() || 'غير محدد',
+          uniOrderNum: String(s['الامر الجامعي'] || s['الأمر الجامعي'] || '').trim(),
+          uniOrderDate: String(s['تاريخ الامر الجامعي'] || s['تاريخ الأمر الجامعي'] || '').trim()
+        });
+      }
+    }
+  });
+  const out = [];
+  cohorts.forEach(c => {
+    const cohortAvgGpa = c.gpaCount > 0 ? parseFloat((c.sumGpa / c.gpaCount).toFixed(2)) : 0;
+    c.list.sort((a, b) => b.gpa - a.gpa || a.fullName.localeCompare(b.fullName, 'ar'));
+    c.list.slice(0, 3).forEach((st, idx) => {
+      out.push({
+        ...st,
+        collegeName,
+        year: c.year,
+        dept: c.dept,
+        cohortSize: c.count,
+        cohortAvgGpa,
+        rankAll: idx + 1,
+        rankFirst: null
+      });
+    });
+  });
+  return out;
+}
+
+function getHonorSourceRows() {
+  if (_dashboardData && Array.isArray(_dashboardData.topGraduates)) {
+    return _dashboardData.topGraduates;
+  }
+  return buildLocalTopGraduates();
+}
+
+function populateHonorFilters() {
+  const source = getHonorSourceRows();
+  const role = sessionStorage.getItem('xlRole') || 'editor';
+  const clgGroup = document.getElementById('honorFilterCollegeGroup');
+  const clgSel = document.getElementById('honorFilterCollege');
+  const yearSel = document.getElementById('honorFilterYear');
+  if (!yearSel) return;
+
+  const prevClg = clgSel ? clgSel.value : 'ALL';
+  const prevYear = yearSel.value;
+
+  if (clgGroup && clgSel) {
+    if (role === 'superadmin') {
+      clgGroup.style.display = 'flex';
+      const colleges = Array.from(new Set(source.map(r => r.collegeName).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ar'));
+      clgSel.innerHTML = '<option value="ALL">جميع الكليات والمؤسسات</option>';
+      colleges.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        clgSel.appendChild(opt);
+      });
+      if (Array.from(clgSel.options).some(o => o.value === prevClg)) clgSel.value = prevClg;
+    } else {
+      clgGroup.style.display = 'none';
+      clgSel.value = 'ALL';
+    }
+  }
+
+  const years = Array.from(new Set(source.map(r => r.year).filter(Boolean))).sort().reverse();
+  yearSel.innerHTML = '<option value="ALL">جميع السنوات الدراسية</option>';
+  years.forEach(y => {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    yearSel.appendChild(opt);
+  });
+  if (Array.from(yearSel.options).some(o => o.value === prevYear)) yearSel.value = prevYear;
+
+  updateHonorDeptOptions();
+}
+
+function updateHonorDeptOptions() {
+  const source = getHonorSourceRows();
+  const clgVal = (document.getElementById('honorFilterCollege') || {}).value || 'ALL';
+  const deptSel = document.getElementById('honorFilterDept');
+  if (!deptSel) return;
+  const prevDept = deptSel.value;
+  const depts = Array.from(new Set(
+    source.filter(r => clgVal === 'ALL' || r.collegeName === clgVal).map(r => r.dept).filter(Boolean)
+  )).sort((a, b) => a.localeCompare(b, 'ar'));
+  deptSel.innerHTML = '<option value="ALL">جميع الأقسام</option>';
+  depts.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d;
+    opt.textContent = d;
+    deptSel.appendChild(opt);
+  });
+  if (Array.from(deptSel.options).some(o => o.value === prevDept)) deptSel.value = prevDept;
+}
+
+function openHonorRollPage() {
+  const role = sessionStorage.getItem('xlRole') || 'editor';
+  if (_dashboardData && Array.isArray(_dashboardData.topGraduates)) {
+    populateHonorFilters();
+    renderHonorRoll();
+    return;
+  }
+  if (role === 'admin' || role === 'superadmin') {
+    const gridEl = document.getElementById('honorCardsGrid');
+    if (gridEl) {
+      gridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted); font-size:13px">جارِ تحميل قائمة الطلبة الأوائل...</div>';
+    }
+    loadGlobalAnalytics(false, true);
+  } else {
+    populateHonorFilters();
+    renderHonorRoll();
+  }
+}
+
 function getFilteredHonorRows() {
-  if (!_dashboardData || !Array.isArray(_dashboardData.topGraduates)) return [];
-  const collegeVal = (document.getElementById('dbFilterCollege') || {}).value || 'ALL';
-  const yearVal = (document.getElementById('dbFilterYear') || {}).value || 'ALL';
-  const deptVal = (document.getElementById('dbFilterDept') || {}).value || 'ALL';
+  const source = getHonorSourceRows();
+  if (!source.length) return [];
+  const collegeVal = (document.getElementById('honorFilterCollege') || {}).value || 'ALL';
+  const yearVal = (document.getElementById('honorFilterYear') || {}).value || 'ALL';
+  const deptVal = (document.getElementById('honorFilterDept') || {}).value || 'ALL';
   const q = ((document.getElementById('honorSearchInput') || {}).value || '').trim().toLowerCase();
 
   const rows = [];
-  _dashboardData.topGraduates.forEach(item => {
+  source.forEach(item => {
     const rank = (_honorMode === 'first') ? item.rankFirst : item.rankAll;
     if (!rank || rank < 1 || rank > 3) return;
     if (collegeVal !== 'ALL' && item.collegeName !== collegeVal) return;
@@ -8555,7 +8734,7 @@ function renderHonorRoll() {
     gridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--text-muted); font-size:13px">لا توجد بيانات أوائل متاحة لخيارات التصفية المحددة</div>';
     if (moreWrap) moreWrap.style.display = 'none';
   } else {
-    const yearVal = (document.getElementById('dbFilterYear') || {}).value || 'ALL';
+    const yearVal = (document.getElementById('honorFilterYear') || {}).value || 'ALL';
     const q = ((document.getElementById('honorSearchInput') || {}).value || '').trim();
     const limit = (_honorShowAll || yearVal !== 'ALL' || q !== '') ? cohorts.length : 6;
     const visibleCohorts = cohorts.slice(0, limit);
@@ -8677,9 +8856,9 @@ function printHonorRollReport() {
     return;
   }
   const role = sessionStorage.getItem('xlRole') || 'editor';
-  const collegeFilter = (document.getElementById('dbFilterCollege') || {}).value || 'ALL';
-  const yearFilter = (document.getElementById('dbFilterYear') || {}).value || 'ALL';
-  const deptFilter = (document.getElementById('dbFilterDept') || {}).value || 'ALL';
+  const collegeFilter = (document.getElementById('honorFilterCollege') || {}).value || 'ALL';
+  const yearFilter = (document.getElementById('honorFilterYear') || {}).value || 'ALL';
+  const deptFilter = (document.getElementById('honorFilterDept') || {}).value || 'ALL';
   const collegeTitle = (role === 'admin')
     ? (sessionStorage.getItem('xlCollegeName') || 'الكلية')
     : (collegeFilter === 'ALL' ? 'جميع الكليات والمؤسسات' : collegeFilter);
