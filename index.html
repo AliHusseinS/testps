@@ -3799,22 +3799,14 @@ body[data-theme="dark"] .yc-share-pct {
           </article>
         </div>
 
-        <!-- 4. لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة) -->
+        <!-- 4. الطلبة الأوائل على الأقسام / الفروع -->
         <section class="eu-panel" id="honorRollSection" style="margin-bottom: 18px;">
           <div class="eu-panel-head" style="margin-bottom: 12px;">
             <div>
-              <span class="eu-figure-eyebrow">الشكل 03 · لوحة الشرف الأكاديمية وقانون الأوائل</span>
               <h3 class="eu-panel-title" style="display:flex; align-items:center; gap:7px">
                 <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><use href="#ic-award"></use></svg>
-                لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة)
+                الطلبة الأوائل على الأقسام / الفروع
               </h3>
-              <span class="eu-panel-sub" id="honorRollSubtitle">ترتيب الأوائل الثلاثة حسب المعدل التراكمي الدقيق لكل قسم وسنة دراسية</span>
-            </div>
-            <div class="honor-toolbar-left">
-              <div class="eu-underline-tabs" id="honorModeSwitch">
-                <button type="button" class="eu-utab active" id="honorMode_first" onclick="setHonorMode('first')">الدور الأول فقط</button>
-                <button type="button" class="eu-utab" id="honorMode_all" onclick="setHonorMode('all')">جميع الأدوار</button>
-              </div>
             </div>
           </div>
 
@@ -3839,10 +3831,6 @@ body[data-theme="dark"] .yc-share-pct {
                 طباعة قائمة الأوائل
               </button>
             </div>
-          </div>
-
-          <div class="honor-summary-strip" id="honorSummaryStrip">
-            <span>جارِ استخراج قائمة الأوائل الثلاثة...</span>
           </div>
 
           <!-- العرض 1: بطاقات الأوائل لكل قسم وسنة -->
@@ -8380,9 +8368,9 @@ function renderDeptRankingPanel(filtered, exportCounts) {
 }
 
 // ============================================================
-// لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة دراسية)
+// الطلبة الأوائل على الأقسام / الفروع (جميع الأدوار)
 // ============================================================
-let _honorMode = 'first';   // 'first' (الدور الأول فقط) | 'all' (جميع الأدوار)
+let _honorMode = 'all';     // جميع الأدوار بشكل مباشر
 let _honorView = 'cards';   // 'cards' | 'table'
 let _honorShowAll = false;
 let _lastHonorRows = [];
@@ -8494,8 +8482,6 @@ function openHonorStudentProfile(fullName, sheetName) {
 function renderHonorRoll() {
   const gridEl = document.getElementById('honorCardsGrid');
   const tbodyEl = document.getElementById('honorTableTbody');
-  const summaryEl = document.getElementById('honorSummaryStrip');
-  const subEl = document.getElementById('honorRollSubtitle');
   const moreWrap = document.getElementById('honorMoreWrap');
   const moreBtn = document.getElementById('honorMoreBtn');
   const thCollege = document.getElementById('honorThCollege');
@@ -8529,25 +8515,6 @@ function renderHonorRoll() {
     cohortMap.get(k).students.push(r);
   });
   const cohorts = Array.from(cohortMap.values());
-
-  // تحديث الشريط التلخيصي
-  const modeTxt = _honorMode === 'first' ? 'خريجو الدور الأول فقط (قانون الأوائل)' : 'جميع الأدوار (الأول والثاني)';
-  if (subEl) {
-    subEl.textContent = `${modeTxt} — ${rows.length.toLocaleString('en-US')} خريجاً ضمن ${cohorts.length.toLocaleString('en-US')} دفعة وقسم`;
-  }
-
-  if (summaryEl) {
-    if (rows.length === 0) {
-      summaryEl.innerHTML = '<span>لا توجد سجلات أوائل مطابقة لخيارات التصفية الحالية.</span>';
-    } else {
-      const topOverall = rows.reduce((best, cur) => (cur.gpa > best.gpa ? cur : best), rows[0]);
-      const excellentCount = rows.filter(r => r.gpa >= 80).length;
-      summaryEl.innerHTML = `
-        <span>أعلى معدل ضمن النطاق المحدد: <strong>${escapeHtml(topOverall.fullName)}</strong> (${formatExactGpa(topOverall.gpa)} · ${escapeHtml(topOverall.dept)} · ${escapeHtml(topOverall.year)})</span>
-        <span>بتقدير جيد جداً فأعلى (≥ 80%): <strong>${excellentCount.toLocaleString('en-US')}</strong> من أصل <strong>${rows.length.toLocaleString('en-US')}</strong></span>
-      `;
-    }
-  }
 
   // 1. بناء بطاقات الأقسام والدفعات
   if (cohorts.length === 0) {
