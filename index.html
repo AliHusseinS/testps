@@ -1628,7 +1628,7 @@ body[data-theme="dark"] .yc-share-pct {
   /* ===== الألواح التحليلية والأشكال البيانية (Academic Figure Panels) ===== */
   .eu-figures-grid {
     display: grid;
-    grid-template-columns: 1.55fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 18px;
   }
@@ -3753,7 +3753,7 @@ body[data-theme="dark"] .yc-share-pct {
           </div>
         </section>
 
-        <!-- 3. الصف الأول من الأشكال التحليلية (الشكل 01 + الشكل 02) -->
+        <!-- 3. الأشكال التحليلية (الشكل 01 + الشكل 02) -->
         <div class="eu-figures-grid">
           <!-- الشكل 01: توزيع الخريجين عبر السنوات / الأقسام / الكليات -->
           <article class="eu-panel">
@@ -3777,82 +3777,11 @@ body[data-theme="dark"] .yc-share-pct {
             </div>
           </article>
 
-          <!-- الشكل 02: البنية الديموغرافية وأدوار التخرج -->
+          <!-- الشكل 02: مسار المعدلات عبر السنوات -->
           <article class="eu-panel">
             <div class="eu-panel-head">
               <div>
-                <span class="eu-figure-eyebrow">الشكل 02 · التركيبة الإحصائية</span>
-                <h3 class="eu-panel-title">البنية الديموغرافية وأدوار التخرج</h3>
-                <span class="eu-panel-sub">النسب المئوية حسب الجنس ودور النجاح</span>
-              </div>
-            </div>
-            <div class="eu-demo-stack">
-              <!-- التوزيع حسب الجنس -->
-              <div class="eu-demo-block">
-                <div class="eu-donut-box">
-                  <canvas id="dbChartGender"></canvas>
-                  <div class="eu-donut-center">
-                    <strong id="genderCenterPct">—</strong>
-                    <span id="genderCenterLbl">—</span>
-                  </div>
-                </div>
-                <div class="eu-demo-details">
-                  <div class="eu-demo-heading">التوزيع حسب الجنس</div>
-                  <div class="eu-ratio-track">
-                    <div id="genderBarMale" style="background:#0284C7; width:50%; transition:width .35s"></div>
-                    <div id="genderBarFemale" style="background:#8B4A6B; width:50%; transition:width .35s"></div>
-                  </div>
-                  <div class="eu-legend-list">
-                    <div class="eu-legend-row">
-                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchMale" style="background:#0284C7"></span>ذكور</span>
-                      <span class="eu-legend-val" id="genderStatMale">0 (0%)</span>
-                    </div>
-                    <div class="eu-legend-row">
-                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchFemale" style="background:#8B4A6B"></span>إناث</span>
-                      <span class="eu-legend-val" id="genderStatFemale">0 (0%)</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- التوزيع حسب دور التخرج -->
-              <div class="eu-demo-block">
-                <div class="eu-donut-box">
-                  <canvas id="dbChartAttempt"></canvas>
-                  <div class="eu-donut-center">
-                    <strong id="attemptCenterPct">—</strong>
-                    <span id="attemptCenterLbl">—</span>
-                  </div>
-                </div>
-                <div class="eu-demo-details">
-                  <div class="eu-demo-heading">التوزيع حسب دور التخرج</div>
-                  <div class="eu-ratio-track">
-                    <div id="attemptBarFirst" style="background:#058B66; width:50%; transition:width .35s"></div>
-                    <div id="attemptBarSecond" style="background:#D97706; width:50%; transition:width .35s"></div>
-                  </div>
-                  <div class="eu-legend-list">
-                    <div class="eu-legend-row">
-                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchFirst" style="background:#058B66"></span>الدور الأول</span>
-                      <span class="eu-legend-val" id="attemptStatFirst">0 (0%)</span>
-                    </div>
-                    <div class="eu-legend-row">
-                      <span class="eu-legend-key"><span class="eu-swatch" id="swatchSecond" style="background:#D97706"></span>الدور الثاني</span>
-                      <span class="eu-legend-val" id="attemptStatSecond">0 (0%)</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- 4. الصف الثاني: مسار التحصيل العلمي + التوزيع النسبي للأقسام والوثائق -->
-        <div class="eu-secondary-grid">
-          <!-- الشكل 03: مسار المعدلات عبر السنوات -->
-          <article class="eu-panel">
-            <div class="eu-panel-head">
-              <div>
-                <span class="eu-figure-eyebrow">الشكل 03 · مؤشر التحصيل العلمي</span>
+                <span class="eu-figure-eyebrow">الشكل 02 · مؤشر التحصيل العلمي</span>
                 <h3 class="eu-panel-title">المسار الزمني لمتوسط المعدلات</h3>
                 <span class="eu-panel-sub">متوسط المعدل التراكمي للخريجين عبر السنوات الأكاديمية</span>
               </div>
@@ -3864,35 +3793,17 @@ body[data-theme="dark"] .yc-share-pct {
                 <span class="eu-inline-metric-item">أحدث دفعة <strong id="gpaBadgeLatest">—</strong></span>
               </div>
             </div>
-            <div class="dashboard-chart-container" style="height: 235px;">
+            <div class="dashboard-chart-container">
               <canvas id="dbChartGpaTrend"></canvas>
             </div>
           </article>
-
-          <!-- الشكل 04: التوزيع النسبي للأقسام وإصدارات الوثائق -->
-          <article class="eu-panel">
-            <div class="eu-panel-head">
-              <div>
-                <span class="eu-figure-eyebrow">الشكل 04 · التوزيع حسب التخصص</span>
-                <h3 class="eu-panel-title">الحصة النسبية للأقسام والوثائق</h3>
-                <span class="eu-panel-sub">مقارنة أعداد الخريجين ومتوسط المعدل لكل قسم علمي</span>
-              </div>
-            </div>
-            <div id="anxDeptRankingList" class="eu-rank-list"></div>
-            <hr class="eu-sub-divider">
-            <div class="eu-sub-heading">
-              <span>توزيع وثائق وتأييدات التخرج الصادرة</span>
-              <span id="anxExportShareTotal" style="font-weight:700; color:var(--text-muted)">0 وثيقة</span>
-            </div>
-            <div id="anxExportShareList"></div>
-          </article>
         </div>
 
-        <!-- 5. لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة) -->
+        <!-- 4. لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة) -->
         <section class="eu-panel" id="honorRollSection" style="margin-bottom: 18px;">
           <div class="eu-panel-head" style="margin-bottom: 12px;">
             <div>
-              <span class="eu-figure-eyebrow">الشكل 05 · لوحة الشرف الأكاديمية وقانون الأوائل</span>
+              <span class="eu-figure-eyebrow">الشكل 03 · لوحة الشرف الأكاديمية وقانون الأوائل</span>
               <h3 class="eu-panel-title" style="display:flex; align-items:center; gap:7px">
                 <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><use href="#ic-award"></use></svg>
                 لوحة الأوائل والمتفوقين (أعلى 3 خريجين لكل قسم وسنة)
@@ -7991,12 +7902,9 @@ function applyDashboardFilters() {
   if (expS) expS.textContent = exportCounts.service.toLocaleString('en-US');
   if (expP) expP.textContent = exportCounts.postgrad.toLocaleString('en-US');
 
-  // رسم المخططات والألواح الإحصائية ولوحة الأوائل
+  // رسم المخططات ولوحة الأوائل والجداول
   renderMainChart(filtered, collegeVal);
-  renderGenderChart(totalMale, totalFemale);
-  renderAttemptChart(totalFirst, totalSecond);
   renderGpaTrendChart(filtered, avgGpaValue);
-  renderDeptRankingPanel(filtered, exportCounts);
   renderHonorRoll();
   renderDashboardTables(filtered);
 }
