@@ -3819,20 +3819,16 @@ body[data-theme="dark"] .yc-share-pct {
             <div class="eu-panel-foot" id="anxMainChartFoot" style="display:none"></div>
           </article>
 
-          <!-- الشكل 02: مسار المعدلات عبر السنوات -->
+          <!-- المعدل التراكمي للخريجين -->
           <article class="eu-panel">
-            <div class="eu-panel-head">
+            <div class="eu-panel-head" style="min-height: 36px; align-items: center;">
               <div>
-                <span class="eu-figure-eyebrow">الشكل 02 · مؤشر التحصيل العلمي</span>
-                <h3 class="eu-panel-title">المسار الزمني لمتوسط المعدلات</h3>
-                <span class="eu-panel-sub">متوسط المعدل التراكمي للخريجين عبر السنوات الأكاديمية</span>
+                <h3 class="eu-panel-title">المعدل التراكمي للخريجين</h3>
               </div>
-              <div class="eu-inline-metrics">
-                <span class="eu-inline-metric-item">المتوسط العام <strong id="gpaBadgeAvg">—</strong></span>
-                <span class="eu-unit-sep">|</span>
-                <span class="eu-inline-metric-item">أعلى دفعة <strong id="gpaBadgePeak">—</strong></span>
-                <span class="eu-unit-sep">|</span>
-                <span class="eu-inline-metric-item">أحدث دفعة <strong id="gpaBadgeLatest">—</strong></span>
+              <div class="eu-inline-metrics" style="display:none" aria-hidden="true">
+                <span id="gpaBadgeAvg">—</span>
+                <span id="gpaBadgePeak">—</span>
+                <span id="gpaBadgeLatest">—</span>
               </div>
             </div>
             <div class="dashboard-chart-container">
