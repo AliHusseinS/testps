@@ -1027,39 +1027,40 @@ body[data-theme="dark"] .yc-share-pct {
 .big-modal-body::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 .big-modal-body::-webkit-scrollbar-corner { background: var(--surface-alt); }
 
-#ysmTable { width: 100%; border-collapse: separate; border-spacing: 0; direction: rtl; min-width: max-content; }
-#ysmTable thead { background: var(--table-hdr-bg-start); position: sticky; top: 0; z-index: 5; }
-#ysmTable thead th {
+#ysmTable, #dbTable { width: 100%; border-collapse: separate; border-spacing: 0; direction: rtl; min-width: max-content; }
+#ysmTable thead, #dbTable thead { background: var(--table-hdr-bg-start); position: sticky; top: 0; z-index: 5; }
+#ysmTable thead th, #dbTable thead th {
   padding: 12px 14px; font-size: 12px; font-weight: 700;
   color: var(--table-hdr-text); text-align: center;
   border-bottom: 1px solid var(--border);
   white-space: nowrap; min-width: 110px;
 }
-#ysmTable thead th.col-seq { min-width: 50px; width: 50px; position: sticky; right: 0; background: var(--table-hdr-bg-start); z-index: 6; }
-#ysmTable thead th.col-name { min-width: 240px; text-align: right; }
-#ysmTable thead th.col-actions { min-width: 100px; width: 100px; position: sticky; left: 0; background: var(--table-hdr-bg-start); z-index: 6; }
+#ysmTable thead th.col-seq, #dbTable thead th.col-seq { min-width: 50px; width: 50px; position: sticky; right: 0; background: var(--table-hdr-bg-start); z-index: 6; }
+#ysmTable thead th.col-name, #dbTable thead th.col-name { min-width: 240px; text-align: right; }
+#ysmTable thead th.col-actions, #dbTable thead th.col-actions { min-width: 100px; width: 100px; position: sticky; left: 0; background: var(--table-hdr-bg-start); z-index: 6; }
 
-#ysmTable tbody tr { transition: background .15s; }
-#ysmTable tbody tr:hover { background: var(--surface-alt); }
-#ysmTable tbody tr:hover td.col-seq, #ysmTable tbody tr:hover td.col-actions { background: var(--surface-alt) !important; }
-#ysmTable tbody td {
+#ysmTable tbody tr, #dbTable tbody tr { transition: background .15s; }
+#ysmTable tbody tr:hover, #dbTable tbody tr:hover { background: var(--surface-alt); }
+#ysmTable tbody tr:hover td.col-seq, #ysmTable tbody tr:hover td.col-actions,
+#dbTable tbody tr:hover td.col-seq, #dbTable tbody tr:hover td.col-actions { background: var(--surface-alt) !important; }
+#ysmTable tbody td, #dbTable tbody td {
   padding: 11px 14px; font-size: 13px; color: var(--text-main);
   border-bottom: 1px solid var(--border);
   white-space: nowrap; text-align: center;
 }
 
 /* العمود الأول (التسلسل) */
-#ysmTable tbody td.col-seq {
+#ysmTable tbody td.col-seq, #dbTable tbody td.col-seq {
   font-family: monospace; color: var(--text-sub); font-weight: 700;
   background: var(--table-seq-bg); position: sticky; right: 0; z-index: 4;
   border-left: 2px solid var(--border); width: 50px; min-width: 50px;
 }
 
 /* عمود الاسم (نص أكبر، محاذاة لليمين) */
-#ysmTable tbody td.col-name { font-weight: 700; text-align: right; color: var(--primary-dark); font-size: 13.5px; }
+#ysmTable tbody td.col-name, #dbTable tbody td.col-name { font-weight: 700; text-align: right; color: var(--primary-dark); font-size: 13.5px; }
 
 /* عمود الإجراءات (sticky يساراً) */
-#ysmTable tbody td.col-actions {
+#ysmTable tbody td.col-actions, #dbTable tbody td.col-actions {
   background: var(--table-sticky-actions-bg); position: sticky; left: 0; z-index: 4;
   border-right: 2px solid var(--border);
 }
@@ -1133,6 +1134,116 @@ body[data-theme="dark"] .yc-share-pct {
   text-align: center; flex-shrink: 0;
 }
 
+/* ===== صفحات العمل المدمجة (قاعدة بيانات الطلاب + رفع سنة دراسية جديدة) ===== */
+.inline-db-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body[data-theme="dark"] .inline-db-panel { box-shadow: none; }
+.inline-db-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+.inline-db-search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+}
+.inline-db-search .ic {
+  position: absolute;
+  right: 13px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.inline-db-search input {
+  width: 100%;
+  padding: 9px 38px 9px 14px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  color: var(--text-main);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: border-color .15s, background .15s;
+  direction: rtl;
+}
+.inline-db-search input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--surface);
+}
+.inline-db-year-select {
+  padding: 9px 14px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  cursor: pointer;
+  color: var(--text-main);
+  min-width: 190px;
+  transition: border-color .15s, background .15s;
+}
+.inline-db-year-select:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+.inline-db-body {
+  overflow: auto;
+  position: relative;
+  background: var(--surface);
+  max-height: calc(100vh - 300px);
+  min-height: 360px;
+}
+.inline-db-body::-webkit-scrollbar { width: 9px; height: 9px; }
+.inline-db-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.inline-db-body::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+.inline-db-body::-webkit-scrollbar-corner { background: var(--surface-alt); }
+.inline-db-foot {
+  padding: 11px 20px;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-sub);
+  font-weight: 700;
+  text-align: center;
+}
+.inline-import-card {
+  padding: 24px 26px;
+}
+.inline-import-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.inline-import-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .inline-import-grid { grid-template-columns: 1fr; }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 600px) {
   header { padding: 0 16px; }
@@ -1150,12 +1261,17 @@ body[data-theme="dark"] .yc-share-pct {
   .ss-grid { grid-template-columns: 1fr; }
   .big-modal-overlay { padding: 0; }
   .big-modal-box { max-height: 100vh; height: 100vh; border-radius: 0; }
-  #ysmTable thead th, #ysmTable tbody td { padding: 8px 10px; font-size: 12px; }
+  #ysmTable thead th, #ysmTable tbody td,
+  #dbTable thead th, #dbTable tbody td { padding: 8px 10px; font-size: 12px; }
   .ysm-view-btn { padding: 5px 10px; font-size: 10px; }
   #userBadge .ub-info { display: none; }
   #logoutBtn span, #logoutBtn { font-size: 11px; }
   .big-modal-search { flex-direction: column !important; gap: 8px !important; }
   .big-modal-search select, .big-modal-search input { width: 100% !important; min-width: 0 !important; }
+  .inline-db-toolbar { flex-direction: column; align-items: stretch; padding: 12px 14px; }
+  .inline-db-search, .inline-db-year-select { width: 100%; min-width: 0; }
+  .inline-import-card { padding: 16px; }
+  .inline-import-actions { flex-direction: column-reverse; align-items: stretch; }
   .yc-year-numbers { font-size: 24px; }
 }
 
@@ -3258,11 +3374,11 @@ body[data-theme="dark"] .yc-share-pct {
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-award"></use></svg></span>
         <span class="nav-label">الطلبة الأوائل</span>
       </button>
-      <button id="dbBtn" onclick="closeMobileSidebar(); openDatabaseModal()" title="قاعدة بيانات الطلاب" style="display:none">
+      <button id="dbBtn" onclick="switchMainTab('database')" title="قاعدة بيانات الطلاب" style="display:none">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-database"></use></svg></span>
         <span class="nav-label">قاعدة بيانات الطلاب</span>
       </button>
-      <button id="importYearBtn" onclick="closeMobileSidebar(); openImportModal()" title="رفع سنة دراسية جديدة" style="display:none">
+      <button id="importYearBtn" onclick="switchMainTab('import_year')" title="رفع سنة دراسية جديدة" style="display:none">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg></span>
         <span class="nav-label">رفع سنة دراسية جديدة</span>
       </button>
@@ -3398,7 +3514,7 @@ body[data-theme="dark"] .yc-share-pct {
 <!-- Empty state عام (يظهر عند عدم وجود سنوات) -->
 <div class="empty-state" id="emptyState" style="display:none">
   <div class="es-title">لا توجد سنوات دراسية مسجلة في الأرشيف</div>
-  <div class="es-msg">يمكن استيراد دفعة خريجين جديدة من زر «استيراد سنة» في الشريط الجانبي.</div>
+  <div class="es-msg">يمكن استيراد دفعة خريجين جديدة من زر «رفع سنة دراسية جديدة» في الشريط الجانبي.</div>
 </div>
 
   </div> <!-- نهاية mainSection_lookup -->
@@ -3541,41 +3657,6 @@ body[data-theme="dark"] .yc-share-pct {
   </div>
 </div>
 
-<!-- ===== Modal: قاعدة بيانات الطلاب (كل الطلاب من كل السنوات) ===== -->
-<div id="databaseOverlay" class="big-modal-overlay">
-  <div class="big-modal-box" style="width:1100px">
-    <div class="big-modal-head">
-      <div>
-        <h3><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-database"></use></svg> قاعدة بيانات الطلاب</h3>
-        <span id="dbSubtitle">إجمالي الطلاب: —</span>
-      </div>
-      <div class="ysm-head-actions">
-        <button class="ysm-export-csv" onclick="exportDatabaseCSV()" title="تصدير CSV">
-          <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-spreadsheet"></use></svg> Excel
-        </button>
-        <button class="ysm-close" onclick="closeDatabaseModal()" aria-label="إغلاق"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"></use></svg></button>
-      </div>
-    </div>
-    <div class="big-modal-search" style="display:flex;gap:10px;align-items:center">
-      <input type="text" id="dbSearchInput" placeholder="ابحث بالاسم، رقم الطالب، القسم، المعدل..." oninput="filterDatabase()" dir="rtl" style="flex:1">
-      <select id="dbYearFilter" onchange="filterDatabase()" style="padding:10px 14px;font-family:'Cairo',sans-serif;font-size:13px;background:var(--surface-alt);border:1.5px solid var(--border);border-radius:var(--radius);outline:none;cursor:pointer;color:var(--text-main);min-width:160px">
-        <option value="">كل السنوات</option>
-      </select>
-    </div>
-    <div class="big-modal-body" id="dbBody">
-      <table id="dbTable">
-        <thead id="dbThead"></thead>
-        <tbody id="dbTbody"></tbody>
-      </table>
-      <div id="dbEmpty" class="empty-state" style="display:none">
-        <div class="es-icon"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-inbox"></use></svg></div>
-        <div class="es-title">لا توجد نتائج مطابقة</div>
-      </div>
-    </div>
-    <div class="big-modal-foot" id="dbFoot">—</div>
-  </div>
-</div>
-
 <!-- ===== Modal: سجل العمليات (Logs) ===== -->
 <div id="logsOverlay" class="big-modal-overlay">
   <div class="big-modal-box" style="width:1100px">
@@ -3640,112 +3721,6 @@ body[data-theme="dark"] .yc-share-pct {
     <div class="modal-actions">
       <button class="btn btn-danger" onclick="doClearLogs()">نعم، احذف الكل</button>
       <button class="btn btn-ghost" onclick="closeClearLogsModal()">إلغاء</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===== Modal: استيراد سنة دراسية من Excel ===== -->
-<div id="importOverlay" class="big-modal-overlay">
-  <div class="big-modal-box" style="width:96vw; max-width:1450px; max-height:94vh">
-    <div class="big-modal-head">
-      <div>
-        <h3><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg> استيراد سنة دراسية جديدة</h3>
-        <span>رفع بيانات الطلاب مباشرة من ملف Excel</span>
-      </div>
-      <div class="ysm-head-actions">
-        <button class="ysm-close" onclick="closeImportModal()" aria-label="إغلاق"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"></use></svg></button>
-      </div>
-    </div>
-    <div style="padding:24px 28px; overflow-y:auto; flex:1">
-      <!-- الخطوة 1: اختيار الملف والسنة -->
-      <div id="importStep1">
-        <!-- حقل رفع الملف كامل العرض في الأعلى -->
-        <div style="margin-bottom:20px">
-          <label style="display:block; font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:8px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-folder"></use></svg> ملف البيانات (Excel/CSV) *</label>
-          <input type="file" id="importFileInput" accept=".xlsx, .xls, .csv" style="display:none" onchange="handleImportFileSelect()">
-          
-          <div id="importDropZone" onclick="document.getElementById('importFileInput').click()" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 24px; border:2px dashed var(--border); border-radius:var(--radius); background:var(--surface-trans); cursor:pointer; text-align:center; transition:all 0.23s ease-in-out; outline:none; box-sizing:border-box" onmouseover="this.style.borderColor='var(--primary)'; this.style.background='var(--surface-alt)'" onmouseout="this.style.borderColor='var(--border)'; this.style.background='var(--surface-trans)'">
-            <span style="color:var(--primary-dark); margin-bottom:12px; display:inline-flex"><svg class="ic" width="42" height="42" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg></span>
-            <div style="font-size:13px; font-weight:800; color:var(--text-main); margin-bottom:6px">اسحب وأفلت ملف Excel هنا أو اضغط للاختيار</div>
-            <div style="font-size:11px; color:var(--text-muted)">يدعم صيغ Excel (.xlsx, .xls) أو ملفات CSV</div>
-            
-            <div id="importFileStatusBadge" style="display:none; margin-top:12px; padding:6px 12px; background:var(--primary-light); border:1px solid var(--primary); color:var(--primary-dark); font-size:11px; font-weight:800; border-radius:30px; align-items:center; gap:6px; transition:all 0.2s">
-              <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-folder-open"></use></svg> <span id="importFileNameText"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- شبكة السنوات والأوراق المتطابقة جنباً إلى جنب -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px">
-          <!-- عمود السنة الدراسية -->
-          <div style="display:flex; flex-direction:column">
-            <label style="display:block; font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:8px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-calendar"></use></svg> السنة الدراسية *</label>
-            <input type="hidden" id="importYearInput" value="">
-            <div id="yearSelectorGrid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; padding:12px; background:var(--surface-trans); border:1.5px solid var(--border); border-radius:var(--radius); height:250px; overflow-y:auto; box-sizing:border-box">
-              <!-- سيتم ملؤها ديناميكياً -->
-            </div>
-          </div>
-
-          <!-- عمود أوراق العمل -->
-          <div style="display:flex; flex-direction:column">
-            <label style="display:block; font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:8px">حدد البيانات المطلوب استيرادها.</label>
-            <div id="importSheetsContainer" style="display:flex; flex-direction:column; flex:1">
-              <div id="importSheetsList" style="display:flex; flex-direction:column; gap:8px; background:var(--surface-trans); border:1.5px solid var(--border); border-radius:var(--radius); padding:12px; height:145px; overflow-y:auto; box-sizing:border-box; justify-content:center; align-items:center; color:var(--text-muted); font-size:13px; text-align:center">
-                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-folder-open"></use></svg> يرجى اختيار ملف Excel لعرض أوراق العمل المتوفرة...
-              </div>
-              <div style="margin-top:12px; display:flex; flex-direction:column; gap:6px">
-                <label style="display:block; font-size:12px; font-weight:700; color:var(--text-sub)"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-settings"></use></svg> طريقة استيراد البيانات :</label>
-                <select id="importModeSelect" onchange="checkExistingDeptsFromServer()" style="width:100%; padding:8px 12px; font-family:'Cairo',sans-serif; font-size:12px; background:var(--surface-alt); border:1.5px solid var(--border); border-radius:var(--radius); outline:none; color:var(--text-main); cursor:pointer">
-                  <option value="merge" selected>إضافة بيانات جديدة أو تحديث الأقسام المرفوعة فقط (الحفاظ على الأقسام الأخرى)</option>
-                  <option value="overwrite">استبدال كامل لكافة البيانات (حذف السجلات السابقة واستيراد الملف الجديد بالكامل)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- لوحة تنبيهات استيراد وتحديث البيانات بالقسم -->
-        <div id="importStatusSummary" style="display:none; padding:12px 16px; background:var(--success-bg); border:1px solid var(--success-border); border-radius:var(--radius); margin-bottom:20px">
-          <div style="font-size:13px; font-weight:800; color:var(--success-text)" id="importStatusSummaryTitle"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-settings"></use></svg> تفاصيل عملية استيراد وتحديث البيانات:</div>
-          <div style="font-size:12px; color:var(--text-main); margin-top:6px; line-height:1.6" id="importStatusSummaryText"></div>
-        </div>
-        
-        <!-- معدلات وأعداد الطلبة الأوائل حسب الأقسام (ديناميكي ومخفي افتراضياً) -->
-        <div id="firstGradContainer" style="display:none; background:var(--surface-alt); padding:16px 20px; border-radius:var(--radius); border:1px solid var(--border); margin-bottom:20px; transition:opacity 0.3s">
-          <h4 id="firstGradTitle" style="font-size:13px; font-weight:800; color:var(--primary-dark); margin-bottom:12px; border-bottom:1.5px solid var(--border); padding-bottom:6px">بيانات الطلاب</h4>
-          <div id="firstGradFields" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px">
-            <div class="field" style="background:#fff; border:1.5px solid var(--border); padding:12px; border-radius:var(--radius); width:280px; flex:0 0 280px">
-              <div style="font-size:12px; font-weight:800; color:var(--primary-dark); margin-bottom:10px; display:flex; align-items:center; gap:6px">
-                <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-building-2"></use></svg> <span>القسم المتوقع</span>
-              </div>
-              <div style="display:flex; flex-direction:column; gap:8px">
-                <div>
-                  <label style="display:block; font-size:10px; font-weight:700; color:var(--text-sub); margin-bottom:4px">معدل الطالب الاول</label>
-                  <input type="text" placeholder="يرجى الرفع..." disabled style="width:100%; padding:6px 10px; font-family:'Cairo',sans-serif; font-size:12px; background:#f5f5f5; border:1px solid var(--border); border-radius:var(--radius-sm); cursor:not-allowed; outline:none">
-                </div>
-                <div>
-                  <label style="display:block; font-size:10px; font-weight:700; color:var(--text-sub); margin-bottom:4px"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-users"></use></svg> العدد الكلي</label>
-                  <input type="text" placeholder="يرجى الرفع..." disabled style="width:100%; padding:6px 10px; font-family:'Cairo',sans-serif; font-size:12px; background:#f5f5f5; border:1px solid var(--border); border-radius:var(--radius-sm); cursor:not-allowed; outline:none">
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-        <div id="excelInfoPanel" style="display:none; padding:12px 16px; background:var(--accent-light); border:1.5px solid var(--accent); border-radius:var(--radius); margin-bottom:20px">
-          <div style="font-size:13px; font-weight:700; color:var(--warning-text)"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-text"></use></svg> تفاصيل ملف Excel المرفوع:</div>
-          <div style="font-size:12px; color:var(--text-main); margin-top:4px" id="excelInfoText"></div>
-        </div>
-      </div>
-      
-      <!-- الخطوة 2: مطابقة الأعمدة (مخفي بالكامل لعدم الحاجة) -->
-      <div id="importStep2" style="display:none !important; visibility:hidden; opacity:0; pointer-events:none; height:0; overflow:hidden; position:absolute;">
-        <div id="columnMappingGrid"></div>
-      </div>
-    </div>
-    <div class="actions-bar" style="justify-content:flex-end; gap:12px; background:var(--surface-alt); padding:12px 24px; border-top:1px solid var(--border)">
-      <button class="btn btn-ghost" onclick="closeImportModal()">إلغاء</button>
-      <button class="btn btn-success" id="importSubmitBtn" onclick="submitImportData()" disabled><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg> بدء استيراد البيانات</button>
     </div>
   </div>
 </div>
@@ -4088,6 +4063,158 @@ body[data-theme="dark"] .yc-share-pct {
             </table>
           </div>
         </section>
+      </div>
+
+      <!-- صفحة مستقلة: قاعدة بيانات الطلاب -->
+      <div id="mainSection_database" class="main-section" style="display:none">
+        <div class="anx-toolbar">
+          <div class="anx-toolbar-head">
+            <div class="wph-icon">
+              <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-database"></use></svg>
+            </div>
+            <div>
+              <div class="wph-title">قاعدة بيانات الطلاب</div>
+              <div class="wph-desc" id="dbSubtitle">إجمالي الطلاب: —</div>
+            </div>
+          </div>
+          <div class="anx-toolbar-actions">
+            <button type="button" class="eu-btn" onclick="exportDatabaseCSV()" title="تصدير إلى Excel">
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-spreadsheet"></use></svg>
+              تصدير Excel
+            </button>
+          </div>
+        </div>
+
+        <section class="inline-db-panel">
+          <div class="inline-db-toolbar">
+            <div class="inline-db-search">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
+              <input type="text" id="dbSearchInput" placeholder="ابحث بالاسم، رقم الطالب، القسم، المعدل..." oninput="filterDatabase()" dir="rtl">
+            </div>
+            <select id="dbYearFilter" class="inline-db-year-select" onchange="filterDatabase()">
+              <option value="">كل السنوات</option>
+            </select>
+          </div>
+          <div class="inline-db-body" id="dbBody">
+            <table id="dbTable">
+              <thead id="dbThead"></thead>
+              <tbody id="dbTbody"></tbody>
+            </table>
+            <div id="dbEmpty" class="empty-state" style="display:none">
+              <div class="es-icon"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-inbox"></use></svg></div>
+              <div class="es-title">لا توجد نتائج مطابقة</div>
+            </div>
+          </div>
+          <div class="inline-db-foot" id="dbFoot">—</div>
+        </section>
+      </div>
+
+      <!-- صفحة مستقلة: رفع سنة دراسية جديدة -->
+      <div id="mainSection_import_year" class="main-section" style="display:none">
+        <div class="anx-toolbar">
+          <div class="anx-toolbar-head">
+            <div class="wph-icon">
+              <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg>
+            </div>
+            <div>
+              <div class="wph-title">رفع سنة دراسية جديدة</div>
+              <div class="wph-desc">رفع بيانات الطلاب مباشرة من ملف Excel</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pro-card inline-import-card">
+          <!-- الخطوة 1: اختيار الملف والسنة -->
+          <div id="importStep1">
+            <!-- حقل رفع الملف كامل العرض في الأعلى -->
+            <div style="margin-bottom:20px">
+              <label style="display:block; font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:8px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-folder"></use></svg> ملف البيانات (Excel/CSV) *</label>
+              <input type="file" id="importFileInput" accept=".xlsx, .xls, .csv" style="display:none" onchange="handleImportFileSelect()">
+
+              <div id="importDropZone" onclick="document.getElementById('importFileInput').click()" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 24px; border:2px dashed var(--border); border-radius:var(--radius); background:var(--surface-trans); cursor:pointer; text-align:center; transition:all 0.23s ease-in-out; outline:none; box-sizing:border-box" onmouseover="this.style.borderColor='var(--primary)'; this.style.background='var(--surface-alt)'" onmouseout="this.style.borderColor='var(--border)'; this.style.background='var(--surface-trans)'">
+                <span style="color:var(--primary-dark); margin-bottom:12px; display:inline-flex"><svg class="ic" width="42" height="42" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg></span>
+                <div style="font-size:13px; font-weight:800; color:var(--text-main); margin-bottom:6px">اسحب وأفلت ملف Excel هنا أو اضغط للاختيار</div>
+                <div style="font-size:11px; color:var(--text-muted)">يدعم صيغ Excel (.xlsx, .xls) أو ملفات CSV</div>
+
+                <div id="importFileStatusBadge" style="display:none; margin-top:12px; padding:6px 12px; background:var(--primary-light); border:1px solid var(--primary); color:var(--primary-dark); font-size:11px; font-weight:800; border-radius:30px; align-items:center; gap:6px; transition:all 0.2s">
+                  <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-folder-open"></use></svg> <span id="importFileNameText"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- شبكة السنوات والأوراق المتطابقة جنباً إلى جنب -->
+            <div class="inline-import-grid">
+              <!-- عمود السنة الدراسية -->
+              <div style="display:flex; flex-direction:column">
+                <label style="display:block; font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:8px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-calendar"></use></svg> السنة الدراسية *</label>
+                <input type="hidden" id="importYearInput" value="">
+                <div id="yearSelectorGrid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; padding:12px; background:var(--surface-trans); border:1.5px solid var(--border); border-radius:var(--radius); height:250px; overflow-y:auto; box-sizing:border-box">
+                  <!-- سيتم ملؤها ديناميكياً -->
+                </div>
+              </div>
+
+              <!-- عمود أوراق العمل -->
+              <div style="display:flex; flex-direction:column">
+                <label style="display:block; font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:8px">حدد البيانات المطلوب استيرادها.</label>
+                <div id="importSheetsContainer" style="display:flex; flex-direction:column; flex:1">
+                  <div id="importSheetsList" style="display:flex; flex-direction:column; gap:8px; background:var(--surface-trans); border:1.5px solid var(--border); border-radius:var(--radius); padding:12px; height:145px; overflow-y:auto; box-sizing:border-box; justify-content:center; align-items:center; color:var(--text-muted); font-size:13px; text-align:center">
+                    <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-folder-open"></use></svg> يرجى اختيار ملف Excel لعرض أوراق العمل المتوفرة...
+                  </div>
+                  <div style="margin-top:12px; display:flex; flex-direction:column; gap:6px">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-sub)"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-settings"></use></svg> طريقة استيراد البيانات :</label>
+                    <select id="importModeSelect" onchange="checkExistingDeptsFromServer()" style="width:100%; padding:8px 12px; font-family:'Cairo',sans-serif; font-size:12px; background:var(--surface-alt); border:1.5px solid var(--border); border-radius:var(--radius); outline:none; color:var(--text-main); cursor:pointer">
+                      <option value="merge" selected>إضافة بيانات جديدة أو تحديث الأقسام المرفوعة فقط (الحفاظ على الأقسام الأخرى)</option>
+                      <option value="overwrite">استبدال كامل لكافة البيانات (حذف السجلات السابقة واستيراد الملف الجديد بالكامل)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- لوحة تنبيهات استيراد وتحديث البيانات بالقسم -->
+            <div id="importStatusSummary" style="display:none; padding:12px 16px; background:var(--success-bg); border:1px solid var(--success-border); border-radius:var(--radius); margin-bottom:20px">
+              <div style="font-size:13px; font-weight:800; color:var(--success-text)" id="importStatusSummaryTitle"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-settings"></use></svg> تفاصيل عملية استيراد وتحديث البيانات:</div>
+              <div style="font-size:12px; color:var(--text-main); margin-top:6px; line-height:1.6" id="importStatusSummaryText"></div>
+            </div>
+
+            <!-- معدلات وأعداد الطلبة الأوائل حسب الأقسام (ديناميكي ومخفي افتراضياً) -->
+            <div id="firstGradContainer" style="display:none; background:var(--surface-alt); padding:16px 20px; border-radius:var(--radius); border:1px solid var(--border); margin-bottom:20px; transition:opacity 0.3s">
+              <h4 id="firstGradTitle" style="font-size:13px; font-weight:800; color:var(--primary-dark); margin-bottom:12px; border-bottom:1.5px solid var(--border); padding-bottom:6px">بيانات الطلاب</h4>
+              <div id="firstGradFields" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px">
+                <div class="field" style="background:var(--surface); border:1.5px solid var(--border); padding:12px; border-radius:var(--radius); width:280px; flex:0 0 280px">
+                  <div style="font-size:12px; font-weight:800; color:var(--primary-dark); margin-bottom:10px; display:flex; align-items:center; gap:6px">
+                    <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-building-2"></use></svg> <span>القسم المتوقع</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:8px">
+                    <div>
+                      <label style="display:block; font-size:10px; font-weight:700; color:var(--text-sub); margin-bottom:4px">معدل الطالب الاول</label>
+                      <input type="text" placeholder="يرجى الرفع..." disabled style="width:100%; padding:6px 10px; font-family:'Cairo',sans-serif; font-size:12px; background:var(--surface-alt); color:var(--text-muted); border:1px solid var(--border); border-radius:var(--radius-sm); cursor:not-allowed; outline:none">
+                    </div>
+                    <div>
+                      <label style="display:block; font-size:10px; font-weight:700; color:var(--text-sub); margin-bottom:4px"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-users"></use></svg> العدد الكلي</label>
+                      <input type="text" placeholder="يرجى الرفع..." disabled style="width:100%; padding:6px 10px; font-family:'Cairo',sans-serif; font-size:12px; background:var(--surface-alt); color:var(--text-muted); border:1px solid var(--border); border-radius:var(--radius-sm); cursor:not-allowed; outline:none">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="excelInfoPanel" style="display:none; padding:12px 16px; background:var(--accent-light); border:1.5px solid var(--accent); border-radius:var(--radius); margin-bottom:20px">
+              <div style="font-size:13px; font-weight:700; color:var(--warning-text)"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-text"></use></svg> تفاصيل ملف Excel المرفوع:</div>
+              <div style="font-size:12px; color:var(--text-main); margin-top:4px" id="excelInfoText"></div>
+            </div>
+          </div>
+
+          <!-- الخطوة 2: مطابقة الأعمدة (مخفي بالكامل لعدم الحاجة) -->
+          <div id="importStep2" style="display:none !important; visibility:hidden; opacity:0; pointer-events:none; height:0; overflow:hidden; position:absolute;">
+            <div id="columnMappingGrid"></div>
+          </div>
+
+          <div class="inline-import-actions">
+            <button type="button" class="btn btn-ghost" onclick="resetImportForm()">إعادة تعيين</button>
+            <button type="button" class="btn btn-success" id="importSubmitBtn" onclick="submitImportData()" disabled><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-upload"></use></svg> بدء استيراد البيانات</button>
+          </div>
+        </div>
       </div>
 
       <!-- القسم 1: إعدادات الكلية -->
@@ -5046,36 +5173,50 @@ function confirmLogout() {
 }
 
 // ============================================================
-// 📚 قاعدة بيانات الطلاب — Modal لكل الطلبة من كل السنوات
+// 📚 قاعدة بيانات الطلاب — صفحة مستقلة لكل الطلبة من كل السنوات
 // ============================================================
 let _dbFiltered = [];
 
 function openDatabaseModal() {
+  switchMainTab('database');
+}
+
+function renderDatabasePage() {
+  const yearFilter = document.getElementById('dbYearFilter');
+  const subtitleEl = document.getElementById('dbSubtitle');
+  const searchEl = document.getElementById('dbSearchInput');
+
   if (!_allStudents || _allStudents.length === 0) {
-    showToast('لا توجد بيانات طلبة', 'error');
+    if (yearFilter) yearFilter.innerHTML = '<option value="">كل السنوات (0)</option>';
+    if (subtitleEl) subtitleEl.textContent = 'إجمالي الطلاب: 0 • لا توجد دفعات مسجلة بعد';
+    if (searchEl) searchEl.value = '';
+    _dbFiltered = [];
+    renderDatabase(_dbFiltered);
     return;
   }
 
   // ملء فلتر السنوات
-  const yearFilter = document.getElementById('dbYearFilter');
-  yearFilter.innerHTML = '<option value="">كل السنوات (' + _allStudents.length + ')</option>';
-  _yearSheetsData.forEach(function(ys) {
-    if (ys.count > 0) {
-      yearFilter.innerHTML += '<option value="' + escapeHtml(ys.sheetName) + '">' + ys.yearStart + '-' + ys.yearEnd + ' (' + ys.count + ' طالب)</option>';
-    }
-  });
+  if (yearFilter) {
+    yearFilter.innerHTML = '<option value="">كل السنوات (' + _allStudents.length + ')</option>';
+    _yearSheetsData.forEach(function(ys) {
+      if (ys.count > 0) {
+        yearFilter.innerHTML += '<option value="' + escapeHtml(ys.sheetName) + '">' + ys.yearStart + '-' + ys.yearEnd + ' (' + ys.count + ' طالب)</option>';
+      }
+    });
+    yearFilter.value = '';
+  }
 
-  document.getElementById('dbSubtitle').textContent = 'إجمالي الطلاب: ' + _allStudents.length + ' • من ' + _yearSheetsData.length + ' سنوات';
-  document.getElementById('dbSearchInput').value = '';
-  yearFilter.value = '';
+  if (subtitleEl) {
+    subtitleEl.textContent = 'إجمالي الطلاب: ' + _allStudents.length + ' • من ' + _yearSheetsData.length + ' سنوات';
+  }
+  if (searchEl) searchEl.value = '';
 
   _dbFiltered = _allStudents.slice();
   renderDatabase(_dbFiltered);
-  document.getElementById('databaseOverlay').classList.add('open');
 }
 
 function closeDatabaseModal() {
-  document.getElementById('databaseOverlay').classList.remove('open');
+  // قاعدة البيانات أصبحت صفحة مدمجة داخل مساحة العمل
 }
 
 function renderDatabase(list) {
@@ -5187,7 +5328,7 @@ function selectStudentFromDB(rowIndex, sheetName) {
   });
   if (!student) { showToast('لم يتم العثور على الطالب', 'error'); return; }
 
-  closeDatabaseModal();
+  switchMainTab('lookup');
   selectStudent(student);
 }
 
@@ -5447,22 +5588,15 @@ function doClearLogs() {
 // إغلاق Modals بـ Escape
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
-    closeDatabaseModal();
     closeLogsModal();
     closeClearLogsModal();
-    closeImportModal();
-    closeSettingsModal();
   }
 });
 
 // إغلاق بالضغط خارج الصندوق
 document.addEventListener('click', function(e) {
-  const dbOverlay = document.getElementById('databaseOverlay');
   const logsOverlay = document.getElementById('logsOverlay');
-  const importOverlay = document.getElementById('importOverlay');
-  if (e.target === dbOverlay) closeDatabaseModal();
-  if (e.target === logsOverlay) closeLogsModal();
-  if (e.target === importOverlay) closeImportModal();
+  if (logsOverlay && e.target === logsOverlay) closeLogsModal();
 });
 
 
@@ -6005,43 +6139,58 @@ const TARGET_COLUMNS = [
   'نوع الدراسة'
 ];
 
-function openImportModal() {
-  document.getElementById('importYearInput').value = '';
+function resetImportForm() {
+  const yearInp = document.getElementById('importYearInput');
+  if (yearInp) yearInp.value = '';
   const cards = document.querySelectorAll('.year-select-card');
   cards.forEach(c => c.classList.remove('active'));
-  document.getElementById('importFileInput').value = '';
-  document.getElementById('importModeSelect').value = 'merge';
-  document.getElementById('importStatusSummary').style.display = 'none';
-  document.getElementById('importStatusSummaryText').innerHTML = '';
-  document.getElementById('excelInfoPanel').style.display = 'none';
-  document.getElementById('importStep2').style.display = 'none';
-  document.getElementById('columnMappingGrid').innerHTML = '';
-  document.getElementById('importSubmitBtn').disabled = true;
-  document.getElementById('importSubmitBtn').innerHTML = ic('upload', 15) + ' بدء استيراد البيانات';
-  
+  const fileInp = document.getElementById('importFileInput');
+  if (fileInp) fileInp.value = '';
+  const modeSel = document.getElementById('importModeSelect');
+  if (modeSel) modeSel.value = 'merge';
+  const sumEl = document.getElementById('importStatusSummary');
+  if (sumEl) sumEl.style.display = 'none';
+  const sumTxt = document.getElementById('importStatusSummaryText');
+  if (sumTxt) sumTxt.innerHTML = '';
+  const infoPanel = document.getElementById('excelInfoPanel');
+  if (infoPanel) infoPanel.style.display = 'none';
+  const step2 = document.getElementById('importStep2');
+  if (step2) step2.style.display = 'none';
+  const mapGrid = document.getElementById('columnMappingGrid');
+  if (mapGrid) mapGrid.innerHTML = '';
+  const submitBtn = document.getElementById('importSubmitBtn');
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = ic('upload', 15) + ' بدء استيراد البيانات';
+  }
+
   const badge = document.getElementById('importFileStatusBadge');
   const nameText = document.getElementById('importFileNameText');
   if (badge && nameText) {
     badge.style.display = 'none';
     nameText.textContent = '';
   }
-  
+
   // تهيئة حقول اختيار الأوراق
   const listDiv = document.getElementById('importSheetsList');
-  listDiv.innerHTML = ic('folder-open', 16) + ' يرجى اختيار ملف Excel لعرض أوراق العمل المتوفرة...';
-  listDiv.style.justifyContent = 'center';
-  listDiv.style.alignItems = 'center';
+  if (listDiv) {
+    listDiv.innerHTML = ic('folder-open', 16) + ' يرجى اختيار ملف Excel لعرض أوراق العمل المتوفرة...';
+    listDiv.style.justifyContent = 'center';
+    listDiv.style.alignItems = 'center';
+  }
   importWorkbook = null;
   importSheetsData = [];
 
   // تهيئة مربعات معدل الطالب الأول والعودة للوضع المظلل الافتراضي
   rebuildFirstGradInputs(null);
-  
-  document.getElementById('importOverlay').classList.add('open');
+}
+
+function openImportModal() {
+  switchMainTab('import_year');
 }
 
 function closeImportModal() {
-  document.getElementById('importOverlay').classList.remove('open');
+  // صفحة رفع السنة الدراسية أصبحت مدمجة داخل مساحة العمل
 }
 
 function handleImportFileSelect() {
@@ -6834,7 +6983,8 @@ function submitImportData() {
       }
       
       showToast(`تم استيراد ${res.count} طالب بنجاح`, 'success');
-      closeImportModal();
+      resetImportForm();
+      switchMainTab('lookup');
       
       document.getElementById('loadOverlay').classList.add('show');
       loadAllStudents();
@@ -6890,6 +7040,16 @@ const WORKSPACE_TAB_META = {
     title: 'الطلبة الأوائل على الأقسام / الفروع',
     desc: ''
   },
+  database: {
+    iconName: 'database',
+    title: 'قاعدة بيانات الطلاب',
+    desc: ''
+  },
+  import_year: {
+    iconName: 'upload',
+    title: 'رفع سنة دراسية جديدة',
+    desc: 'رفع بيانات الطلاب مباشرة من ملف Excel'
+  },
   college: {
     iconName: 'building-2',
     title: 'إعدادات الكلية',
@@ -6911,6 +7071,14 @@ const WORKSPACE_TAB_META = {
     desc: 'تهيئة كلية جديدة بالكامل مع حساب إداري وقوالب وثائق التخرج بخطوة واحدة'
   }
 };
+
+const ALL_WORKSPACE_TABS = ['analytics', 'lookup', 'honor_roll', 'database', 'import_year', 'college', 'colleges_list', 'users_list', 'provision'];
+
+function getSidebarTabBtn(tabName) {
+  if (tabName === 'database') return document.getElementById('dbBtn');
+  if (tabName === 'import_year') return document.getElementById('importYearBtn');
+  return document.getElementById('mainTabBtn_' + tabName);
+}
 
 function initMainNavigation(role) {
   const tabIds = ['analytics', 'lookup', 'honor_roll', 'college', 'colleges_list', 'users_list', 'provision'];
@@ -6956,8 +7124,8 @@ function initMainNavigation(role) {
     if (!workspaceVisible) {
       switchMainTab('analytics');
     } else {
-      const currentActive = tabIds.find(id => {
-        const btn = document.getElementById('mainTabBtn_' + id);
+      const currentActive = ALL_WORKSPACE_TABS.find(id => {
+        const btn = getSidebarTabBtn(id);
         return btn && btn.classList.contains('active');
       });
       switchMainTab(currentActive || 'analytics');
@@ -6981,8 +7149,8 @@ function initMainNavigation(role) {
     if (!workspaceVisible) {
       switchMainTab('lookup');
     } else {
-      const currentActive = tabIds.find(id => {
-        const btn = document.getElementById('mainTabBtn_' + id);
+      const currentActive = ALL_WORKSPACE_TABS.find(id => {
+        const btn = getSidebarTabBtn(id);
         return btn && btn.classList.contains('active');
       });
       switchMainTab(currentActive || 'lookup');
@@ -6996,18 +7164,25 @@ function initMainNavigation(role) {
     const honorBtn = document.getElementById('mainTabBtn_honor_roll');
     if (lookupBtn) lookupBtn.style.display = 'flex';
     if (honorBtn) honorBtn.style.display = 'flex';
-    switchMainTab('lookup');
+    if (!workspaceVisible) {
+      switchMainTab('lookup');
+    } else {
+      const currentActive = ALL_WORKSPACE_TABS.find(id => {
+        const btn = getSidebarTabBtn(id);
+        return btn && btn.classList.contains('active');
+      });
+      switchMainTab(currentActive || 'lookup');
+    }
   }
 }
 
 function switchMainTab(tabName) {
-  const tabIds = ['analytics', 'lookup', 'honor_roll', 'college', 'colleges_list', 'users_list', 'provision'];
-  tabIds.forEach(id => {
-    const btn = document.getElementById('mainTabBtn_' + id);
+  ALL_WORKSPACE_TABS.forEach(id => {
+    const btn = getSidebarTabBtn(id);
     if (btn) btn.classList.remove('active');
   });
 
-  const activeBtn = document.getElementById('mainTabBtn_' + tabName);
+  const activeBtn = getSidebarTabBtn(tabName);
   if (activeBtn) activeBtn.classList.add('active');
 
   const sections = document.querySelectorAll('.main-section');
@@ -7018,10 +7193,11 @@ function switchMainTab(tabName) {
     activeSec.style.display = 'block';
   }
 
-  // تحديث ترويسة الصفحة النشطة (مخفية في الإحصائيات والطلبة الأوائل لأنها مدمجة داخل شريط الفلاتر العلوي)
+  // تحديث ترويسة الصفحة النشطة (مخفية في الصفحات التي تمتلك شريط عنوان خاصاً بها)
   const workspaceHeader = document.getElementById('workspacePageHeader');
   if (workspaceHeader) {
-    workspaceHeader.style.display = (tabName === 'analytics' || tabName === 'honor_roll') ? 'none' : 'flex';
+    const hasOwnToolbar = (tabName === 'analytics' || tabName === 'honor_roll' || tabName === 'database' || tabName === 'import_year');
+    workspaceHeader.style.display = hasOwnToolbar ? 'none' : 'flex';
   }
 
   const meta = WORKSPACE_TAB_META[tabName];
@@ -7068,6 +7244,12 @@ function switchMainTab(tabName) {
       if (foot) foot.textContent = '';
     } else if (tabName === 'honor_roll') {
       openHonorRollPage();
+    } else if (tabName === 'database') {
+      renderDatabasePage();
+      window.scrollTo(0, 0);
+    } else if (tabName === 'import_year') {
+      resetImportForm();
+      window.scrollTo(0, 0);
     } else if (tabName === 'college') {
       loadCollegeSettings();
     } else if (tabName === 'colleges_list') {
