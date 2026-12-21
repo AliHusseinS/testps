@@ -7147,13 +7147,13 @@ function initMainNavigation(role) {
     if (honorBtn) honorBtn.style.display = 'flex';
     if (collegeBtn) collegeBtn.style.display = 'flex';
     if (!workspaceVisible) {
-      switchMainTab('lookup');
+      switchMainTab('analytics');
     } else {
       const currentActive = ALL_WORKSPACE_TABS.find(id => {
         const btn = getSidebarTabBtn(id);
         return btn && btn.classList.contains('active');
       });
-      switchMainTab(currentActive || 'lookup');
+      switchMainTab(currentActive || 'analytics');
     }
   } else {
     if (appShell) appShell.classList.remove('no-sidebar');
