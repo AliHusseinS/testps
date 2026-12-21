@@ -4074,13 +4074,13 @@ body[data-theme="dark"] .inline-db-panel { box-shadow: none; }
             </div>
             <div>
               <div class="wph-title">قاعدة بيانات الطلاب</div>
-              <div class="wph-desc" id="dbSubtitle">إجمالي الطلاب: —</div>
+              <div class="wph-desc" id="dbSubtitle" style="display:none"></div>
             </div>
           </div>
           <div class="anx-toolbar-actions">
-            <button type="button" class="eu-btn" onclick="exportDatabaseCSV()" title="تصدير إلى Excel">
+            <button type="button" class="eu-btn" onclick="exportDatabaseCSV()" title="تصدير">
               <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-file-spreadsheet"></use></svg>
-              تصدير Excel
+              تصدير
             </button>
           </div>
         </div>
@@ -5188,7 +5188,7 @@ function renderDatabasePage() {
 
   if (!_allStudents || _allStudents.length === 0) {
     if (yearFilter) yearFilter.innerHTML = '<option value="">كل السنوات (0)</option>';
-    if (subtitleEl) subtitleEl.textContent = 'إجمالي الطلاب: 0 • لا توجد دفعات مسجلة بعد';
+    if (subtitleEl) subtitleEl.textContent = '';
     if (searchEl) searchEl.value = '';
     _dbFiltered = [];
     renderDatabase(_dbFiltered);
@@ -5207,7 +5207,7 @@ function renderDatabasePage() {
   }
 
   if (subtitleEl) {
-    subtitleEl.textContent = 'إجمالي الطلاب: ' + _allStudents.length + ' • من ' + _yearSheetsData.length + ' سنوات';
+    subtitleEl.textContent = '';
   }
   if (searchEl) searchEl.value = '';
 
