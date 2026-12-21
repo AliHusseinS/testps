@@ -1210,8 +1210,8 @@ function parseGpaNumeric(val) {
 
 async function handleGetGlobalAnalytics(env, token) {
   const userData = await verifySessionToken(env, token);
-  if (!userData || (userData.role !== 'superadmin' && userData.role !== 'admin')) {
-    return { error: 'غير مصرح — يرجى تسجيل الدخول كمسؤول أو مسؤول عام' };
+  if (!userData) {
+    return { error: 'غير مصرح — يرجى تسجيل الدخول أولاً' };
   }
 
   const isSuper = userData.role === 'superadmin';

@@ -7160,18 +7160,23 @@ function initMainNavigation(role) {
     if (sidebar) sidebar.style.display = 'flex';
     if (adminLabel) adminLabel.style.display = 'none';
     if (mobileBtn) mobileBtn.style.display = '';
+    const tabAnalyticsBtn = document.getElementById('mainTabBtn_analytics');
+    if (tabAnalyticsBtn) {
+      tabAnalyticsBtn.style.display = 'flex';
+      setTabLabel(tabAnalyticsBtn, 'إحصائيات الكلية');
+    }
     const lookupBtn = document.getElementById('mainTabBtn_lookup');
     const honorBtn = document.getElementById('mainTabBtn_honor_roll');
     if (lookupBtn) lookupBtn.style.display = 'flex';
     if (honorBtn) honorBtn.style.display = 'flex';
     if (!workspaceVisible) {
-      switchMainTab('lookup');
+      switchMainTab('analytics');
     } else {
       const currentActive = ALL_WORKSPACE_TABS.find(id => {
         const btn = getSidebarTabBtn(id);
         return btn && btn.classList.contains('active');
       });
-      switchMainTab(currentActive || 'lookup');
+      switchMainTab(currentActive || 'analytics');
     }
   }
 }
@@ -7203,7 +7208,7 @@ function switchMainTab(tabName) {
   const meta = WORKSPACE_TAB_META[tabName];
   if (meta) {
     const role = sessionStorage.getItem('xlRole') || 'editor';
-    const resolvedTitle = (tabName === 'analytics' && role === 'admin' && meta.adminTitle) ? meta.adminTitle : meta.title;
+    const resolvedTitle = (tabName === 'analytics' && role !== 'superadmin' && meta.adminTitle) ? meta.adminTitle : meta.title;
     const wphIcon = document.getElementById('wphIcon');
     const wphTitle = document.getElementById('wphTitle');
     const wphDesc = document.getElementById('wphDesc');
@@ -7901,7 +7906,7 @@ function populateDashboardFilters(data) {
   const collegesTabBtn = document.getElementById('chartMode_colleges');
   const collegeCountWrap = document.getElementById('euCollegeCountWrap');
 
-  if (role === 'admin') {
+  if (role !== 'superadmin') {
     if (collegeGroup) collegeGroup.style.display = 'none';
     if (usersCard) usersCard.style.display = 'none';
     if (collegesTabBtn) collegesTabBtn.style.display = 'none';
@@ -8001,7 +8006,7 @@ function resetDashboardFilters() {
   const collegeSel = document.getElementById('dbFilterCollege');
   const yearSel = document.getElementById('dbFilterYear');
   const deptSel = document.getElementById('dbFilterDept');
-  if (role !== 'admin' && collegeSel) collegeSel.value = 'ALL';
+  if (role === 'superadmin' && collegeSel) collegeSel.value = 'ALL';
   if (yearSel) yearSel.value = 'ALL';
   updateDeptFilterOptions();
   if (deptSel) deptSel.value = 'ALL';
@@ -8018,7 +8023,7 @@ function applyDashboardFilters() {
   const role = sessionStorage.getItem('xlRole') || 'editor';
   const resetBtn = document.getElementById('dbResetFiltersBtn');
   if (resetBtn) {
-    const hasFilter = (role !== 'admin' && collegeVal !== 'ALL') || yearVal !== 'ALL' || deptVal !== 'ALL';
+    const hasFilter = (role === 'superadmin' && collegeVal !== 'ALL') || yearVal !== 'ALL' || deptVal !== 'ALL';
     resetBtn.style.display = hasFilter ? 'inline-flex' : 'none';
   }
 
@@ -8892,22 +8897,16 @@ function updateHonorDeptOptions() {
 }
 
 function openHonorRollPage() {
-  const role = sessionStorage.getItem('xlRole') || 'editor';
   if (_dashboardData && Array.isArray(_dashboardData.topGraduates)) {
     populateHonorFilters();
     renderHonorRoll();
     return;
   }
-  if (role === 'admin' || role === 'superadmin') {
-    const gridEl = document.getElementById('honorCardsGrid');
-    if (gridEl) {
-      gridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted); font-size:13px">جارِ تحميل قائمة الطلبة الأوائل...</div>';
-    }
-    loadGlobalAnalytics(false, true);
-  } else {
-    populateHonorFilters();
-    renderHonorRoll();
+  const gridEl = document.getElementById('honorCardsGrid');
+  if (gridEl) {
+    gridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted); font-size:13px">جارِ تحميل قائمة الطلبة الأوائل...</div>';
   }
+  loadGlobalAnalytics(false, true);
 }
 
 function getFilteredHonorRows() {
@@ -9123,7 +9122,7 @@ function printHonorRollReport() {
   const collegeFilter = (document.getElementById('honorFilterCollege') || {}).value || 'ALL';
   const yearFilter = (document.getElementById('honorFilterYear') || {}).value || 'ALL';
   const deptFilter = (document.getElementById('honorFilterDept') || {}).value || 'ALL';
-  const collegeTitle = (role === 'admin')
+  const collegeTitle = (role !== 'superadmin')
     ? (sessionStorage.getItem('xlCollegeName') || 'الكلية')
     : (collegeFilter === 'ALL' ? 'جميع الكليات والمؤسسات' : collegeFilter);
   const modeLabel = _honorMode === 'first' ? 'خريجو الدور الأول فقط (قانون الأوائل)' : 'جميع الأدوار (الأول والثاني)';
@@ -9487,7 +9486,7 @@ function exportDashboardReport() {
   const yearFilter = document.getElementById('dbFilterYear').value;
   const deptFilter = document.getElementById('dbFilterDept').value;
   const role = sessionStorage.getItem('xlRole') || 'editor';
-  const collegeTitle = (role === 'admin')
+  const collegeTitle = (role !== 'superadmin')
     ? (sessionStorage.getItem('xlCollegeName') || 'الكلية')
     : (collegeFilter === 'ALL' ? 'جميع الكليات والمؤسسات' : collegeFilter);
 
