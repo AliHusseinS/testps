@@ -9013,12 +9013,10 @@ function renderHonorRoll() {
     const autoOpen = q !== '';
 
     gridEl.innerHTML = cohorts.map(c => {
-      const cohortMeta = `${showCollegeCol ? escapeHtml(c.collegeName) + ' · ' : ''}عدد الدفعة: ${c.cohortSize.toLocaleString('en-US')} · متوسط القسم: ${c.cohortAvgGpa ? c.cohortAvgGpa.toFixed(2) + '%' : '—'}`;
+      const cohortMeta = `${showCollegeCol ? escapeHtml(c.collegeName) + ' · ' : ''}عدد الدفعة: ${c.cohortSize.toLocaleString('en-US')}`;
       const studentsHtml = c.students.map(st => {
         const rankCls = st.displayRank === 1 ? 'r1' : (st.displayRank === 2 ? 'r2' : 'r3');
         const gradeLbl = getArabicGradeLabel(st.gpa);
-        const diff = c.cohortAvgGpa > 0 ? (st.gpa - c.cohortAvgGpa) : 0;
-        const deltaHtml = diff > 0 ? `<span class="honor-gpa-delta">+${diff.toFixed(1)}% عن المتوسط</span>` : '';
         const nameEl = canOpenProfile
           ? `<button type="button" class="honor-student-name is-clickable" title="عرض ملف الطالب وإصدار التأييد" onclick="openHonorStudentProfile('${escapeJs(st.fullName)}', '${escapeJs(st.sheetName || '')}')">${escapeHtml(st.fullName)}</button>`
           : `<span class="honor-student-name" title="${escapeHtml(st.fullName)}">${escapeHtml(st.fullName)}</span>`;
@@ -9034,7 +9032,6 @@ function renderHonorRoll() {
             </div>
             <div class="honor-gpa-box">
               <span class="honor-gpa-num">${formatExactGpa(st.gpa)}</span>
-              ${deltaHtml}
             </div>
           </div>
         `;
