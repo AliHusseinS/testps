@@ -2606,6 +2606,11 @@ body[data-theme="dark"] .yc-share-pct {
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
+  .sidebar-section-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 12px 16px;
+  }
 
   .main-tabs {
     display: flex;
@@ -3241,8 +3246,6 @@ body[data-theme="dark"] .yc-share-pct {
     </div>
 
     <div class="main-tabs" id="mainTabs">
-      <!-- المجموعة 1: الاستعلام والبيانات -->
-      <div class="sidebar-section-label">الاستعلام والبيانات</div>
       <button onclick="switchMainTab('analytics')" id="mainTabBtn_analytics" style="display:none" title="الإحصائيات العامة">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bar-chart-3"></use></svg></span>
         <span class="nav-label">الإحصائيات العامة</span>
@@ -3268,8 +3271,8 @@ body[data-theme="dark"] .yc-share-pct {
         <span class="nav-label">السجل</span>
       </button>
 
-      <!-- المجموعة 3: الإدارة والإعدادات -->
-      <div class="sidebar-section-label" id="navGroupAdminLabel" style="display:none">الإدارة والإعدادات</div>
+      <!-- فاصل قسم الإدارة والإعدادات -->
+      <div class="sidebar-section-divider" id="navGroupAdminLabel" style="display:none" aria-hidden="true"></div>
       <button onclick="switchMainTab('college')" id="mainTabBtn_college" style="display:none" title="إعدادات الكلية">
         <span class="nav-icon"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-building-2"></use></svg></span>
         <span class="nav-label">إعدادات الكلية</span>
